@@ -1,0 +1,1814 @@
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 2
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"lr_filter.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.section	.text._ZN8LPBiquad9SetCutoffEf,"ax",%progbits
+  19              		.align	1
+  20              		.p2align 2,,3
+  21              		.global	_ZN8LPBiquad9SetCutoffEf
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	_ZN8LPBiquad9SetCutoffEf:
+  27              	.LVL0:
+  28              	.LFB571:
+  29              		.file 1 "lr_filter.cpp"
+   1:lr_filter.cpp **** #include <math.h>
+   2:lr_filter.cpp **** #include "lr_filter.h"
+   3:lr_filter.cpp **** 
+   4:lr_filter.cpp **** void LPBiquad::Init(float samplerate) {
+   5:lr_filter.cpp ****     sr_ = samplerate;
+   6:lr_filter.cpp ****     SetCutoff(500.f);
+   7:lr_filter.cpp **** }
+   8:lr_filter.cpp **** 
+   9:lr_filter.cpp **** void HPBiquad::Init(float samplerate) {
+  10:lr_filter.cpp ****     sr_ = samplerate;
+  11:lr_filter.cpp ****     SetCutoff(500.f);
+  12:lr_filter.cpp **** }
+  13:lr_filter.cpp **** 
+  14:lr_filter.cpp **** void PKBiquad::Init(float samplerate) {
+  15:lr_filter.cpp ****     sr_ = samplerate;
+  16:lr_filter.cpp ****     SetCutoffAndGain(500.f, 0.f);
+  17:lr_filter.cpp **** }
+  18:lr_filter.cpp **** 
+  19:lr_filter.cpp **** void LPBiquad::SetCutoff(float cutoff) {
+  30              		.loc 1 19 40 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  20:lr_filter.cpp ****     cutoff_ = cutoff;
+  34              		.loc 1 20 5 view .LVU1
+  21:lr_filter.cpp ****     float Q = 1./sqrt(2.f);
+  22:lr_filter.cpp ****     float pi = 3.14159265359f;
+  23:lr_filter.cpp **** 
+  24:lr_filter.cpp ****     // RBJ lowpass biquad design
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 2
+
+
+  25:lr_filter.cpp ****     float w0 = 2.0f * pi * cutoff_ / sr_;
+  35              		.loc 1 25 26 is_stmt 0 view .LVU2
+  36 0000 DFED217A 		vldr.32	s15, .L4
+  37              		.loc 1 25 11 view .LVU3
+  38 0004 90ED007A 		vldr.32	s14, [r0]
+  39              		.loc 1 25 26 view .LVU4
+  40 0008 60EE277A 		vmul.f32	s15, s0, s15
+  20:lr_filter.cpp ****     cutoff_ = cutoff;
+  41              		.loc 1 20 13 view .LVU5
+  42 000c 80ED010A 		vstr.32	s0, [r0, #4]
+  21:lr_filter.cpp ****     float Q = 1./sqrt(2.f);
+  43              		.loc 1 21 5 is_stmt 1 view .LVU6
+  44              	.LVL1:
+  22:lr_filter.cpp **** 
+  45              		.loc 1 22 5 view .LVU7
+  46              		.loc 1 25 5 view .LVU8
+  19:lr_filter.cpp ****     cutoff_ = cutoff;
+  47              		.loc 1 19 40 is_stmt 0 view .LVU9
+  48 0010 10B5     		push	{r4, lr}
+  49              		.cfi_def_cfa_offset 8
+  50              		.cfi_offset 4, -8
+  51              		.cfi_offset 14, -4
+  52 0012 2DED028B 		vpush.64	{d8}
+  53              		.cfi_def_cfa_offset 16
+  54              		.cfi_offset 80, -16
+  55              		.cfi_offset 81, -12
+  56              		.loc 1 25 11 view .LVU10
+  57 0016 C7EE878A 		vdiv.f32	s17, s15, s14
+  58              	.LVL2:
+  26:lr_filter.cpp ****     float cos_w0 = cosf(w0);
+  59              		.loc 1 26 5 is_stmt 1 view .LVU11
+  19:lr_filter.cpp ****     cutoff_ = cutoff;
+  60              		.loc 1 19 40 is_stmt 0 view .LVU12
+  61 001a 0446     		mov	r4, r0
+  62              		.loc 1 26 24 view .LVU13
+  63 001c B0EE680A 		vmov.f32	s0, s17
+  64              	.LVL3:
+  65              		.loc 1 26 24 view .LVU14
+  66 0020 FFF7FEFF 		bl	cosf
+  67              	.LVL4:
+  68              		.loc 1 26 24 view .LVU15
+  69 0024 B0EE408A 		vmov.f32	s16, s0
+  27:lr_filter.cpp ****     float sin_w0 = sinf(w0);
+  70              		.loc 1 27 24 view .LVU16
+  71 0028 B0EE680A 		vmov.f32	s0, s17
+  72              	.LVL5:
+  73              		.loc 1 27 5 is_stmt 1 view .LVU17
+  74              		.loc 1 27 24 is_stmt 0 view .LVU18
+  75 002c FFF7FEFF 		bl	sinf
+  76              	.LVL6:
+  28:lr_filter.cpp ****     float alpha = sin_w0 / (2.0f * Q);
+  77              		.loc 1 28 5 is_stmt 1 view .LVU19
+  78              		.loc 1 28 11 is_stmt 0 view .LVU20
+  79 0030 DFED166A 		vldr.32	s13, .L4+4
+  29:lr_filter.cpp **** 
+  30:lr_filter.cpp ****     float b0 = (1.0f - cos_w0) * 0.5f;
+  80              		.loc 1 30 22 view .LVU21
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 3
+
+
+  81 0034 B7EE007A 		vmov.f32	s14, #1.0e+0
+  28:lr_filter.cpp ****     float alpha = sin_w0 / (2.0f * Q);
+  82              		.loc 1 28 11 view .LVU22
+  83 0038 80EE266A 		vdiv.f32	s12, s0, s13
+  84              	.LVL7:
+  85              		.loc 1 30 5 is_stmt 1 view .LVU23
+  86              		.loc 1 30 22 is_stmt 0 view .LVU24
+  87 003c 77EE485A 		vsub.f32	s11, s14, s16
+  88              		.loc 1 30 11 view .LVU25
+  89 0040 F6EE007A 		vmov.f32	s15, #5.0e-1
+  31:lr_filter.cpp ****     float b1 = 1.0f - cos_w0;
+  32:lr_filter.cpp ****     float b2 = (1.0f - cos_w0) * 0.5f;
+  33:lr_filter.cpp ****     float a0 = 1.0f + alpha;
+  34:lr_filter.cpp ****     float a1 = -2.0f * cos_w0;
+  90              		.loc 1 34 11 view .LVU26
+  91 0044 F8EE006A 		vmov.f32	s13, #-2.0e+0
+  92 0048 28EE268A 		vmul.f32	s16, s16, s13
+  93              	.LVL8:
+  30:lr_filter.cpp ****     float b1 = 1.0f - cos_w0;
+  94              		.loc 1 30 11 view .LVU27
+  95 004c 65EEA76A 		vmul.f32	s13, s11, s15
+  96              	.LVL9:
+  31:lr_filter.cpp ****     float b1 = 1.0f - cos_w0;
+  97              		.loc 1 31 5 is_stmt 1 view .LVU28
+  32:lr_filter.cpp ****     float a0 = 1.0f + alpha;
+  98              		.loc 1 32 5 view .LVU29
+  33:lr_filter.cpp ****     float a1 = -2.0f * cos_w0;
+  99              		.loc 1 33 5 view .LVU30
+  33:lr_filter.cpp ****     float a1 = -2.0f * cos_w0;
+ 100              		.loc 1 33 11 is_stmt 0 view .LVU31
+ 101 0050 76EE077A 		vadd.f32	s15, s12, s14
+ 102              	.LVL10:
+ 103              		.loc 1 34 5 is_stmt 1 view .LVU32
+  35:lr_filter.cpp ****     float a2 = 1.0f - alpha;
+ 104              		.loc 1 35 5 view .LVU33
+ 105              		.loc 1 35 11 is_stmt 0 view .LVU34
+ 106 0054 37EE467A 		vsub.f32	s14, s14, s12
+ 107              	.LVL11:
+  36:lr_filter.cpp **** 
+  37:lr_filter.cpp ****     // Normalize (important!)
+  38:lr_filter.cpp ****     b0 /= a0;
+ 108              		.loc 1 38 5 is_stmt 1 view .LVU35
+  39:lr_filter.cpp ****     b1 /= a0;
+ 109              		.loc 1 39 8 is_stmt 0 view .LVU36
+ 110 0058 85EEA75A 		vdiv.f32	s10, s11, s15
+  40:lr_filter.cpp ****     b2 /= a0;
+  41:lr_filter.cpp ****     a1 /= a0;
+  42:lr_filter.cpp ****     a2 /= a0;
+  43:lr_filter.cpp **** 
+  44:lr_filter.cpp ****     b0_ = b0;
+  45:lr_filter.cpp ****     b1_ = b1;
+  46:lr_filter.cpp ****     b2_ = b2;
+  47:lr_filter.cpp ****     a0_ = a0;
+ 111              		.loc 1 47 9 view .LVU37
+ 112 005c C4ED067A 		vstr.32	s15, [r4, #24]
+  38:lr_filter.cpp ****     b1 /= a0;
+ 113              		.loc 1 38 8 view .LVU38
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 4
+
+
+ 114 0060 86EEA76A 		vdiv.f32	s12, s13, s15
+ 115              	.LVL12:
+  39:lr_filter.cpp ****     b1 /= a0;
+ 116              		.loc 1 39 5 is_stmt 1 view .LVU39
+  40:lr_filter.cpp ****     b2 /= a0;
+ 117              		.loc 1 40 5 view .LVU40
+  41:lr_filter.cpp ****     a2 /= a0;
+ 118              		.loc 1 41 5 view .LVU41
+  42:lr_filter.cpp **** 
+ 119              		.loc 1 42 5 view .LVU42
+  44:lr_filter.cpp ****     b1_ = b1;
+ 120              		.loc 1 44 5 view .LVU43
+  41:lr_filter.cpp ****     a2 /= a0;
+ 121              		.loc 1 41 8 is_stmt 0 view .LVU44
+ 122 0064 C8EE275A 		vdiv.f32	s11, s16, s15
+ 123              	.LVL13:
+  42:lr_filter.cpp **** 
+ 124              		.loc 1 42 8 view .LVU45
+ 125 0068 C7EE276A 		vdiv.f32	s13, s14, s15
+ 126              	.LVL14:
+  45:lr_filter.cpp ****     b2_ = b2;
+ 127              		.loc 1 45 9 view .LVU46
+ 128 006c 84ED045A 		vstr.32	s10, [r4, #16]
+  48:lr_filter.cpp ****     a1_ = a1;
+  49:lr_filter.cpp ****     a2_ = a2; 
+  50:lr_filter.cpp **** 
+  51:lr_filter.cpp **** }
+ 129              		.loc 1 51 1 view .LVU47
+ 130 0070 BDEC028B 		vldm	sp!, {d8}
+ 131              		.cfi_restore 80
+ 132              		.cfi_restore 81
+ 133              		.cfi_def_cfa_offset 8
+  44:lr_filter.cpp ****     b1_ = b1;
+ 134              		.loc 1 44 9 view .LVU48
+ 135 0074 84ED036A 		vstr.32	s12, [r4, #12]
+  45:lr_filter.cpp ****     b2_ = b2;
+ 136              		.loc 1 45 5 is_stmt 1 view .LVU49
+  46:lr_filter.cpp ****     a0_ = a0;
+ 137              		.loc 1 46 5 view .LVU50
+  46:lr_filter.cpp ****     a0_ = a0;
+ 138              		.loc 1 46 9 is_stmt 0 view .LVU51
+ 139 0078 84ED056A 		vstr.32	s12, [r4, #20]
+  47:lr_filter.cpp ****     a1_ = a1;
+ 140              		.loc 1 47 5 is_stmt 1 view .LVU52
+  48:lr_filter.cpp ****     a2_ = a2; 
+ 141              		.loc 1 48 5 view .LVU53
+  48:lr_filter.cpp ****     a2_ = a2; 
+ 142              		.loc 1 48 9 is_stmt 0 view .LVU54
+ 143 007c C4ED075A 		vstr.32	s11, [r4, #28]
+  49:lr_filter.cpp **** 
+ 144              		.loc 1 49 5 is_stmt 1 view .LVU55
+  49:lr_filter.cpp **** 
+ 145              		.loc 1 49 9 is_stmt 0 view .LVU56
+ 146 0080 C4ED086A 		vstr.32	s13, [r4, #32]
+ 147              		.loc 1 51 1 view .LVU57
+ 148 0084 10BD     		pop	{r4, pc}
+ 149              	.LVL15:
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 5
+
+
+ 150              	.L5:
+ 151              		.loc 1 51 1 view .LVU58
+ 152 0086 00BF     		.align	2
+ 153              	.L4:
+ 154 0088 DB0FC940 		.word	1086918619
+ 155 008c F304B53F 		.word	1068827891
+ 156              		.cfi_endproc
+ 157              	.LFE571:
+ 159              		.section	.text._ZN8LPBiquad4InitEf,"ax",%progbits
+ 160              		.align	1
+ 161              		.p2align 2,,3
+ 162              		.global	_ZN8LPBiquad4InitEf
+ 163              		.syntax unified
+ 164              		.thumb
+ 165              		.thumb_func
+ 167              	_ZN8LPBiquad4InitEf:
+ 168              	.LVL16:
+ 169              	.LFB568:
+   4:lr_filter.cpp ****     sr_ = samplerate;
+ 170              		.loc 1 4 39 is_stmt 1 view -0
+ 171              		.cfi_startproc
+ 172              		@ args = 0, pretend = 0, frame = 0
+ 173              		@ frame_needed = 0, uses_anonymous_args = 0
+ 174              		@ link register save eliminated.
+   5:lr_filter.cpp ****     SetCutoff(500.f);
+ 175              		.loc 1 5 5 view .LVU60
+   4:lr_filter.cpp ****     sr_ = samplerate;
+ 176              		.loc 1 4 39 is_stmt 0 view .LVU61
+ 177 0000 F0EE407A 		vmov.f32	s15, s0
+   6:lr_filter.cpp **** }
+ 178              		.loc 1 6 14 view .LVU62
+ 179 0004 9FED020A 		vldr.32	s0, .L7
+ 180              	.LVL17:
+   5:lr_filter.cpp ****     SetCutoff(500.f);
+ 181              		.loc 1 5 9 view .LVU63
+ 182 0008 C0ED007A 		vstr.32	s15, [r0]
+   6:lr_filter.cpp **** }
+ 183              		.loc 1 6 5 is_stmt 1 view .LVU64
+   6:lr_filter.cpp **** }
+ 184              		.loc 1 6 14 is_stmt 0 view .LVU65
+ 185 000c FFF7FEBF 		b	_ZN8LPBiquad9SetCutoffEf
+ 186              	.LVL18:
+ 187              	.L8:
+   6:lr_filter.cpp **** }
+ 188              		.loc 1 6 14 view .LVU66
+ 189              		.align	2
+ 190              	.L7:
+ 191 0010 0000FA43 		.word	1140457472
+ 192              		.cfi_endproc
+ 193              	.LFE568:
+ 195              		.section	.text._ZN8HPBiquad9SetCutoffEf,"ax",%progbits
+ 196              		.align	1
+ 197              		.p2align 2,,3
+ 198              		.global	_ZN8HPBiquad9SetCutoffEf
+ 199              		.syntax unified
+ 200              		.thumb
+ 201              		.thumb_func
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 6
+
+
+ 203              	_ZN8HPBiquad9SetCutoffEf:
+ 204              	.LVL19:
+ 205              	.LFB572:
+  52:lr_filter.cpp **** 
+  53:lr_filter.cpp **** void HPBiquad::SetCutoff(float cutoff) {
+ 206              		.loc 1 53 40 is_stmt 1 view -0
+ 207              		.cfi_startproc
+ 208              		@ args = 0, pretend = 0, frame = 0
+ 209              		@ frame_needed = 0, uses_anonymous_args = 0
+  54:lr_filter.cpp ****     cutoff_ = cutoff;
+ 210              		.loc 1 54 5 view .LVU68
+  55:lr_filter.cpp ****     float Q = 1./sqrt(2.f);
+  56:lr_filter.cpp ****     float pi = 3.14159265359f;
+  57:lr_filter.cpp **** 
+  58:lr_filter.cpp ****     // RBJ lowpass biquad design
+  59:lr_filter.cpp ****     float w0 = 2.0f * pi * cutoff_ / sr_;
+ 211              		.loc 1 59 26 is_stmt 0 view .LVU69
+ 212 0000 DFED227A 		vldr.32	s15, .L11
+ 213              		.loc 1 59 11 view .LVU70
+ 214 0004 90ED007A 		vldr.32	s14, [r0]
+ 215              		.loc 1 59 26 view .LVU71
+ 216 0008 60EE277A 		vmul.f32	s15, s0, s15
+  54:lr_filter.cpp ****     cutoff_ = cutoff;
+ 217              		.loc 1 54 13 view .LVU72
+ 218 000c 80ED010A 		vstr.32	s0, [r0, #4]
+  55:lr_filter.cpp ****     float Q = 1./sqrt(2.f);
+ 219              		.loc 1 55 5 is_stmt 1 view .LVU73
+ 220              	.LVL20:
+  56:lr_filter.cpp **** 
+ 221              		.loc 1 56 5 view .LVU74
+ 222              		.loc 1 59 5 view .LVU75
+  53:lr_filter.cpp ****     cutoff_ = cutoff;
+ 223              		.loc 1 53 40 is_stmt 0 view .LVU76
+ 224 0010 10B5     		push	{r4, lr}
+ 225              		.cfi_def_cfa_offset 8
+ 226              		.cfi_offset 4, -8
+ 227              		.cfi_offset 14, -4
+ 228 0012 2DED028B 		vpush.64	{d8}
+ 229              		.cfi_def_cfa_offset 16
+ 230              		.cfi_offset 80, -16
+ 231              		.cfi_offset 81, -12
+ 232              		.loc 1 59 11 view .LVU77
+ 233 0016 C7EE878A 		vdiv.f32	s17, s15, s14
+ 234              	.LVL21:
+  60:lr_filter.cpp ****     float cos_w0 = cosf(w0);
+ 235              		.loc 1 60 5 is_stmt 1 view .LVU78
+  53:lr_filter.cpp ****     cutoff_ = cutoff;
+ 236              		.loc 1 53 40 is_stmt 0 view .LVU79
+ 237 001a 0446     		mov	r4, r0
+ 238              		.loc 1 60 24 view .LVU80
+ 239 001c B0EE680A 		vmov.f32	s0, s17
+ 240              	.LVL22:
+ 241              		.loc 1 60 24 view .LVU81
+ 242 0020 FFF7FEFF 		bl	cosf
+ 243              	.LVL23:
+ 244              		.loc 1 60 24 view .LVU82
+ 245 0024 B0EE408A 		vmov.f32	s16, s0
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 7
+
+
+  61:lr_filter.cpp ****     float sin_w0 = sinf(w0);
+ 246              		.loc 1 61 24 view .LVU83
+ 247 0028 B0EE680A 		vmov.f32	s0, s17
+ 248              	.LVL24:
+ 249              		.loc 1 61 5 is_stmt 1 view .LVU84
+ 250              		.loc 1 61 24 is_stmt 0 view .LVU85
+ 251 002c FFF7FEFF 		bl	sinf
+ 252              	.LVL25:
+  62:lr_filter.cpp ****     float alpha = sin_w0 / (2.0f * Q);
+ 253              		.loc 1 62 5 is_stmt 1 view .LVU86
+ 254              		.loc 1 62 11 is_stmt 0 view .LVU87
+ 255 0030 DFED177A 		vldr.32	s15, .L11+4
+  63:lr_filter.cpp **** 
+  64:lr_filter.cpp ****     float b0 =  (1.0f + cos_w0) * 0.5f;
+ 256              		.loc 1 64 23 view .LVU88
+ 257 0034 B7EE007A 		vmov.f32	s14, #1.0e+0
+  62:lr_filter.cpp ****     float alpha = sin_w0 / (2.0f * Q);
+ 258              		.loc 1 62 11 view .LVU89
+ 259 0038 C0EE275A 		vdiv.f32	s11, s0, s15
+ 260              	.LVL26:
+ 261              		.loc 1 64 5 is_stmt 1 view .LVU90
+ 262              		.loc 1 64 11 is_stmt 0 view .LVU91
+ 263 003c F6EE006A 		vmov.f32	s13, #5.0e-1
+ 264              		.loc 1 64 23 view .LVU92
+ 265 0040 78EE077A 		vadd.f32	s15, s16, s14
+  65:lr_filter.cpp ****     float b1 = -(1.0f + cos_w0);
+  66:lr_filter.cpp ****     float b2 = (1.0f + cos_w0) * 0.5f;
+  67:lr_filter.cpp ****     float a0 = 1.0f + alpha;
+  68:lr_filter.cpp ****     float a1 = -2.0f * cos_w0;
+ 266              		.loc 1 68 11 view .LVU93
+ 267 0044 B8EE006A 		vmov.f32	s12, #-2.0e+0
+ 268 0048 28EE068A 		vmul.f32	s16, s16, s12
+ 269              	.LVL27:
+  64:lr_filter.cpp ****     float b1 = -(1.0f + cos_w0);
+ 270              		.loc 1 64 11 view .LVU94
+ 271 004c 27EEA66A 		vmul.f32	s12, s15, s13
+ 272              	.LVL28:
+  65:lr_filter.cpp ****     float b1 = -(1.0f + cos_w0);
+ 273              		.loc 1 65 5 is_stmt 1 view .LVU95
+  65:lr_filter.cpp ****     float b1 = -(1.0f + cos_w0);
+ 274              		.loc 1 65 11 is_stmt 0 view .LVU96
+ 275 0050 F1EE676A 		vneg.f32	s13, s15
+ 276              	.LVL29:
+  66:lr_filter.cpp ****     float a0 = 1.0f + alpha;
+ 277              		.loc 1 66 5 is_stmt 1 view .LVU97
+  67:lr_filter.cpp ****     float a1 = -2.0f * cos_w0;
+ 278              		.loc 1 67 5 view .LVU98
+  67:lr_filter.cpp ****     float a1 = -2.0f * cos_w0;
+ 279              		.loc 1 67 11 is_stmt 0 view .LVU99
+ 280 0054 75EE877A 		vadd.f32	s15, s11, s14
+ 281              	.LVL30:
+ 282              		.loc 1 68 5 is_stmt 1 view .LVU100
+  69:lr_filter.cpp ****     float a2 = 1.0f - alpha;
+ 283              		.loc 1 69 5 view .LVU101
+ 284              		.loc 1 69 11 is_stmt 0 view .LVU102
+ 285 0058 37EE657A 		vsub.f32	s14, s14, s11
+ 286              	.LVL31:
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 8
+
+
+  70:lr_filter.cpp **** 
+  71:lr_filter.cpp ****     // Normalize (important!)
+  72:lr_filter.cpp ****     b0 /= a0;
+ 287              		.loc 1 72 5 is_stmt 1 view .LVU103
+  73:lr_filter.cpp ****     b1 /= a0;
+ 288              		.loc 1 73 8 is_stmt 0 view .LVU104
+ 289 005c 86EEA75A 		vdiv.f32	s10, s13, s15
+  74:lr_filter.cpp ****     b2 /= a0;
+  75:lr_filter.cpp ****     a1 /= a0;
+  76:lr_filter.cpp ****     a2 /= a0;
+  77:lr_filter.cpp **** 
+  78:lr_filter.cpp ****     b0_ = b0;
+  79:lr_filter.cpp ****     b1_ = b1;
+  80:lr_filter.cpp ****     b2_ = b2;
+  81:lr_filter.cpp ****     a0_ = a0;
+ 290              		.loc 1 81 9 view .LVU105
+ 291 0060 C4ED067A 		vstr.32	s15, [r4, #24]
+  72:lr_filter.cpp ****     b1 /= a0;
+ 292              		.loc 1 72 8 view .LVU106
+ 293 0064 C6EE275A 		vdiv.f32	s11, s12, s15
+ 294              	.LVL32:
+  73:lr_filter.cpp ****     b1 /= a0;
+ 295              		.loc 1 73 5 is_stmt 1 view .LVU107
+  74:lr_filter.cpp ****     b2 /= a0;
+ 296              		.loc 1 74 5 view .LVU108
+  75:lr_filter.cpp ****     a2 /= a0;
+ 297              		.loc 1 75 5 view .LVU109
+  76:lr_filter.cpp **** 
+ 298              		.loc 1 76 5 view .LVU110
+  78:lr_filter.cpp ****     b1_ = b1;
+ 299              		.loc 1 78 5 view .LVU111
+  76:lr_filter.cpp **** 
+ 300              		.loc 1 76 8 is_stmt 0 view .LVU112
+ 301 0068 C7EE276A 		vdiv.f32	s13, s14, s15
+ 302              	.LVL33:
+  75:lr_filter.cpp ****     a2 /= a0;
+ 303              		.loc 1 75 8 view .LVU113
+ 304 006c 88EE276A 		vdiv.f32	s12, s16, s15
+ 305              	.LVL34:
+  79:lr_filter.cpp ****     b2_ = b2;
+ 306              		.loc 1 79 9 view .LVU114
+ 307 0070 84ED045A 		vstr.32	s10, [r4, #16]
+  82:lr_filter.cpp ****     a1_ = a1;
+  83:lr_filter.cpp ****     a2_ = a2; 
+  84:lr_filter.cpp **** 
+  85:lr_filter.cpp **** }
+ 308              		.loc 1 85 1 view .LVU115
+ 309 0074 BDEC028B 		vldm	sp!, {d8}
+ 310              		.cfi_restore 80
+ 311              		.cfi_restore 81
+ 312              		.cfi_def_cfa_offset 8
+  78:lr_filter.cpp ****     b1_ = b1;
+ 313              		.loc 1 78 9 view .LVU116
+ 314 0078 C4ED035A 		vstr.32	s11, [r4, #12]
+  79:lr_filter.cpp ****     b2_ = b2;
+ 315              		.loc 1 79 5 is_stmt 1 view .LVU117
+  80:lr_filter.cpp ****     a0_ = a0;
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 9
+
+
+ 316              		.loc 1 80 5 view .LVU118
+  80:lr_filter.cpp ****     a0_ = a0;
+ 317              		.loc 1 80 9 is_stmt 0 view .LVU119
+ 318 007c C4ED055A 		vstr.32	s11, [r4, #20]
+  81:lr_filter.cpp ****     a1_ = a1;
+ 319              		.loc 1 81 5 is_stmt 1 view .LVU120
+  82:lr_filter.cpp ****     a2_ = a2; 
+ 320              		.loc 1 82 5 view .LVU121
+  83:lr_filter.cpp **** 
+ 321              		.loc 1 83 9 is_stmt 0 view .LVU122
+ 322 0080 C4ED086A 		vstr.32	s13, [r4, #32]
+  82:lr_filter.cpp ****     a2_ = a2; 
+ 323              		.loc 1 82 9 view .LVU123
+ 324 0084 84ED076A 		vstr.32	s12, [r4, #28]
+  83:lr_filter.cpp **** 
+ 325              		.loc 1 83 5 is_stmt 1 view .LVU124
+ 326              		.loc 1 85 1 is_stmt 0 view .LVU125
+ 327 0088 10BD     		pop	{r4, pc}
+ 328              	.LVL35:
+ 329              	.L12:
+ 330              		.loc 1 85 1 view .LVU126
+ 331 008a 00BF     		.align	2
+ 332              	.L11:
+ 333 008c DB0FC940 		.word	1086918619
+ 334 0090 F304B53F 		.word	1068827891
+ 335              		.cfi_endproc
+ 336              	.LFE572:
+ 338              		.section	.text._ZN8HPBiquad4InitEf,"ax",%progbits
+ 339              		.align	1
+ 340              		.p2align 2,,3
+ 341              		.global	_ZN8HPBiquad4InitEf
+ 342              		.syntax unified
+ 343              		.thumb
+ 344              		.thumb_func
+ 346              	_ZN8HPBiquad4InitEf:
+ 347              	.LVL36:
+ 348              	.LFB569:
+   9:lr_filter.cpp ****     sr_ = samplerate;
+ 349              		.loc 1 9 39 is_stmt 1 view -0
+ 350              		.cfi_startproc
+ 351              		@ args = 0, pretend = 0, frame = 0
+ 352              		@ frame_needed = 0, uses_anonymous_args = 0
+ 353              		@ link register save eliminated.
+  10:lr_filter.cpp ****     SetCutoff(500.f);
+ 354              		.loc 1 10 5 view .LVU128
+   9:lr_filter.cpp ****     sr_ = samplerate;
+ 355              		.loc 1 9 39 is_stmt 0 view .LVU129
+ 356 0000 F0EE407A 		vmov.f32	s15, s0
+  11:lr_filter.cpp **** }
+ 357              		.loc 1 11 14 view .LVU130
+ 358 0004 9FED020A 		vldr.32	s0, .L14
+ 359              	.LVL37:
+  10:lr_filter.cpp ****     SetCutoff(500.f);
+ 360              		.loc 1 10 9 view .LVU131
+ 361 0008 C0ED007A 		vstr.32	s15, [r0]
+  11:lr_filter.cpp **** }
+ 362              		.loc 1 11 5 is_stmt 1 view .LVU132
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 10
+
+
+  11:lr_filter.cpp **** }
+ 363              		.loc 1 11 14 is_stmt 0 view .LVU133
+ 364 000c FFF7FEBF 		b	_ZN8HPBiquad9SetCutoffEf
+ 365              	.LVL38:
+ 366              	.L15:
+  11:lr_filter.cpp **** }
+ 367              		.loc 1 11 14 view .LVU134
+ 368              		.align	2
+ 369              	.L14:
+ 370 0010 0000FA43 		.word	1140457472
+ 371              		.cfi_endproc
+ 372              	.LFE569:
+ 374              		.section	.text._ZN8PKBiquad16SetCutoffAndGainEff,"ax",%progbits
+ 375              		.align	1
+ 376              		.p2align 2,,3
+ 377              		.global	_ZN8PKBiquad16SetCutoffAndGainEff
+ 378              		.syntax unified
+ 379              		.thumb
+ 380              		.thumb_func
+ 382              	_ZN8PKBiquad16SetCutoffAndGainEff:
+ 383              	.LVL39:
+ 384              	.LFB573:
+  86:lr_filter.cpp **** 
+  87:lr_filter.cpp **** void PKBiquad::SetCutoffAndGain(float cutoff, float dB) {
+ 385              		.loc 1 87 57 is_stmt 1 view -0
+ 386              		.cfi_startproc
+ 387              		@ args = 0, pretend = 0, frame = 0
+ 388              		@ frame_needed = 0, uses_anonymous_args = 0
+  88:lr_filter.cpp ****     cutoff_ = cutoff;
+ 389              		.loc 1 88 5 view .LVU136
+  89:lr_filter.cpp ****     dB_ = dB;
+  90:lr_filter.cpp ****     float Q = 1./sqrt(2.f);
+  91:lr_filter.cpp ****     float pi = 3.14159265359f;
+  92:lr_filter.cpp **** 
+  93:lr_filter.cpp ****     // RBJ lowpass biquad design
+  94:lr_filter.cpp ****     float w0 = 2.0f * pi * cutoff_ / sr_;
+ 390              		.loc 1 94 26 is_stmt 0 view .LVU137
+ 391 0000 DFED2A7A 		vldr.32	s15, .L18
+ 392              		.loc 1 94 11 view .LVU138
+ 393 0004 90ED007A 		vldr.32	s14, [r0]
+ 394              		.loc 1 94 26 view .LVU139
+ 395 0008 60EE277A 		vmul.f32	s15, s0, s15
+  88:lr_filter.cpp ****     cutoff_ = cutoff;
+ 396              		.loc 1 88 13 view .LVU140
+ 397 000c 80ED010A 		vstr.32	s0, [r0, #4]
+  89:lr_filter.cpp ****     dB_ = dB;
+ 398              		.loc 1 89 5 is_stmt 1 view .LVU141
+  89:lr_filter.cpp ****     dB_ = dB;
+ 399              		.loc 1 89 9 is_stmt 0 view .LVU142
+ 400 0010 C0ED020A 		vstr.32	s1, [r0, #8]
+  90:lr_filter.cpp ****     float pi = 3.14159265359f;
+ 401              		.loc 1 90 5 is_stmt 1 view .LVU143
+ 402              	.LVL40:
+  91:lr_filter.cpp **** 
+ 403              		.loc 1 91 5 view .LVU144
+ 404              		.loc 1 94 5 view .LVU145
+  87:lr_filter.cpp ****     cutoff_ = cutoff;
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 11
+
+
+ 405              		.loc 1 87 57 is_stmt 0 view .LVU146
+ 406 0014 10B5     		push	{r4, lr}
+ 407              		.cfi_def_cfa_offset 8
+ 408              		.cfi_offset 4, -8
+ 409              		.cfi_offset 14, -4
+ 410 0016 2DED048B 		vpush.64	{d8, d9}
+ 411              		.cfi_def_cfa_offset 24
+ 412              		.cfi_offset 80, -24
+ 413              		.cfi_offset 81, -20
+ 414              		.cfi_offset 82, -16
+ 415              		.cfi_offset 83, -12
+ 416              		.loc 1 94 11 view .LVU147
+ 417 001a 87EE879A 		vdiv.f32	s18, s15, s14
+ 418              	.LVL41:
+  95:lr_filter.cpp ****     float cos_w0 = cosf(w0);
+ 419              		.loc 1 95 5 is_stmt 1 view .LVU148
+  87:lr_filter.cpp ****     cutoff_ = cutoff;
+ 420              		.loc 1 87 57 is_stmt 0 view .LVU149
+ 421 001e 0446     		mov	r4, r0
+ 422 0020 F0EE608A 		vmov.f32	s17, s1
+ 423              		.loc 1 95 24 view .LVU150
+ 424 0024 B0EE490A 		vmov.f32	s0, s18
+ 425              	.LVL42:
+ 426              		.loc 1 95 24 view .LVU151
+ 427 0028 FFF7FEFF 		bl	cosf
+ 428              	.LVL43:
+ 429              		.loc 1 95 24 view .LVU152
+ 430 002c B0EE408A 		vmov.f32	s16, s0
+  96:lr_filter.cpp ****     float sin_w0 = sinf(w0);
+ 431              		.loc 1 96 24 view .LVU153
+ 432 0030 B0EE490A 		vmov.f32	s0, s18
+ 433              	.LVL44:
+ 434              		.loc 1 96 5 is_stmt 1 view .LVU154
+ 435              		.loc 1 96 24 is_stmt 0 view .LVU155
+ 436 0034 FFF7FEFF 		bl	sinf
+ 437              	.LVL45:
+ 438 0038 B0EE407A 		vmov.f32	s14, s0
+ 439              	.LVL46:
+  97:lr_filter.cpp ****     float alpha = sin_w0 / (2.0f * Q);
+ 440              		.loc 1 97 5 is_stmt 1 view .LVU156
+ 441              		.loc 1 97 11 is_stmt 0 view .LVU157
+ 442 003c DFED1C7A 		vldr.32	s15, .L18+4
+ 443              	.LBB7:
+ 444              	.LBB8:
+ 445              		.file 2 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath"
+   1:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // -*- C++ -*- C forwarding header.
+   2:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+   3:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // Copyright (C) 1997-2020 Free Software Foundation, Inc.
+   4:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** //
+   5:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // This file is part of the GNU ISO C++ Library.  This library is free
+   6:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // software; you can redistribute it and/or modify it under the
+   7:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // terms of the GNU General Public License as published by the
+   8:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // Free Software Foundation; either version 3, or (at your option)
+   9:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // any later version.
+  10:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  11:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // This library is distributed in the hope that it will be useful,
+  12:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // but WITHOUT ANY WARRANTY; without even the implied warranty of
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 12
+
+
+  13:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  14:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // GNU General Public License for more details.
+  15:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  16:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // Under Section 7 of GPL version 3, you are granted additional
+  17:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // permissions described in the GCC Runtime Library Exception, version
+  18:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // 3.1, as published by the Free Software Foundation.
+  19:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  20:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // You should have received a copy of the GNU General Public License and
+  21:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // a copy of the GCC Runtime Library Exception along with this program;
+  22:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
+  23:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // <http://www.gnu.org/licenses/>.
+  24:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  25:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** /** @file include/cmath
+  26:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****  *  This is a Standard C++ Library file.  You should @c \#include this file
+  27:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****  *  in your programs, rather than any of the @a *.h implementation files.
+  28:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****  *
+  29:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****  *  This is the C++ version of the Standard C Library header @c math.h,
+  30:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****  *  and its contents are (mostly) the same as that header, but are all
+  31:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****  *  contained in the namespace @c std (except for names which are defined
+  32:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****  *  as macros in C).
+  33:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****  */
+  34:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  35:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** //
+  36:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // ISO C++ 14882: 26.5  C library
+  37:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** //
+  38:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  39:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #pragma GCC system_header
+  40:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  41:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #include <bits/c++config.h>
+  42:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #include <bits/cpp_type_traits.h>
+  43:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #include <ext/type_traits.h>
+  44:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #define _GLIBCXX_INCLUDE_NEXT_C_HEADERS
+  45:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #include_next <math.h>
+  46:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef _GLIBCXX_INCLUDE_NEXT_C_HEADERS
+  47:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #include <bits/std_abs.h>
+  48:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  49:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef _GLIBCXX_CMATH
+  50:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #define _GLIBCXX_CMATH 1
+  51:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  52:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // Get rid of those macros defined in <math.h> in lieu of real functions.
+  53:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef div
+  54:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef acos
+  55:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef asin
+  56:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef atan
+  57:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef atan2
+  58:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef ceil
+  59:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef cos
+  60:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef cosh
+  61:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef exp
+  62:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef fabs
+  63:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef floor
+  64:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef fmod
+  65:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef frexp
+  66:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef ldexp
+  67:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef log
+  68:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef log10
+  69:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef modf
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 13
+
+
+  70:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef pow
+  71:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef sin
+  72:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef sinh
+  73:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef sqrt
+  74:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef tan
+  75:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef tanh
+  76:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  77:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** extern "C++"
+  78:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** {
+  79:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** namespace std _GLIBCXX_VISIBILITY(default)
+  80:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** {
+  81:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** _GLIBCXX_BEGIN_NAMESPACE_VERSION
+  82:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  83:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::acos;
+  84:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  85:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+  86:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+  87:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   acos(float __x)
+  88:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_acosf(__x); }
+  89:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  90:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+  91:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   acos(long double __x)
+  92:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_acosl(__x); }
+  93:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+  94:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  95:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+  96:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+  97:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value, 
+  98:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+  99:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     acos(_Tp __x)
+ 100:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_acos(__x); }
+ 101:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 102:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::asin;
+ 103:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 104:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 105:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 106:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   asin(float __x)
+ 107:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_asinf(__x); }
+ 108:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 109:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 110:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   asin(long double __x)
+ 111:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_asinl(__x); }
+ 112:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 113:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 114:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+ 115:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 116:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value,
+ 117:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+ 118:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     asin(_Tp __x)
+ 119:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_asin(__x); }
+ 120:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 121:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::atan;
+ 122:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 123:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 124:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 125:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   atan(float __x)
+ 126:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_atanf(__x); }
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 14
+
+
+ 127:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 128:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 129:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   atan(long double __x)
+ 130:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_atanl(__x); }
+ 131:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 132:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 133:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+ 134:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 135:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value,
+ 136:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+ 137:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     atan(_Tp __x)
+ 138:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_atan(__x); }
+ 139:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 140:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::atan2;
+ 141:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 142:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 143:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 144:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   atan2(float __y, float __x)
+ 145:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_atan2f(__y, __x); }
+ 146:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 147:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 148:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   atan2(long double __y, long double __x)
+ 149:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_atan2l(__y, __x); }
+ 150:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 151:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 152:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp, typename _Up>
+ 153:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 154:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__promote_2<_Tp, _Up>::__type
+ 155:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     atan2(_Tp __y, _Up __x)
+ 156:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     {
+ 157:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****       typedef typename __gnu_cxx::__promote_2<_Tp, _Up>::__type __type;
+ 158:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****       return atan2(__type(__y), __type(__x));
+ 159:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     }
+ 160:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 161:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::ceil;
+ 162:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 163:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 164:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 165:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   ceil(float __x)
+ 166:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_ceilf(__x); }
+ 167:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 168:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 169:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   ceil(long double __x)
+ 170:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_ceill(__x); }
+ 171:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 172:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 173:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+ 174:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 175:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value, 
+ 176:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+ 177:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     ceil(_Tp __x)
+ 178:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_ceil(__x); }
+ 179:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 180:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::cos;
+ 181:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 182:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 183:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 15
+
+
+ 184:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   cos(float __x)
+ 185:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_cosf(__x); }
+ 186:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 187:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 188:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   cos(long double __x)
+ 189:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_cosl(__x); }
+ 190:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 191:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 192:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+ 193:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 194:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value,
+ 195:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+ 196:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     cos(_Tp __x)
+ 197:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_cos(__x); }
+ 198:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 199:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::cosh;
+ 200:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 201:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 202:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 203:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   cosh(float __x)
+ 204:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_coshf(__x); }
+ 205:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 206:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 207:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   cosh(long double __x)
+ 208:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_coshl(__x); }
+ 209:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 210:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 211:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+ 212:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 213:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value,
+ 214:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+ 215:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     cosh(_Tp __x)
+ 216:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_cosh(__x); }
+ 217:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 218:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::exp;
+ 219:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 220:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 221:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 222:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   exp(float __x)
+ 223:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_expf(__x); }
+ 224:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 225:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 226:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   exp(long double __x)
+ 227:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_expl(__x); }
+ 228:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 229:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 230:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+ 231:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 232:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value,
+ 233:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+ 234:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     exp(_Tp __x)
+ 235:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_exp(__x); }
+ 236:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 237:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::fabs;
+ 238:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 239:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 240:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 16
+
+
+ 241:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   fabs(float __x)
+ 242:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_fabsf(__x); }
+ 243:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 244:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 245:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   fabs(long double __x)
+ 246:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_fabsl(__x); }
+ 247:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 248:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 249:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+ 250:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 251:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value,
+ 252:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+ 253:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     fabs(_Tp __x)
+ 254:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_fabs(__x); }
+ 255:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 256:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::floor;
+ 257:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 258:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 259:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 260:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   floor(float __x)
+ 261:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_floorf(__x); }
+ 262:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 263:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 264:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   floor(long double __x)
+ 265:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_floorl(__x); }
+ 266:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 267:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 268:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+ 269:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 270:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value,
+ 271:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+ 272:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     floor(_Tp __x)
+ 273:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_floor(__x); }
+ 274:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 275:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::fmod;
+ 276:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 277:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 278:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 279:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   fmod(float __x, float __y)
+ 280:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_fmodf(__x, __y); }
+ 281:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 282:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 283:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   fmod(long double __x, long double __y)
+ 284:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_fmodl(__x, __y); }
+ 285:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 286:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 287:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp, typename _Up>
+ 288:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 289:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__promote_2<_Tp, _Up>::__type
+ 290:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     fmod(_Tp __x, _Up __y)
+ 291:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     {
+ 292:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****       typedef typename __gnu_cxx::__promote_2<_Tp, _Up>::__type __type;
+ 293:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****       return fmod(__type(__x), __type(__y));
+ 294:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     }
+ 295:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 296:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::frexp;
+ 297:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 17
+
+
+ 298:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 299:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline float
+ 300:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   frexp(float __x, int* __exp)
+ 301:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_frexpf(__x, __exp); }
+ 302:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 303:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline long double
+ 304:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   frexp(long double __x, int* __exp)
+ 305:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_frexpl(__x, __exp); }
+ 306:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 307:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 308:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+ 309:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 310:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value, 
+ 311:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+ 312:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     frexp(_Tp __x, int* __exp)
+ 313:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_frexp(__x, __exp); }
+ 314:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 315:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::ldexp;
+ 316:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 317:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 318:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 319:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   ldexp(float __x, int __exp)
+ 320:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_ldexpf(__x, __exp); }
+ 321:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 322:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 323:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   ldexp(long double __x, int __exp)
+ 324:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_ldexpl(__x, __exp); }
+ 325:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 326:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 327:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+ 328:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 329:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value, 
+ 330:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+ 331:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     ldexp(_Tp __x, int __exp)
+ 332:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_ldexp(__x, __exp); }
+ 333:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 334:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::log;
+ 335:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 336:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 337:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 338:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   log(float __x)
+ 339:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_logf(__x); }
+ 340:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 341:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 342:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   log(long double __x)
+ 343:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_logl(__x); }
+ 344:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 345:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 346:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+ 347:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 348:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value, 
+ 349:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+ 350:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     log(_Tp __x)
+ 351:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_log(__x); }
+ 352:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 353:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::log10;
+ 354:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 18
+
+
+ 355:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 356:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 357:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   log10(float __x)
+ 358:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_log10f(__x); }
+ 359:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 360:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 361:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   log10(long double __x)
+ 362:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_log10l(__x); }
+ 363:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 364:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 365:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+ 366:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 367:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value,
+ 368:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+ 369:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     log10(_Tp __x)
+ 370:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_log10(__x); }
+ 371:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 372:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::modf;
+ 373:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 374:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 375:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline float
+ 376:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   modf(float __x, float* __iptr)
+ 377:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_modff(__x, __iptr); }
+ 378:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 379:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline long double
+ 380:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   modf(long double __x, long double* __iptr)
+ 381:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_modfl(__x, __iptr); }
+ 382:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 383:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 384:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::pow;
+ 385:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 386:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 387:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 388:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   pow(float __x, float __y)
+ 389:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_powf(__x, __y); }
+ 446              		.loc 2 389 26 view .LVU158
+ 447 0040 B2EE040A 		vmov.f32	s0, #1.0e+1
+ 448              	.LVL47:
+ 449              		.loc 2 389 26 view .LVU159
+ 450              	.LBE8:
+ 451              	.LBE7:
+  98:lr_filter.cpp ****     float A = pow(10.f, dB / 40.f);
+ 452              		.loc 1 98 18 view .LVU160
+ 453 0044 DFED1B0A 		vldr.32	s1, .L18+8
+  97:lr_filter.cpp ****     float alpha = sin_w0 / (2.0f * Q);
+ 454              		.loc 1 97 11 view .LVU161
+ 455 0048 87EE279A 		vdiv.f32	s18, s14, s15
+ 456              	.LVL48:
+ 457              		.loc 1 98 5 is_stmt 1 view .LVU162
+ 458              	.LBB10:
+ 459              	.LBI7:
+ 388:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_powf(__x, __y); }
+ 460              		.loc 2 388 3 view .LVU163
+ 461              	.LBB9:
+ 462              		.loc 2 389 5 view .LVU164
+ 463              		.loc 2 389 26 is_stmt 0 view .LVU165
+ 464 004c C8EEA00A 		vdiv.f32	s1, s17, s1
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 19
+
+
+ 465              	.LVL49:
+ 466              		.loc 2 389 26 view .LVU166
+ 467 0050 FFF7FEFF 		bl	powf
+ 468              	.LVL50:
+ 469              		.loc 2 389 26 view .LVU167
+ 470              	.LBE9:
+ 471              	.LBE10:
+  99:lr_filter.cpp **** 
+ 100:lr_filter.cpp ****     float b0 = 1.0f + alpha * A;
+ 472              		.loc 1 100 11 view .LVU168
+ 473 0054 F7EE007A 		vmov.f32	s15, #1.0e+0
+ 101:lr_filter.cpp ****     float b1 = -2.0f * cos_w0;
+ 474              		.loc 1 101 11 view .LVU169
+ 475 0058 B8EE007A 		vmov.f32	s14, #-2.0e+0
+ 476              	.LVL51:
+ 100:lr_filter.cpp ****     float b1 = -2.0f * cos_w0;
+ 477              		.loc 1 100 5 is_stmt 1 view .LVU170
+ 100:lr_filter.cpp ****     float b1 = -2.0f * cos_w0;
+ 478              		.loc 1 100 11 is_stmt 0 view .LVU171
+ 479 005c F0EE675A 		vmov.f32	s11, s15
+ 102:lr_filter.cpp ****     float b2 = 1.0f - alpha * A;
+ 480              		.loc 1 102 11 view .LVU172
+ 481 0060 B0EE676A 		vmov.f32	s12, s15
+ 101:lr_filter.cpp ****     float b1 = -2.0f * cos_w0;
+ 482              		.loc 1 101 11 view .LVU173
+ 483 0064 28EE078A 		vmul.f32	s16, s16, s14
+ 484              	.LVL52:
+ 103:lr_filter.cpp ****     float a0 = 1 + alpha / A;
+ 485              		.loc 1 103 26 view .LVU174
+ 486 0068 C9EE006A 		vdiv.f32	s13, s18, s0
+ 100:lr_filter.cpp ****     float b1 = -2.0f * cos_w0;
+ 487              		.loc 1 100 11 view .LVU175
+ 488 006c E9EE005A 		vfma.f32	s11, s18, s0
+ 489              	.LVL53:
+ 101:lr_filter.cpp ****     float b2 = 1.0f - alpha * A;
+ 490              		.loc 1 101 5 is_stmt 1 view .LVU176
+ 102:lr_filter.cpp ****     float b2 = 1.0f - alpha * A;
+ 491              		.loc 1 102 5 view .LVU177
+ 102:lr_filter.cpp ****     float b2 = 1.0f - alpha * A;
+ 492              		.loc 1 102 11 is_stmt 0 view .LVU178
+ 493 0070 A9EE406A 		vfms.f32	s12, s18, s0
+ 494              	.LVL54:
+ 495              		.loc 1 103 5 is_stmt 1 view .LVU179
+ 496              		.loc 1 103 11 is_stmt 0 view .LVU180
+ 497 0074 36EEA77A 		vadd.f32	s14, s13, s15
+ 498              	.LVL55:
+ 104:lr_filter.cpp ****     float a1 = -2.0f * cos_w0;
+ 499              		.loc 1 104 5 is_stmt 1 view .LVU181
+ 105:lr_filter.cpp ****     float a2 = 1 - alpha / A;
+ 500              		.loc 1 105 5 view .LVU182
+ 501              		.loc 1 105 11 is_stmt 0 view .LVU183
+ 502 0078 77EEE67A 		vsub.f32	s15, s15, s13
+ 503              	.LVL56:
+ 106:lr_filter.cpp **** 
+ 107:lr_filter.cpp ****     // Normalize (important!)
+ 108:lr_filter.cpp ****     b0 /= a0;
+ 504              		.loc 1 108 5 is_stmt 1 view .LVU184
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 20
+
+
+ 109:lr_filter.cpp ****     b1 /= a0;
+ 505              		.loc 1 109 5 view .LVU185
+ 108:lr_filter.cpp ****     b1 /= a0;
+ 506              		.loc 1 108 8 is_stmt 0 view .LVU186
+ 507 007c 85EE875A 		vdiv.f32	s10, s11, s14
+ 508              	.LVL57:
+ 110:lr_filter.cpp ****     b2 /= a0;
+ 111:lr_filter.cpp ****     a1 /= a0;
+ 112:lr_filter.cpp ****     a2 /= a0;
+ 113:lr_filter.cpp **** 
+ 114:lr_filter.cpp ****     b0_ = b0;
+ 115:lr_filter.cpp ****     b1_ = b1;
+ 116:lr_filter.cpp ****     b2_ = b2;
+ 117:lr_filter.cpp ****     a0_ = a0;
+ 509              		.loc 1 117 9 view .LVU187
+ 510 0080 84ED077A 		vstr.32	s14, [r4, #28]
+ 109:lr_filter.cpp ****     b2 /= a0;
+ 511              		.loc 1 109 8 view .LVU188
+ 512 0084 C8EE076A 		vdiv.f32	s13, s16, s14
+ 513              	.LVL58:
+ 110:lr_filter.cpp ****     b2 /= a0;
+ 514              		.loc 1 110 5 is_stmt 1 view .LVU189
+ 111:lr_filter.cpp ****     a2 /= a0;
+ 515              		.loc 1 111 5 view .LVU190
+ 112:lr_filter.cpp **** 
+ 516              		.loc 1 112 5 view .LVU191
+ 114:lr_filter.cpp ****     b1_ = b1;
+ 517              		.loc 1 114 5 view .LVU192
+ 110:lr_filter.cpp ****     a1 /= a0;
+ 518              		.loc 1 110 8 is_stmt 0 view .LVU193
+ 519 0088 C6EE075A 		vdiv.f32	s11, s12, s14
+ 520              	.LVL59:
+ 112:lr_filter.cpp **** 
+ 521              		.loc 1 112 8 view .LVU194
+ 522 008c 87EE876A 		vdiv.f32	s12, s15, s14
+ 523              	.LVL60:
+ 114:lr_filter.cpp ****     b1_ = b1;
+ 524              		.loc 1 114 9 view .LVU195
+ 525 0090 84ED045A 		vstr.32	s10, [r4, #16]
+ 115:lr_filter.cpp ****     b2_ = b2;
+ 526              		.loc 1 115 5 is_stmt 1 view .LVU196
+ 118:lr_filter.cpp ****     a1_ = a1;
+ 119:lr_filter.cpp ****     a2_ = a2; 
+ 120:lr_filter.cpp **** 
+ 121:lr_filter.cpp **** }
+ 527              		.loc 1 121 1 is_stmt 0 view .LVU197
+ 528 0094 BDEC048B 		vldm	sp!, {d8-d9}
+ 529              		.cfi_restore 82
+ 530              		.cfi_restore 83
+ 531              		.cfi_restore 80
+ 532              		.cfi_restore 81
+ 533              		.cfi_def_cfa_offset 8
+ 534              	.LVL61:
+ 115:lr_filter.cpp ****     b2_ = b2;
+ 535              		.loc 1 115 9 view .LVU198
+ 536 0098 C4ED056A 		vstr.32	s13, [r4, #20]
+ 116:lr_filter.cpp ****     a0_ = a0;
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 21
+
+
+ 537              		.loc 1 116 5 is_stmt 1 view .LVU199
+ 118:lr_filter.cpp ****     a1_ = a1;
+ 538              		.loc 1 118 9 is_stmt 0 view .LVU200
+ 539 009c C4ED086A 		vstr.32	s13, [r4, #32]
+ 116:lr_filter.cpp ****     a0_ = a0;
+ 540              		.loc 1 116 9 view .LVU201
+ 541 00a0 C4ED065A 		vstr.32	s11, [r4, #24]
+ 117:lr_filter.cpp ****     a1_ = a1;
+ 542              		.loc 1 117 5 is_stmt 1 view .LVU202
+ 118:lr_filter.cpp ****     a1_ = a1;
+ 543              		.loc 1 118 5 view .LVU203
+ 119:lr_filter.cpp **** 
+ 544              		.loc 1 119 5 view .LVU204
+ 119:lr_filter.cpp **** 
+ 545              		.loc 1 119 9 is_stmt 0 view .LVU205
+ 546 00a4 84ED096A 		vstr.32	s12, [r4, #36]
+ 547              		.loc 1 121 1 view .LVU206
+ 548 00a8 10BD     		pop	{r4, pc}
+ 549              	.LVL62:
+ 550              	.L19:
+ 551              		.loc 1 121 1 view .LVU207
+ 552 00aa 00BF     		.align	2
+ 553              	.L18:
+ 554 00ac DB0FC940 		.word	1086918619
+ 555 00b0 F304B53F 		.word	1068827891
+ 556 00b4 00002042 		.word	1109393408
+ 557              		.cfi_endproc
+ 558              	.LFE573:
+ 560              		.section	.text._ZN8PKBiquad4InitEf,"ax",%progbits
+ 561              		.align	1
+ 562              		.p2align 2,,3
+ 563              		.global	_ZN8PKBiquad4InitEf
+ 564              		.syntax unified
+ 565              		.thumb
+ 566              		.thumb_func
+ 568              	_ZN8PKBiquad4InitEf:
+ 569              	.LVL63:
+ 570              	.LFB570:
+  14:lr_filter.cpp ****     sr_ = samplerate;
+ 571              		.loc 1 14 39 is_stmt 1 view -0
+ 572              		.cfi_startproc
+ 573              		@ args = 0, pretend = 0, frame = 0
+ 574              		@ frame_needed = 0, uses_anonymous_args = 0
+ 575              		@ link register save eliminated.
+  15:lr_filter.cpp ****     SetCutoffAndGain(500.f, 0.f);
+ 576              		.loc 1 15 5 view .LVU209
+  14:lr_filter.cpp ****     sr_ = samplerate;
+ 577              		.loc 1 14 39 is_stmt 0 view .LVU210
+ 578 0000 F0EE407A 		vmov.f32	s15, s0
+  16:lr_filter.cpp **** }
+ 579              		.loc 1 16 21 view .LVU211
+ 580 0004 DFED030A 		vldr.32	s1, .L21
+ 581 0008 9FED030A 		vldr.32	s0, .L21+4
+ 582              	.LVL64:
+  15:lr_filter.cpp ****     SetCutoffAndGain(500.f, 0.f);
+ 583              		.loc 1 15 9 view .LVU212
+ 584 000c C0ED007A 		vstr.32	s15, [r0]
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 22
+
+
+  16:lr_filter.cpp **** }
+ 585              		.loc 1 16 5 is_stmt 1 view .LVU213
+  16:lr_filter.cpp **** }
+ 586              		.loc 1 16 21 is_stmt 0 view .LVU214
+ 587 0010 FFF7FEBF 		b	_ZN8PKBiquad16SetCutoffAndGainEff
+ 588              	.LVL65:
+ 589              	.L22:
+  16:lr_filter.cpp **** }
+ 590              		.loc 1 16 21 view .LVU215
+ 591              		.align	2
+ 592              	.L21:
+ 593 0014 00000000 		.word	0
+ 594 0018 0000FA43 		.word	1140457472
+ 595              		.cfi_endproc
+ 596              	.LFE570:
+ 598              		.section	.text._ZN8LPBiquad7ProcessEf,"ax",%progbits
+ 599              		.align	1
+ 600              		.p2align 2,,3
+ 601              		.global	_ZN8LPBiquad7ProcessEf
+ 602              		.syntax unified
+ 603              		.thumb
+ 604              		.thumb_func
+ 606              	_ZN8LPBiquad7ProcessEf:
+ 607              	.LVL66:
+ 608              	.LFB574:
+ 122:lr_filter.cpp **** 
+ 123:lr_filter.cpp **** float LPBiquad::Process(float in)
+ 124:lr_filter.cpp **** {
+ 609              		.loc 1 124 1 is_stmt 1 view -0
+ 610              		.cfi_startproc
+ 611              		@ args = 0, pretend = 0, frame = 0
+ 612              		@ frame_needed = 0, uses_anonymous_args = 0
+ 613              		@ link register save eliminated.
+ 125:lr_filter.cpp ****     float xn, yn;
+ 614              		.loc 1 125 5 view .LVU217
+ 126:lr_filter.cpp ****     float a1 = a1_, a2 = a2_;
+ 615              		.loc 1 126 5 view .LVU218
+ 127:lr_filter.cpp ****     float b0 = b0_, b1 = b1_, b2 = b2_;
+ 616              		.loc 1 127 5 view .LVU219
+ 128:lr_filter.cpp ****     float xnm1 = xnm1_, xnm2 = xnm2_, ynm1 = ynm1_, ynm2 = ynm2_;
+ 617              		.loc 1 128 5 view .LVU220
+ 618              		.loc 1 128 11 is_stmt 0 view .LVU221
+ 619 0000 D0ED0A6A 		vldr.32	s13, [r0, #40]
+ 620              	.LVL67:
+ 124:lr_filter.cpp ****     float xn, yn;
+ 621              		.loc 1 124 1 view .LVU222
+ 622 0004 B0EE407A 		vmov.f32	s14, s0
+ 129:lr_filter.cpp **** 
+ 130:lr_filter.cpp ****     xn   = in;
+ 131:lr_filter.cpp ****     yn   = b0 * xn + b1 * xnm1 + b2 * xnm2 - a1 * ynm1 - a2 * ynm2;
+ 623              		.loc 1 131 25 view .LVU223
+ 624 0008 D0ED047A 		vldr.32	s15, [r0, #16]
+ 625              		.loc 1 131 20 view .LVU224
+ 626 000c D0ED033A 		vldr.32	s7, [r0, #12]
+ 627              		.loc 1 131 25 view .LVU225
+ 628 0010 26EEA70A 		vmul.f32	s0, s13, s15
+ 629              	.LVL68:
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 23
+
+
+ 630              		.loc 1 131 32 view .LVU226
+ 631 0014 D0ED0B4A 		vldr.32	s9, [r0, #44]
+ 632 0018 90ED054A 		vldr.32	s8, [r0, #20]
+ 128:lr_filter.cpp **** 
+ 633              		.loc 1 128 39 view .LVU227
+ 634 001c D0ED0C7A 		vldr.32	s15, [r0, #48]
+ 635              	.LVL69:
+ 130:lr_filter.cpp ****     yn   = b0 * xn + b1 * xnm1 + b2 * xnm2 - a1 * ynm1 - a2 * ynm2;
+ 636              		.loc 1 130 5 is_stmt 1 view .LVU228
+ 637              		.loc 1 131 5 view .LVU229
+ 638              		.loc 1 131 20 is_stmt 0 view .LVU230
+ 639 0020 A3EE870A 		vfma.f32	s0, s7, s14
+ 640              		.loc 1 131 44 view .LVU231
+ 641 0024 90ED075A 		vldr.32	s10, [r0, #28]
+ 642              		.loc 1 131 10 view .LVU232
+ 643 0028 90ED0D6A 		vldr.32	s12, [r0, #52]
+ 644 002c D0ED085A 		vldr.32	s11, [r0, #32]
+ 132:lr_filter.cpp ****     xnm2 = xnm1;
+ 133:lr_filter.cpp ****     xnm1 = xn;
+ 134:lr_filter.cpp ****     ynm2 = ynm1;
+ 135:lr_filter.cpp ****     ynm1 = yn;
+ 136:lr_filter.cpp **** 
+ 137:lr_filter.cpp ****     xnm1_ = xnm1;
+ 645              		.loc 1 137 11 view .LVU233
+ 646 0030 80ED0A7A 		vstr.32	s14, [r0, #40]
+ 138:lr_filter.cpp ****     xnm2_ = xnm2;
+ 647              		.loc 1 138 11 view .LVU234
+ 648 0034 C0ED0B6A 		vstr.32	s13, [r0, #44]
+ 649              	.LVL70:
+ 139:lr_filter.cpp ****     ynm1_ = ynm1;
+ 140:lr_filter.cpp ****     ynm2_ = ynm2;
+ 650              		.loc 1 140 11 view .LVU235
+ 651 0038 C0ED0D7A 		vstr.32	s15, [r0, #52]
+ 652              	.LVL71:
+ 131:lr_filter.cpp ****     xnm2 = xnm1;
+ 653              		.loc 1 131 32 view .LVU236
+ 654 003c A4EE240A 		vfma.f32	s0, s8, s9
+ 131:lr_filter.cpp ****     xnm2 = xnm1;
+ 655              		.loc 1 131 44 view .LVU237
+ 656 0040 A5EE670A 		vfms.f32	s0, s10, s15
+ 131:lr_filter.cpp ****     xnm2 = xnm1;
+ 657              		.loc 1 131 10 view .LVU238
+ 658 0044 A5EEC60A 		vfms.f32	s0, s11, s12
+ 659              	.LVL72:
+ 132:lr_filter.cpp ****     xnm1 = xn;
+ 660              		.loc 1 132 5 is_stmt 1 view .LVU239
+ 133:lr_filter.cpp ****     ynm2 = ynm1;
+ 661              		.loc 1 133 5 view .LVU240
+ 134:lr_filter.cpp ****     ynm1 = yn;
+ 662              		.loc 1 134 5 view .LVU241
+ 135:lr_filter.cpp **** 
+ 663              		.loc 1 135 5 view .LVU242
+ 137:lr_filter.cpp ****     xnm2_ = xnm2;
+ 664              		.loc 1 137 5 view .LVU243
+ 138:lr_filter.cpp ****     ynm1_ = ynm1;
+ 665              		.loc 1 138 5 view .LVU244
+ 139:lr_filter.cpp ****     ynm2_ = ynm2;
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 24
+
+
+ 666              		.loc 1 139 5 view .LVU245
+ 139:lr_filter.cpp ****     ynm2_ = ynm2;
+ 667              		.loc 1 139 11 is_stmt 0 view .LVU246
+ 668 0048 80ED0C0A 		vstr.32	s0, [r0, #48]
+ 669              		.loc 1 140 5 is_stmt 1 view .LVU247
+ 141:lr_filter.cpp **** 
+ 142:lr_filter.cpp ****     return yn;
+ 670              		.loc 1 142 5 view .LVU248
+ 143:lr_filter.cpp **** }
+ 671              		.loc 1 143 1 is_stmt 0 view .LVU249
+ 672 004c 7047     		bx	lr
+ 673              		.cfi_endproc
+ 674              	.LFE574:
+ 676 004e 00BF     		.section	.text._ZN8HPBiquad7ProcessEf,"ax",%progbits
+ 677              		.align	1
+ 678              		.p2align 2,,3
+ 679              		.global	_ZN8HPBiquad7ProcessEf
+ 680              		.syntax unified
+ 681              		.thumb
+ 682              		.thumb_func
+ 684              	_ZN8HPBiquad7ProcessEf:
+ 685              	.LVL73:
+ 686              	.LFB575:
+ 144:lr_filter.cpp **** 
+ 145:lr_filter.cpp **** float HPBiquad::Process(float in)
+ 146:lr_filter.cpp **** {
+ 687              		.loc 1 146 1 is_stmt 1 view -0
+ 688              		.cfi_startproc
+ 689              		@ args = 0, pretend = 0, frame = 0
+ 690              		@ frame_needed = 0, uses_anonymous_args = 0
+ 691              		@ link register save eliminated.
+ 147:lr_filter.cpp ****     float xn, yn;
+ 692              		.loc 1 147 5 view .LVU251
+ 148:lr_filter.cpp ****     float a1 = a1_, a2 = a2_;
+ 693              		.loc 1 148 5 view .LVU252
+ 149:lr_filter.cpp ****     float b0 = b0_, b1 = b1_, b2 = b2_;
+ 694              		.loc 1 149 5 view .LVU253
+ 150:lr_filter.cpp ****     float xnm1 = xnm1_, xnm2 = xnm2_, ynm1 = ynm1_, ynm2 = ynm2_;
+ 695              		.loc 1 150 5 view .LVU254
+ 696              		.loc 1 150 11 is_stmt 0 view .LVU255
+ 697 0000 D0ED0A6A 		vldr.32	s13, [r0, #40]
+ 698              	.LVL74:
+ 146:lr_filter.cpp ****     float xn, yn;
+ 699              		.loc 1 146 1 view .LVU256
+ 700 0004 B0EE407A 		vmov.f32	s14, s0
+ 151:lr_filter.cpp **** 
+ 152:lr_filter.cpp ****     xn   = in;
+ 153:lr_filter.cpp ****     yn   = b0 * xn + b1 * xnm1 + b2 * xnm2 - a1 * ynm1 - a2 * ynm2;
+ 701              		.loc 1 153 25 view .LVU257
+ 702 0008 D0ED047A 		vldr.32	s15, [r0, #16]
+ 703              		.loc 1 153 20 view .LVU258
+ 704 000c D0ED033A 		vldr.32	s7, [r0, #12]
+ 705              		.loc 1 153 25 view .LVU259
+ 706 0010 26EEA70A 		vmul.f32	s0, s13, s15
+ 707              	.LVL75:
+ 708              		.loc 1 153 32 view .LVU260
+ 709 0014 D0ED0B4A 		vldr.32	s9, [r0, #44]
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 25
+
+
+ 710 0018 90ED054A 		vldr.32	s8, [r0, #20]
+ 150:lr_filter.cpp **** 
+ 711              		.loc 1 150 39 view .LVU261
+ 712 001c D0ED0C7A 		vldr.32	s15, [r0, #48]
+ 713              	.LVL76:
+ 152:lr_filter.cpp ****     yn   = b0 * xn + b1 * xnm1 + b2 * xnm2 - a1 * ynm1 - a2 * ynm2;
+ 714              		.loc 1 152 5 is_stmt 1 view .LVU262
+ 715              		.loc 1 153 5 view .LVU263
+ 716              		.loc 1 153 20 is_stmt 0 view .LVU264
+ 717 0020 A3EE870A 		vfma.f32	s0, s7, s14
+ 718              		.loc 1 153 44 view .LVU265
+ 719 0024 90ED075A 		vldr.32	s10, [r0, #28]
+ 720              		.loc 1 153 10 view .LVU266
+ 721 0028 90ED0D6A 		vldr.32	s12, [r0, #52]
+ 722 002c D0ED085A 		vldr.32	s11, [r0, #32]
+ 154:lr_filter.cpp ****     xnm2 = xnm1;
+ 155:lr_filter.cpp ****     xnm1 = xn;
+ 156:lr_filter.cpp ****     ynm2 = ynm1;
+ 157:lr_filter.cpp ****     ynm1 = yn;
+ 158:lr_filter.cpp **** 
+ 159:lr_filter.cpp ****     xnm1_ = xnm1;
+ 723              		.loc 1 159 11 view .LVU267
+ 724 0030 80ED0A7A 		vstr.32	s14, [r0, #40]
+ 160:lr_filter.cpp ****     xnm2_ = xnm2;
+ 725              		.loc 1 160 11 view .LVU268
+ 726 0034 C0ED0B6A 		vstr.32	s13, [r0, #44]
+ 727              	.LVL77:
+ 161:lr_filter.cpp ****     ynm1_ = ynm1;
+ 162:lr_filter.cpp ****     ynm2_ = ynm2;
+ 728              		.loc 1 162 11 view .LVU269
+ 729 0038 C0ED0D7A 		vstr.32	s15, [r0, #52]
+ 730              	.LVL78:
+ 153:lr_filter.cpp ****     xnm2 = xnm1;
+ 731              		.loc 1 153 32 view .LVU270
+ 732 003c A4EE240A 		vfma.f32	s0, s8, s9
+ 153:lr_filter.cpp ****     xnm2 = xnm1;
+ 733              		.loc 1 153 44 view .LVU271
+ 734 0040 A5EE670A 		vfms.f32	s0, s10, s15
+ 153:lr_filter.cpp ****     xnm2 = xnm1;
+ 735              		.loc 1 153 10 view .LVU272
+ 736 0044 A5EEC60A 		vfms.f32	s0, s11, s12
+ 737              	.LVL79:
+ 154:lr_filter.cpp ****     xnm1 = xn;
+ 738              		.loc 1 154 5 is_stmt 1 view .LVU273
+ 155:lr_filter.cpp ****     ynm2 = ynm1;
+ 739              		.loc 1 155 5 view .LVU274
+ 156:lr_filter.cpp ****     ynm1 = yn;
+ 740              		.loc 1 156 5 view .LVU275
+ 157:lr_filter.cpp **** 
+ 741              		.loc 1 157 5 view .LVU276
+ 159:lr_filter.cpp ****     xnm2_ = xnm2;
+ 742              		.loc 1 159 5 view .LVU277
+ 160:lr_filter.cpp ****     ynm1_ = ynm1;
+ 743              		.loc 1 160 5 view .LVU278
+ 161:lr_filter.cpp ****     ynm2_ = ynm2;
+ 744              		.loc 1 161 5 view .LVU279
+ 161:lr_filter.cpp ****     ynm2_ = ynm2;
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 26
+
+
+ 745              		.loc 1 161 11 is_stmt 0 view .LVU280
+ 746 0048 80ED0C0A 		vstr.32	s0, [r0, #48]
+ 747              		.loc 1 162 5 is_stmt 1 view .LVU281
+ 163:lr_filter.cpp **** 
+ 164:lr_filter.cpp ****     return yn;
+ 748              		.loc 1 164 5 view .LVU282
+ 165:lr_filter.cpp **** }
+ 749              		.loc 1 165 1 is_stmt 0 view .LVU283
+ 750 004c 7047     		bx	lr
+ 751              		.cfi_endproc
+ 752              	.LFE575:
+ 754 004e 00BF     		.section	.text._ZN10TenBandGEQ4InitEf,"ax",%progbits
+ 755              		.align	1
+ 756              		.p2align 2,,3
+ 757              		.global	_ZN10TenBandGEQ4InitEf
+ 758              		.syntax unified
+ 759              		.thumb
+ 760              		.thumb_func
+ 762              	_ZN10TenBandGEQ4InitEf:
+ 763              	.LVL80:
+ 764              	.LFB576:
+ 166:lr_filter.cpp **** 
+ 167:lr_filter.cpp **** 
+ 168:lr_filter.cpp **** void TenBandGEQ::Init(float sample_rate) 
+ 169:lr_filter.cpp **** {
+ 765              		.loc 1 169 1 is_stmt 1 view -0
+ 766              		.cfi_startproc
+ 767              		@ args = 0, pretend = 0, frame = 0
+ 768              		@ frame_needed = 0, uses_anonymous_args = 0
+ 170:lr_filter.cpp ****     for (size_t i = 0; i < 10; i++)
+ 769              		.loc 1 170 5 view .LVU285
+ 770              	.LBB11:
+ 771              		.loc 1 170 26 view .LVU286
+ 772              	.LBE11:
+ 169:lr_filter.cpp ****     for (size_t i = 0; i < 10; i++)
+ 773              		.loc 1 169 1 is_stmt 0 view .LVU287
+ 774 0000 70B5     		push	{r4, r5, r6, lr}
+ 775              		.cfi_def_cfa_offset 16
+ 776              		.cfi_offset 4, -16
+ 777              		.cfi_offset 5, -12
+ 778              		.cfi_offset 6, -8
+ 779              		.cfi_offset 14, -4
+ 780 0002 2DED028B 		vpush.64	{d8}
+ 781              		.cfi_def_cfa_offset 24
+ 782              		.cfi_offset 80, -24
+ 783              		.cfi_offset 81, -20
+ 169:lr_filter.cpp ****     for (size_t i = 0; i < 10; i++)
+ 784              		.loc 1 169 1 view .LVU288
+ 785 0006 B0EE408A 		vmov.f32	s16, s0
+ 786 000a 0446     		mov	r4, r0
+ 787 000c 00F52075 		add	r5, r0, #640
+ 788 0010 00F52A76 		add	r6, r0, #680
+ 789              	.LVL81:
+ 790              	.L26:
+ 791              	.LBB14:
+ 171:lr_filter.cpp ****     {
+ 172:lr_filter.cpp ****         GEQ[i].Init(sample_rate);
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 27
+
+
+ 792              		.loc 1 172 9 is_stmt 1 discriminator 2 view .LVU289
+ 793              	.LBB12:
+ 794              	.LBI12:
+  14:lr_filter.cpp ****     sr_ = samplerate;
+ 795              		.loc 1 14 6 discriminator 2 view .LVU290
+ 796              	.LBB13:
+  15:lr_filter.cpp ****     SetCutoffAndGain(500.f, 0.f);
+ 797              		.loc 1 15 5 discriminator 2 view .LVU291
+  16:lr_filter.cpp **** }
+ 798              		.loc 1 16 21 is_stmt 0 discriminator 2 view .LVU292
+ 799 0014 2046     		mov	r0, r4
+ 800 0016 DFED0B0A 		vldr.32	s1, .L29
+ 801 001a 9FED0B0A 		vldr.32	s0, .L29+4
+  15:lr_filter.cpp ****     SetCutoffAndGain(500.f, 0.f);
+ 802              		.loc 1 15 9 discriminator 2 view .LVU293
+ 803 001e 84ED008A 		vstr.32	s16, [r4]
+  16:lr_filter.cpp **** }
+ 804              		.loc 1 16 5 is_stmt 1 discriminator 2 view .LVU294
+  16:lr_filter.cpp **** }
+ 805              		.loc 1 16 21 is_stmt 0 discriminator 2 view .LVU295
+ 806 0022 FFF7FEFF 		bl	_ZN8PKBiquad16SetCutoffAndGainEff
+ 807              	.LVL82:
+  16:lr_filter.cpp **** }
+ 808              		.loc 1 16 21 discriminator 2 view .LVU296
+ 809              	.LBE13:
+ 810              	.LBE12:
+ 173:lr_filter.cpp ****         GEQ[i].SetCutoffAndGain(cuttoffs_[i], 0.f);
+ 811              		.loc 1 173 9 is_stmt 1 discriminator 2 view .LVU297
+ 812              		.loc 1 173 32 is_stmt 0 discriminator 2 view .LVU298
+ 813 0026 B5EC010A 		vldmia.32	r5!, {s0}
+ 814 002a 2046     		mov	r0, r4
+ 815 002c DFED050A 		vldr.32	s1, .L29
+ 816 0030 FFF7FEFF 		bl	_ZN8PKBiquad16SetCutoffAndGainEff
+ 817              	.LVL83:
+ 170:lr_filter.cpp ****     {
+ 818              		.loc 1 170 5 is_stmt 1 discriminator 2 view .LVU299
+ 170:lr_filter.cpp ****     {
+ 819              		.loc 1 170 26 discriminator 2 view .LVU300
+ 820 0034 B542     		cmp	r5, r6
+ 821 0036 04F14004 		add	r4, r4, #64
+ 822 003a EBD1     		bne	.L26
+ 823              	.LBE14:
+ 174:lr_filter.cpp ****     }
+ 175:lr_filter.cpp **** }
+ 824              		.loc 1 175 1 is_stmt 0 view .LVU301
+ 825 003c BDEC028B 		vldm	sp!, {d8}
+ 826              		.cfi_restore 80
+ 827              		.cfi_restore 81
+ 828              		.cfi_def_cfa_offset 16
+ 829              	.LVL84:
+ 830              		.loc 1 175 1 view .LVU302
+ 831 0040 70BD     		pop	{r4, r5, r6, pc}
+ 832              	.LVL85:
+ 833              	.L30:
+ 834              		.loc 1 175 1 view .LVU303
+ 835 0042 00BF     		.align	2
+ 836              	.L29:
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 28
+
+
+ 837 0044 00000000 		.word	0
+ 838 0048 0000FA43 		.word	1140457472
+ 839              		.cfi_endproc
+ 840              	.LFE576:
+ 842              		.section	.text._ZN10TenBandGEQ7ProcessEf,"ax",%progbits
+ 843              		.align	1
+ 844              		.p2align 2,,3
+ 845              		.global	_ZN10TenBandGEQ7ProcessEf
+ 846              		.syntax unified
+ 847              		.thumb
+ 848              		.thumb_func
+ 850              	_ZN10TenBandGEQ7ProcessEf:
+ 851              	.LVL86:
+ 852              	.LFB577:
+ 176:lr_filter.cpp **** 
+ 177:lr_filter.cpp **** float TenBandGEQ::Process(float in)
+ 178:lr_filter.cpp **** {
+ 853              		.loc 1 178 1 is_stmt 1 view -0
+ 854              		.cfi_startproc
+ 855              		@ args = 0, pretend = 0, frame = 0
+ 856              		@ frame_needed = 0, uses_anonymous_args = 0
+ 179:lr_filter.cpp ****     float out = 0.f;
+ 857              		.loc 1 179 5 view .LVU305
+ 180:lr_filter.cpp ****     for (size_t i = 0; i < 10; i++)
+ 858              		.loc 1 180 5 view .LVU306
+ 859              	.LBB15:
+ 860              		.loc 1 180 26 view .LVU307
+ 861              	.LBE15:
+ 178:lr_filter.cpp ****     float out = 0.f;
+ 862              		.loc 1 178 1 is_stmt 0 view .LVU308
+ 863 0000 38B5     		push	{r3, r4, r5, lr}
+ 864              		.cfi_def_cfa_offset 16
+ 865              		.cfi_offset 3, -16
+ 866              		.cfi_offset 4, -12
+ 867              		.cfi_offset 5, -8
+ 868              		.cfi_offset 14, -4
+ 869 0002 2DED028B 		vpush.64	{d8}
+ 870              		.cfi_def_cfa_offset 24
+ 871              		.cfi_offset 80, -24
+ 872              		.cfi_offset 81, -20
+ 178:lr_filter.cpp ****     float out = 0.f;
+ 873              		.loc 1 178 1 view .LVU309
+ 874 0006 F0EE408A 		vmov.f32	s17, s0
+ 179:lr_filter.cpp ****     float out = 0.f;
+ 875              		.loc 1 179 11 view .LVU310
+ 876 000a 9FED0B8A 		vldr.32	s16, .L35
+ 877 000e 0446     		mov	r4, r0
+ 878 0010 00F52075 		add	r5, r0, #640
+ 879              	.LVL87:
+ 880              	.L32:
+ 881              	.LBB16:
+ 181:lr_filter.cpp ****     {
+ 182:lr_filter.cpp ****         out += GEQ[i].Process(in);
+ 882              		.loc 1 182 9 is_stmt 1 discriminator 2 view .LVU311
+ 883              		.loc 1 182 30 is_stmt 0 discriminator 2 view .LVU312
+ 884 0014 2046     		mov	r0, r4
+ 180:lr_filter.cpp ****     {
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 29
+
+
+ 885              		.loc 1 180 26 discriminator 2 view .LVU313
+ 886 0016 4034     		adds	r4, r4, #64
+ 887              		.loc 1 182 30 discriminator 2 view .LVU314
+ 888 0018 B0EE680A 		vmov.f32	s0, s17
+ 889 001c FFF7FEFF 		bl	_ZN8PKBiquad7ProcessEf
+ 890              	.LVL88:
+ 180:lr_filter.cpp ****     {
+ 891              		.loc 1 180 26 discriminator 2 view .LVU315
+ 892 0020 AC42     		cmp	r4, r5
+ 893              		.loc 1 182 13 discriminator 2 view .LVU316
+ 894 0022 38EE008A 		vadd.f32	s16, s16, s0
+ 895              	.LVL89:
+ 180:lr_filter.cpp ****     {
+ 896              		.loc 1 180 5 is_stmt 1 discriminator 2 view .LVU317
+ 180:lr_filter.cpp ****     {
+ 897              		.loc 1 180 26 discriminator 2 view .LVU318
+ 898 0026 F5D1     		bne	.L32
+ 899              	.LBE16:
+ 183:lr_filter.cpp ****     }
+ 184:lr_filter.cpp ****     return out / 10.f;
+ 900              		.loc 1 184 5 view .LVU319
+ 901              		.loc 1 184 18 is_stmt 0 view .LVU320
+ 902 0028 B2EE040A 		vmov.f32	s0, #1.0e+1
+ 185:lr_filter.cpp **** }
+ 903              		.loc 1 185 1 view .LVU321
+ 904 002c 88EE000A 		vdiv.f32	s0, s16, s0
+ 905 0030 BDEC028B 		vldm	sp!, {d8}
+ 906              		.cfi_restore 80
+ 907              		.cfi_restore 81
+ 908              		.cfi_def_cfa_offset 16
+ 909              	.LVL90:
+ 910              		.loc 1 185 1 view .LVU322
+ 911 0034 38BD     		pop	{r3, r4, r5, pc}
+ 912              	.LVL91:
+ 913              	.L36:
+ 914              		.loc 1 185 1 view .LVU323
+ 915 0036 00BF     		.align	2
+ 916              	.L35:
+ 917 0038 00000000 		.word	0
+ 918              		.cfi_endproc
+ 919              	.LFE577:
+ 921              		.section	.text._ZN10TenBandGEQ7SetGainEif,"ax",%progbits
+ 922              		.align	1
+ 923              		.p2align 2,,3
+ 924              		.global	_ZN10TenBandGEQ7SetGainEif
+ 925              		.syntax unified
+ 926              		.thumb
+ 927              		.thumb_func
+ 929              	_ZN10TenBandGEQ7SetGainEif:
+ 930              	.LVL92:
+ 931              	.LFB578:
+ 186:lr_filter.cpp **** 
+ 187:lr_filter.cpp **** void TenBandGEQ::SetGain(int index_band, float dB)
+ 188:lr_filter.cpp **** {
+ 932              		.loc 1 188 1 is_stmt 1 view -0
+ 933              		.cfi_startproc
+ 934              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 30
+
+
+ 935              		@ frame_needed = 0, uses_anonymous_args = 0
+ 936              		@ link register save eliminated.
+ 189:lr_filter.cpp ****     GEQ[index_band].SetCutoffAndGain(cuttoffs_[index_band], dB);
+ 937              		.loc 1 189 5 view .LVU325
+ 938              		.loc 1 189 37 is_stmt 0 view .LVU326
+ 939 0000 00EB8103 		add	r3, r0, r1, lsl #2
+ 188:lr_filter.cpp ****     GEQ[index_band].SetCutoffAndGain(cuttoffs_[index_band], dB);
+ 940              		.loc 1 188 1 view .LVU327
+ 941 0004 F0EE400A 		vmov.f32	s1, s0
+ 942              		.loc 1 189 37 view .LVU328
+ 943 0008 00EB8110 		add	r0, r0, r1, lsl #6
+ 944              	.LVL93:
+ 945              		.loc 1 189 37 view .LVU329
+ 946 000c 93EDA00A 		vldr.32	s0, [r3, #640]
+ 947              	.LVL94:
+ 948              		.loc 1 189 37 view .LVU330
+ 949 0010 FFF7FEBF 		b	_ZN8PKBiquad16SetCutoffAndGainEff
+ 950              	.LVL95:
+ 951              		.loc 1 189 37 view .LVU331
+ 952              		.cfi_endproc
+ 953              	.LFE578:
+ 955              		.text
+ 956              	.Letext0:
+ 957              		.file 3 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_abs.h"
+ 958              		.file 4 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/arm-none-eabi/thumb/v7
+ 959              		.file 5 "/Library/DaisyToolchain/0.2.0/arm/lib/gcc/arm-none-eabi/10.3.1/include/stddef.h"
+ 960              		.file 6 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/math.h"
+ 961              		.file 7 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/math.h"
+ 962              		.file 8 "lr_filter.h"
+ 963              		.file 9 "<built-in>"
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s 			page 31
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 lr_filter.cpp
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:19     .text._ZN8LPBiquad9SetCutoffEf:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:26     .text._ZN8LPBiquad9SetCutoffEf:0000000000000000 _ZN8LPBiquad9SetCutoffEf
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:154    .text._ZN8LPBiquad9SetCutoffEf:0000000000000088 $d
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:160    .text._ZN8LPBiquad4InitEf:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:167    .text._ZN8LPBiquad4InitEf:0000000000000000 _ZN8LPBiquad4InitEf
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:191    .text._ZN8LPBiquad4InitEf:0000000000000010 $d
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:196    .text._ZN8HPBiquad9SetCutoffEf:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:203    .text._ZN8HPBiquad9SetCutoffEf:0000000000000000 _ZN8HPBiquad9SetCutoffEf
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:333    .text._ZN8HPBiquad9SetCutoffEf:000000000000008c $d
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:339    .text._ZN8HPBiquad4InitEf:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:346    .text._ZN8HPBiquad4InitEf:0000000000000000 _ZN8HPBiquad4InitEf
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:370    .text._ZN8HPBiquad4InitEf:0000000000000010 $d
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:375    .text._ZN8PKBiquad16SetCutoffAndGainEff:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:382    .text._ZN8PKBiquad16SetCutoffAndGainEff:0000000000000000 _ZN8PKBiquad16SetCutoffAndGainEff
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:554    .text._ZN8PKBiquad16SetCutoffAndGainEff:00000000000000ac $d
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:561    .text._ZN8PKBiquad4InitEf:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:568    .text._ZN8PKBiquad4InitEf:0000000000000000 _ZN8PKBiquad4InitEf
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:593    .text._ZN8PKBiquad4InitEf:0000000000000014 $d
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:599    .text._ZN8LPBiquad7ProcessEf:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:606    .text._ZN8LPBiquad7ProcessEf:0000000000000000 _ZN8LPBiquad7ProcessEf
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:677    .text._ZN8HPBiquad7ProcessEf:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:684    .text._ZN8HPBiquad7ProcessEf:0000000000000000 _ZN8HPBiquad7ProcessEf
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:755    .text._ZN10TenBandGEQ4InitEf:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:762    .text._ZN10TenBandGEQ4InitEf:0000000000000000 _ZN10TenBandGEQ4InitEf
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:837    .text._ZN10TenBandGEQ4InitEf:0000000000000044 $d
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:843    .text._ZN10TenBandGEQ7ProcessEf:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:850    .text._ZN10TenBandGEQ7ProcessEf:0000000000000000 _ZN10TenBandGEQ7ProcessEf
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:917    .text._ZN10TenBandGEQ7ProcessEf:0000000000000038 $d
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:922    .text._ZN10TenBandGEQ7SetGainEif:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccT8QHxv.s:929    .text._ZN10TenBandGEQ7SetGainEif:0000000000000000 _ZN10TenBandGEQ7SetGainEif
+
+UNDEFINED SYMBOLS
+cosf
+sinf
+powf
+_ZN8PKBiquad7ProcessEf

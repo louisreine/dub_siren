@@ -1,0 +1,3414 @@
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 2
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"dub_siren.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.section	.text._ZN5daisy9DaisySeedD2Ev,"axG",%progbits,_ZN5daisy9DaisySeedD5Ev,comdat
+  19              		.align	1
+  20              		.p2align 2,,3
+  21              		.weak	_ZN5daisy9DaisySeedD2Ev
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	_ZN5daisy9DaisySeedD2Ev:
+  27              	.LVL0:
+  28              	.LFB2556:
+  29              		.file 1 "../../libDaisy//src/daisy_seed.h"
+   1:../../libDaisy//src/daisy_seed.h **** #pragma once
+   2:../../libDaisy//src/daisy_seed.h **** #ifndef DSY_SEED_H
+   3:../../libDaisy//src/daisy_seed.h **** #define DSY_SEED_H
+   4:../../libDaisy//src/daisy_seed.h **** 
+   5:../../libDaisy//src/daisy_seed.h **** #include "daisy.h"
+   6:../../libDaisy//src/daisy_seed.h **** 
+   7:../../libDaisy//src/daisy_seed.h **** //Uncomment this out if you're still using the rev2 hardware
+   8:../../libDaisy//src/daisy_seed.h **** //#define SEED_REV2
+   9:../../libDaisy//src/daisy_seed.h **** 
+  10:../../libDaisy//src/daisy_seed.h **** namespace daisy
+  11:../../libDaisy//src/daisy_seed.h **** {
+  12:../../libDaisy//src/daisy_seed.h **** /**
+  13:../../libDaisy//src/daisy_seed.h ****    @brief This is the higher-level interface for the Daisy board. \n 
+  14:../../libDaisy//src/daisy_seed.h ****     All basic peripheral configuration/initialization is setup here. \n
+  15:../../libDaisy//src/daisy_seed.h **** 
+  16:../../libDaisy//src/daisy_seed.h ****    @ingroup boards
+  17:../../libDaisy//src/daisy_seed.h **** */
+  18:../../libDaisy//src/daisy_seed.h **** class DaisySeed
+  19:../../libDaisy//src/daisy_seed.h **** {
+  20:../../libDaisy//src/daisy_seed.h ****   public:
+  21:../../libDaisy//src/daisy_seed.h ****     DaisySeed() {}
+  22:../../libDaisy//src/daisy_seed.h ****     ~DaisySeed() {}
+  30              		.loc 1 22 5 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+  35              	.LBB166:
+  36              	.LBI166:
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 2
+
+
+  37              		.file 2 "../../libDaisy//src/sys/system.h"
+   1:../../libDaisy//src/sys/system.h **** #ifndef DSY_SYSTEM_H
+   2:../../libDaisy//src/sys/system.h **** #define DSY_SYSTEM_H
+   3:../../libDaisy//src/sys/system.h **** 
+   4:../../libDaisy//src/sys/system.h **** #ifndef UNIT_TEST // for unit tests, a dummy implementation is provided below
+   5:../../libDaisy//src/sys/system.h **** 
+   6:../../libDaisy//src/sys/system.h **** #include <cstdint>
+   7:../../libDaisy//src/sys/system.h **** #include "per/tim.h"
+   8:../../libDaisy//src/sys/system.h **** 
+   9:../../libDaisy//src/sys/system.h **** namespace daisy
+  10:../../libDaisy//src/sys/system.h **** {
+  11:../../libDaisy//src/sys/system.h **** /** A handle for interacting with the Core System.
+  12:../../libDaisy//src/sys/system.h ****  ** This includes the Clock tree, MPU, global DMA initialization,
+  13:../../libDaisy//src/sys/system.h ****  ** cache handling, and any other necessary global initiailzation
+  14:../../libDaisy//src/sys/system.h ****  **
+  15:../../libDaisy//src/sys/system.h ****  ** @author shensley
+  16:../../libDaisy//src/sys/system.h ****  ** @ingroup system
+  17:../../libDaisy//src/sys/system.h ****  */
+  18:../../libDaisy//src/sys/system.h **** class System
+  19:../../libDaisy//src/sys/system.h **** {
+  20:../../libDaisy//src/sys/system.h ****   public:
+  21:../../libDaisy//src/sys/system.h ****     /** Contains settings for initializing the System */
+  22:../../libDaisy//src/sys/system.h ****     struct Config
+  23:../../libDaisy//src/sys/system.h ****     {
+  24:../../libDaisy//src/sys/system.h ****         /** Specifies the system clock frequency that feeds APB/AHB clocks, etc. */
+  25:../../libDaisy//src/sys/system.h ****         enum class SysClkFreq
+  26:../../libDaisy//src/sys/system.h ****         {
+  27:../../libDaisy//src/sys/system.h ****             FREQ_400MHZ,
+  28:../../libDaisy//src/sys/system.h ****             FREQ_480MHZ,
+  29:../../libDaisy//src/sys/system.h ****         };
+  30:../../libDaisy//src/sys/system.h **** 
+  31:../../libDaisy//src/sys/system.h ****         /** Method to call on the struct to set to defaults
+  32:../../libDaisy//src/sys/system.h ****          ** CPU Freq set to 400MHz
+  33:../../libDaisy//src/sys/system.h ****          ** Cache Enabled
+  34:../../libDaisy//src/sys/system.h ****          ** */
+  35:../../libDaisy//src/sys/system.h ****         void Defaults()
+  36:../../libDaisy//src/sys/system.h ****         {
+  37:../../libDaisy//src/sys/system.h ****             cpu_freq    = SysClkFreq::FREQ_400MHZ;
+  38:../../libDaisy//src/sys/system.h ****             use_dcache  = true;
+  39:../../libDaisy//src/sys/system.h ****             use_icache  = true;
+  40:../../libDaisy//src/sys/system.h ****             skip_clocks = false;
+  41:../../libDaisy//src/sys/system.h ****         }
+  42:../../libDaisy//src/sys/system.h **** 
+  43:../../libDaisy//src/sys/system.h ****         /** Method to call on the struct to set to boost mode:
+  44:../../libDaisy//src/sys/system.h ****          ** CPU Freq set to 480MHz
+  45:../../libDaisy//src/sys/system.h ****          ** Cache Enabled
+  46:../../libDaisy//src/sys/system.h ****          ** */
+  47:../../libDaisy//src/sys/system.h ****         void Boost()
+  48:../../libDaisy//src/sys/system.h ****         {
+  49:../../libDaisy//src/sys/system.h ****             cpu_freq    = SysClkFreq::FREQ_480MHZ;
+  50:../../libDaisy//src/sys/system.h ****             use_dcache  = true;
+  51:../../libDaisy//src/sys/system.h ****             use_icache  = true;
+  52:../../libDaisy//src/sys/system.h ****             skip_clocks = false;
+  53:../../libDaisy//src/sys/system.h ****         }
+  54:../../libDaisy//src/sys/system.h **** 
+  55:../../libDaisy//src/sys/system.h ****         SysClkFreq cpu_freq;
+  56:../../libDaisy//src/sys/system.h ****         bool       use_dcache;
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 3
+
+
+  57:../../libDaisy//src/sys/system.h ****         bool       use_icache;
+  58:../../libDaisy//src/sys/system.h ****         bool       skip_clocks;
+  59:../../libDaisy//src/sys/system.h ****     };
+  60:../../libDaisy//src/sys/system.h **** 
+  61:../../libDaisy//src/sys/system.h ****     /** Describes the different regions of memory available to the Daisy */
+  62:../../libDaisy//src/sys/system.h ****     enum MemoryRegion
+  63:../../libDaisy//src/sys/system.h ****     {
+  64:../../libDaisy//src/sys/system.h ****         INTERNAL_FLASH = 0,
+  65:../../libDaisy//src/sys/system.h ****         ITCMRAM,
+  66:../../libDaisy//src/sys/system.h ****         DTCMRAM,
+  67:../../libDaisy//src/sys/system.h ****         SRAM_D1,
+  68:../../libDaisy//src/sys/system.h ****         SRAM_D2,
+  69:../../libDaisy//src/sys/system.h ****         SRAM_D3,
+  70:../../libDaisy//src/sys/system.h ****         SDRAM,
+  71:../../libDaisy//src/sys/system.h ****         QSPI,
+  72:../../libDaisy//src/sys/system.h ****         INVALID_ADDRESS,
+  73:../../libDaisy//src/sys/system.h ****     };
+  74:../../libDaisy//src/sys/system.h **** 
+  75:../../libDaisy//src/sys/system.h ****     /** Bootloader struct for controlling bootloading parameters */
+  76:../../libDaisy//src/sys/system.h ****     struct BootInfo
+  77:../../libDaisy//src/sys/system.h ****     {
+  78:../../libDaisy//src/sys/system.h ****         enum class Type : uint32_t
+  79:../../libDaisy//src/sys/system.h ****         {
+  80:../../libDaisy//src/sys/system.h ****             INVALID      = 0x00000000,
+  81:../../libDaisy//src/sys/system.h ****             JUMP         = 0xDEADBEEF,
+  82:../../libDaisy//src/sys/system.h ****             SKIP_TIMEOUT = 0x5AFEB007,
+  83:../../libDaisy//src/sys/system.h ****             INF_TIMEOUT  = 0xB0074EFA,
+  84:../../libDaisy//src/sys/system.h ****         } status;
+  85:../../libDaisy//src/sys/system.h ****         uint32_t data;
+  86:../../libDaisy//src/sys/system.h ****         enum class Version : uint32_t
+  87:../../libDaisy//src/sys/system.h ****         {
+  88:../../libDaisy//src/sys/system.h ****             LT_v6_0 = 0, // Less than v6.0
+  89:../../libDaisy//src/sys/system.h ****             NONE,        // No bootloader present
+  90:../../libDaisy//src/sys/system.h ****             v6_0,        // v6.0
+  91:../../libDaisy//src/sys/system.h ****             v6_1,        // v6.1 or greater
+  92:../../libDaisy//src/sys/system.h ****             LAST
+  93:../../libDaisy//src/sys/system.h ****         } version;
+  94:../../libDaisy//src/sys/system.h ****     };
+  95:../../libDaisy//src/sys/system.h **** 
+  96:../../libDaisy//src/sys/system.h ****     System() {}
+  97:../../libDaisy//src/sys/system.h ****     ~System() {}
+  38              		.loc 2 97 5 view .LVU1
+  39              		.loc 2 97 5 is_stmt 0 view .LVU2
+  40              	.LBE166:
+  41              	.LBB167:
+  42              	.LBI167:
+  43              		.file 3 "../../libDaisy//src/hid/usb.h"
+   1:../../libDaisy//src/hid/usb.h **** #pragma once
+   2:../../libDaisy//src/hid/usb.h **** #ifndef DSY_HID_USB_H
+   3:../../libDaisy//src/hid/usb.h **** #define DSY_HID_USB_H
+   4:../../libDaisy//src/hid/usb.h **** #include <stdint.h>
+   5:../../libDaisy//src/hid/usb.h **** #include <stdlib.h>
+   6:../../libDaisy//src/hid/usb.h **** 
+   7:../../libDaisy//src/hid/usb.h **** namespace daisy
+   8:../../libDaisy//src/hid/usb.h **** /** @addtogroup human_interface
+   9:../../libDaisy//src/hid/usb.h ****     @{
+  10:../../libDaisy//src/hid/usb.h **** */
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 4
+
+
+  11:../../libDaisy//src/hid/usb.h **** 
+  12:../../libDaisy//src/hid/usb.h **** {
+  13:../../libDaisy//src/hid/usb.h **** /** 
+  14:../../libDaisy//src/hid/usb.h ****     @brief Interface for initializing and using the USB Peripherals on the daisy
+  15:../../libDaisy//src/hid/usb.h ****     @author Stephen Hensley
+  16:../../libDaisy//src/hid/usb.h ****     @date December 2019
+  17:../../libDaisy//src/hid/usb.h **** */
+  18:../../libDaisy//src/hid/usb.h **** class UsbHandle
+  19:../../libDaisy//src/hid/usb.h **** {
+  20:../../libDaisy//src/hid/usb.h ****   public:
+  21:../../libDaisy//src/hid/usb.h ****     /** Return values for USBHandle Functions */
+  22:../../libDaisy//src/hid/usb.h ****     enum class Result
+  23:../../libDaisy//src/hid/usb.h ****     {
+  24:../../libDaisy//src/hid/usb.h ****         OK,
+  25:../../libDaisy//src/hid/usb.h ****         ERR,
+  26:../../libDaisy//src/hid/usb.h ****     };
+  27:../../libDaisy//src/hid/usb.h **** 
+  28:../../libDaisy//src/hid/usb.h ****     /** Specified which of the two USB Peripherals to initialize. */
+  29:../../libDaisy//src/hid/usb.h ****     enum UsbPeriph
+  30:../../libDaisy//src/hid/usb.h ****     {
+  31:../../libDaisy//src/hid/usb.h ****         FS_INTERNAL, /**< Internal pin */
+  32:../../libDaisy//src/hid/usb.h ****         FS_EXTERNAL, /**< FS External D+ pin is Pin 38 (GPIO32). FS External D- pin is Pin 37 (GPIO
+  33:../../libDaisy//src/hid/usb.h ****         FS_BOTH,     /**< Both */
+  34:../../libDaisy//src/hid/usb.h ****     };
+  35:../../libDaisy//src/hid/usb.h **** 
+  36:../../libDaisy//src/hid/usb.h **** 
+  37:../../libDaisy//src/hid/usb.h ****     /** Function called upon reception of a buffer */
+  38:../../libDaisy//src/hid/usb.h ****     typedef void (*ReceiveCallback)(uint8_t* buff, uint32_t* len);
+  39:../../libDaisy//src/hid/usb.h **** 
+  40:../../libDaisy//src/hid/usb.h ****     UsbHandle() {}
+  41:../../libDaisy//src/hid/usb.h **** 
+  42:../../libDaisy//src/hid/usb.h ****     ~UsbHandle() {}
+  44              		.loc 3 42 5 is_stmt 1 view .LVU3
+  45              		.loc 3 42 5 is_stmt 0 view .LVU4
+  46              	.LBE167:
+  47              	.LBB168:
+  48              	.LBI168:
+  49              		.file 4 "../../libDaisy//src/per/adc.h"
+   1:../../libDaisy//src/per/adc.h **** #pragma once
+   2:../../libDaisy//src/per/adc.h **** #ifndef DSY_ADC_H
+   3:../../libDaisy//src/per/adc.h **** #define DSY_ADC_H /**< Macro */
+   4:../../libDaisy//src/per/adc.h **** #include <stdint.h>
+   5:../../libDaisy//src/per/adc.h **** #include <stdlib.h>
+   6:../../libDaisy//src/per/adc.h **** #include "daisy_core.h"
+   7:../../libDaisy//src/per/adc.h **** #include "per/gpio.h"
+   8:../../libDaisy//src/per/adc.h **** 
+   9:../../libDaisy//src/per/adc.h **** #define DSY_ADC_MAX_CHANNELS 16 /**< Maximum number of ADC channels */
+  10:../../libDaisy//src/per/adc.h **** 
+  11:../../libDaisy//src/per/adc.h **** namespace daisy
+  12:../../libDaisy//src/per/adc.h **** {
+  13:../../libDaisy//src/per/adc.h **** /** @addtogroup per_analog
+  14:../../libDaisy//src/per/adc.h ****     @{
+  15:../../libDaisy//src/per/adc.h **** */
+  16:../../libDaisy//src/per/adc.h **** 
+  17:../../libDaisy//src/per/adc.h **** /* While there may not be many configuration options here,
+  18:../../libDaisy//src/per/adc.h **** using a struct like this allows us to add more configuration
+  19:../../libDaisy//src/per/adc.h **** later without breaking existing functionality.
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 5
+
+
+  20:../../libDaisy//src/per/adc.h **** */
+  21:../../libDaisy//src/per/adc.h **** 
+  22:../../libDaisy//src/per/adc.h **** /** @brief   Configuration Structure for an ADC Channel 
+  23:../../libDaisy//src/per/adc.h ****  *  @details This can be used to configure a a single input, 
+  24:../../libDaisy//src/per/adc.h ****  *           or a multiplexed input, allowing up to 8 inputs on 
+  25:../../libDaisy//src/per/adc.h ****  *           one channel.
+  26:../../libDaisy//src/per/adc.h ****  *  @note    Sharing data lines to multiple muxes _is_ possible, but
+  27:../../libDaisy//src/per/adc.h ****  *           each channel sharing data lines must be set to the maximum
+  28:../../libDaisy//src/per/adc.h ****  *           number of channels, even if some multiplexers have fewer
+  29:../../libDaisy//src/per/adc.h ****  *           inputs connected.
+  30:../../libDaisy//src/per/adc.h **** */
+  31:../../libDaisy//src/per/adc.h **** struct AdcChannelConfig
+  32:../../libDaisy//src/per/adc.h **** {
+  33:../../libDaisy//src/per/adc.h ****     /** Which pin to use for multiplexing */
+  34:../../libDaisy//src/per/adc.h ****     enum MuxPin
+  35:../../libDaisy//src/per/adc.h ****     {
+  36:../../libDaisy//src/per/adc.h ****         MUX_SEL_0,    /**< & */
+  37:../../libDaisy//src/per/adc.h ****         MUX_SEL_1,    /**< & */
+  38:../../libDaisy//src/per/adc.h ****         MUX_SEL_2,    /**< & */
+  39:../../libDaisy//src/per/adc.h ****         MUX_SEL_LAST, /**< & */
+  40:../../libDaisy//src/per/adc.h ****     };
+  41:../../libDaisy//src/per/adc.h **** 
+  42:../../libDaisy//src/per/adc.h ****     /** \brief per channel conversion speed added to fixed time based on bitdepth, etc. */
+  43:../../libDaisy//src/per/adc.h ****     enum ConversionSpeed
+  44:../../libDaisy//src/per/adc.h ****     {
+  45:../../libDaisy//src/per/adc.h ****         SPEED_1CYCLES_5,
+  46:../../libDaisy//src/per/adc.h ****         SPEED_2CYCLES_5,
+  47:../../libDaisy//src/per/adc.h ****         SPEED_8CYCLES_5,
+  48:../../libDaisy//src/per/adc.h ****         SPEED_16CYCLES_5,
+  49:../../libDaisy//src/per/adc.h ****         SPEED_32CYCLES_5,
+  50:../../libDaisy//src/per/adc.h ****         SPEED_64CYCLES_5,
+  51:../../libDaisy//src/per/adc.h ****         SPEED_387CYCLES_5,
+  52:../../libDaisy//src/per/adc.h ****         SPEED_810CYCLES_5,
+  53:../../libDaisy//src/per/adc.h ****     };
+  54:../../libDaisy//src/per/adc.h **** 
+  55:../../libDaisy//src/per/adc.h ****     /** Initializes a single ADC pin as an ADC. 
+  56:../../libDaisy//src/per/adc.h ****     \param pin Pin to init.
+  57:../../libDaisy//src/per/adc.h ****     \param speed conversion speed for this pin defaults to 8.5 cycles
+  58:../../libDaisy//src/per/adc.h ****      */
+  59:../../libDaisy//src/per/adc.h ****     void InitSingle(dsy_gpio_pin pin, ConversionSpeed speed = SPEED_8CYCLES_5);
+  60:../../libDaisy//src/per/adc.h **** 
+  61:../../libDaisy//src/per/adc.h ****     /** 
+  62:../../libDaisy//src/per/adc.h ****     Initializes a single ADC pin as a Multiplexed ADC.
+  63:../../libDaisy//src/per/adc.h ****     Requires a CD405X Multiplexer connected to the pin.
+  64:../../libDaisy//src/per/adc.h ****     You only need to supply the mux pins that are required,
+  65:../../libDaisy//src/per/adc.h ****     e.g. a 4052 mux would only require mux_0 and mux_1.
+  66:../../libDaisy//src/per/adc.h ****     Internal Callbacks handle the pin addressing.
+  67:../../libDaisy//src/per/adc.h ****     \param adc_pin &
+  68:../../libDaisy//src/per/adc.h ****     \param mux_channels must be 1-8
+  69:../../libDaisy//src/per/adc.h ****     \param mux_0 First mux pin
+  70:../../libDaisy//src/per/adc.h ****     \param mux_1 Second mux pin
+  71:../../libDaisy//src/per/adc.h ****     \param mux_2 Third mux pin
+  72:../../libDaisy//src/per/adc.h ****     \param speed conversion speed for this pin defaults to 8.5 cycles
+  73:../../libDaisy//src/per/adc.h ****     */
+  74:../../libDaisy//src/per/adc.h ****     void InitMux(dsy_gpio_pin    adc_pin,
+  75:../../libDaisy//src/per/adc.h ****                  size_t          mux_channels,
+  76:../../libDaisy//src/per/adc.h ****                  dsy_gpio_pin    mux_0,
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 6
+
+
+  77:../../libDaisy//src/per/adc.h ****                  dsy_gpio_pin    mux_1 = {DSY_GPIOX, 0},
+  78:../../libDaisy//src/per/adc.h ****                  dsy_gpio_pin    mux_2 = {DSY_GPIOX, 0},
+  79:../../libDaisy//src/per/adc.h ****                  ConversionSpeed speed = SPEED_8CYCLES_5);
+  80:../../libDaisy//src/per/adc.h **** 
+  81:../../libDaisy//src/per/adc.h ****     dsy_gpio        pin_;                   /**< & */
+  82:../../libDaisy//src/per/adc.h ****     dsy_gpio        mux_pin_[MUX_SEL_LAST]; /**< & */
+  83:../../libDaisy//src/per/adc.h ****     uint8_t         mux_channels_;          /**< & */
+  84:../../libDaisy//src/per/adc.h ****     ConversionSpeed speed_;
+  85:../../libDaisy//src/per/adc.h **** };
+  86:../../libDaisy//src/per/adc.h **** 
+  87:../../libDaisy//src/per/adc.h **** /**
+  88:../../libDaisy//src/per/adc.h ****    @brief Handler for analog to digital conversion
+  89:../../libDaisy//src/per/adc.h **** */
+  90:../../libDaisy//src/per/adc.h **** class AdcHandle
+  91:../../libDaisy//src/per/adc.h **** {
+  92:../../libDaisy//src/per/adc.h ****   public:
+  93:../../libDaisy//src/per/adc.h ****     /** Supported oversampling amounts */
+  94:../../libDaisy//src/per/adc.h ****     enum OverSampling
+  95:../../libDaisy//src/per/adc.h ****     {
+  96:../../libDaisy//src/per/adc.h ****         OVS_NONE, /**< & */
+  97:../../libDaisy//src/per/adc.h ****         OVS_4,    /**< & */
+  98:../../libDaisy//src/per/adc.h ****         OVS_8,    /**< & */
+  99:../../libDaisy//src/per/adc.h ****         OVS_16,   /**< & */
+ 100:../../libDaisy//src/per/adc.h ****         OVS_32,   /**< & */
+ 101:../../libDaisy//src/per/adc.h ****         OVS_64,   /**< & */
+ 102:../../libDaisy//src/per/adc.h ****         OVS_128,  /**< & */
+ 103:../../libDaisy//src/per/adc.h ****         OVS_256,  /**< & */
+ 104:../../libDaisy//src/per/adc.h ****         OVS_512,  /**< & */
+ 105:../../libDaisy//src/per/adc.h ****         OVS_1024, /**< & */
+ 106:../../libDaisy//src/per/adc.h ****         OVS_LAST, /**< & */
+ 107:../../libDaisy//src/per/adc.h ****     };
+ 108:../../libDaisy//src/per/adc.h **** 
+ 109:../../libDaisy//src/per/adc.h ****     AdcHandle() {}
+ 110:../../libDaisy//src/per/adc.h ****     ~AdcHandle() {}
+  50              		.loc 4 110 5 is_stmt 1 view .LVU5
+  51              		.loc 4 110 5 is_stmt 0 view .LVU6
+  52              	.LBE168:
+  53              	.LBB169:
+  54              	.LBI169:
+  55              		.file 5 "../../libDaisy//src/hid/audio.h"
+   1:../../libDaisy//src/hid/audio.h **** #ifndef DSY_AUDIO_H
+   2:../../libDaisy//src/hid/audio.h **** #define DSY_AUDIO_H /**< & */
+   3:../../libDaisy//src/hid/audio.h **** 
+   4:../../libDaisy//src/hid/audio.h **** #include "per/sai.h"
+   5:../../libDaisy//src/hid/audio.h **** 
+   6:../../libDaisy//src/hid/audio.h **** namespace daisy
+   7:../../libDaisy//src/hid/audio.h **** {
+   8:../../libDaisy//src/hid/audio.h **** /** @brief Audio Engine Handle
+   9:../../libDaisy//src/hid/audio.h ****  *  @ingroup audio 
+  10:../../libDaisy//src/hid/audio.h ****  *  @details This class allows for higher level access to an audio engine.
+  11:../../libDaisy//src/hid/audio.h ****  *           If you're using a SOM like the DaisySeed or DaisyPatchSM (or any 
+  12:../../libDaisy//src/hid/audio.h ****  *            board that includes one of those objects) then the intialization
+  13:../../libDaisy//src/hid/audio.h ****  *            is already taken  care of.
+  14:../../libDaisy//src/hid/audio.h ****  *           If you're setting up your own custom hardware, or need to make changes
+  15:../../libDaisy//src/hid/audio.h ****  *           you will have to take the following steps:
+  16:../../libDaisy//src/hid/audio.h ****  *             1. Create and Initialize an SaiHandle or two depending on your requirements
+  17:../../libDaisy//src/hid/audio.h ****  *             2. Initialize the Audio Handle with the desired settings and the Initialized SaiHand
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 7
+
+
+  18:../../libDaisy//src/hid/audio.h ****  *             3. If the connected codec requires special configuration or initialization, do so
+  19:../../libDaisy//src/hid/audio.h ****  *             4. Write a callback method using either the AudioCallback or the InterleavingAudioCa
+  20:../../libDaisy//src/hid/audio.h ****  *             5. Start the Audio using one of the StartAudio function
+  21:../../libDaisy//src/hid/audio.h ****  */
+  22:../../libDaisy//src/hid/audio.h **** class AudioHandle
+  23:../../libDaisy//src/hid/audio.h **** {
+  24:../../libDaisy//src/hid/audio.h ****   public:
+  25:../../libDaisy//src/hid/audio.h ****     /** Manually configurable details about the Audio Engine */
+  26:../../libDaisy//src/hid/audio.h ****     /** TODO: Figure out how to get samplerate in here. */
+  27:../../libDaisy//src/hid/audio.h ****     struct Config
+  28:../../libDaisy//src/hid/audio.h ****     {
+  29:../../libDaisy//src/hid/audio.h ****         /** number of samples to process per callback */
+  30:../../libDaisy//src/hid/audio.h ****         size_t blocksize;
+  31:../../libDaisy//src/hid/audio.h **** 
+  32:../../libDaisy//src/hid/audio.h ****         /**< Sample rate of audio */
+  33:../../libDaisy//src/hid/audio.h ****         SaiHandle::Config::SampleRate samplerate;
+  34:../../libDaisy//src/hid/audio.h **** 
+  35:../../libDaisy//src/hid/audio.h ****         /** factor for adjustment before and after callback for hardware that may have extra headro
+  36:../../libDaisy//src/hid/audio.h ****         float postgain;
+  37:../../libDaisy//src/hid/audio.h **** 
+  38:../../libDaisy//src/hid/audio.h ****         /** factor for additional one-sided compensation to audio path for hardware that may
+  39:../../libDaisy//src/hid/audio.h ****          *  have unequal input/output ranges
+  40:../../libDaisy//src/hid/audio.h ****          */
+  41:../../libDaisy//src/hid/audio.h ****         float output_compensation;
+  42:../../libDaisy//src/hid/audio.h **** 
+  43:../../libDaisy//src/hid/audio.h ****         /** Sets default values for config struct */
+  44:../../libDaisy//src/hid/audio.h ****         Config()
+  45:../../libDaisy//src/hid/audio.h ****         : blocksize(48),
+  46:../../libDaisy//src/hid/audio.h ****           samplerate(SaiHandle::Config::SampleRate::SAI_48KHZ),
+  47:../../libDaisy//src/hid/audio.h ****           postgain(1.f),
+  48:../../libDaisy//src/hid/audio.h ****           output_compensation(1.f)
+  49:../../libDaisy//src/hid/audio.h ****         {
+  50:../../libDaisy//src/hid/audio.h ****         }
+  51:../../libDaisy//src/hid/audio.h ****     };
+  52:../../libDaisy//src/hid/audio.h **** 
+  53:../../libDaisy//src/hid/audio.h ****     enum class Result
+  54:../../libDaisy//src/hid/audio.h ****     {
+  55:../../libDaisy//src/hid/audio.h ****         OK,
+  56:../../libDaisy//src/hid/audio.h ****         ERR,
+  57:../../libDaisy//src/hid/audio.h ****     };
+  58:../../libDaisy//src/hid/audio.h **** 
+  59:../../libDaisy//src/hid/audio.h ****     /** Non-Interleaving input buffer
+  60:../../libDaisy//src/hid/audio.h ****      * Buffer arranged by float[chn][sample] 
+  61:../../libDaisy//src/hid/audio.h ****      * const so that the user can't modify the input
+  62:../../libDaisy//src/hid/audio.h ****      */
+  63:../../libDaisy//src/hid/audio.h ****     typedef const float* const* InputBuffer;
+  64:../../libDaisy//src/hid/audio.h **** 
+  65:../../libDaisy//src/hid/audio.h ****     /** Non-Interleaving output buffer
+  66:../../libDaisy//src/hid/audio.h ****      * Arranged by float[chn][sample] 
+  67:../../libDaisy//src/hid/audio.h ****      */
+  68:../../libDaisy//src/hid/audio.h ****     typedef float** OutputBuffer;
+  69:../../libDaisy//src/hid/audio.h **** 
+  70:../../libDaisy//src/hid/audio.h ****     /** Type for a Non-Interleaving audio callback 
+  71:../../libDaisy//src/hid/audio.h ****      * Non-Interleaving audio callbacks in daisy will be of this type
+  72:../../libDaisy//src/hid/audio.h ****      */
+  73:../../libDaisy//src/hid/audio.h ****     typedef void (*AudioCallback)(InputBuffer  in,
+  74:../../libDaisy//src/hid/audio.h ****                                   OutputBuffer out,
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 8
+
+
+  75:../../libDaisy//src/hid/audio.h ****                                   size_t       size);
+  76:../../libDaisy//src/hid/audio.h **** 
+  77:../../libDaisy//src/hid/audio.h ****     /** Interleaving Input buffer
+  78:../../libDaisy//src/hid/audio.h ****      ** audio is prepared as { L0, R0, L1, R1, . . . LN, RN }]
+  79:../../libDaisy//src/hid/audio.h ****      ** this is const, as the user shouldn't modify it
+  80:../../libDaisy//src/hid/audio.h ****     */
+  81:../../libDaisy//src/hid/audio.h ****     typedef const float* InterleavingInputBuffer;
+  82:../../libDaisy//src/hid/audio.h **** 
+  83:../../libDaisy//src/hid/audio.h ****     /** Interleaving Output buffer 
+  84:../../libDaisy//src/hid/audio.h ****      ** audio is prepared as { L0, R0, L1, R1, . . . LN, RN }
+  85:../../libDaisy//src/hid/audio.h ****     */
+  86:../../libDaisy//src/hid/audio.h ****     typedef float* InterleavingOutputBuffer;
+  87:../../libDaisy//src/hid/audio.h **** 
+  88:../../libDaisy//src/hid/audio.h ****     /** Interleaving Audio Callback 
+  89:../../libDaisy//src/hid/audio.h ****      * Interleaving audio callbacks in daisy must be of this type
+  90:../../libDaisy//src/hid/audio.h ****      */
+  91:../../libDaisy//src/hid/audio.h ****     typedef void (*InterleavingAudioCallback)(InterleavingInputBuffer  in,
+  92:../../libDaisy//src/hid/audio.h ****                                               InterleavingOutputBuffer out,
+  93:../../libDaisy//src/hid/audio.h ****                                               size_t                   size);
+  94:../../libDaisy//src/hid/audio.h **** 
+  95:../../libDaisy//src/hid/audio.h ****     AudioHandle() : pimpl_(nullptr) {}
+  96:../../libDaisy//src/hid/audio.h ****     ~AudioHandle() {}
+  56              		.loc 5 96 5 is_stmt 1 view .LVU7
+  57              		.loc 5 96 5 is_stmt 0 view .LVU8
+  58              	.LBE169:
+  59              		.loc 1 22 19 view .LVU9
+  60 0000 7047     		bx	lr
+  61              		.cfi_endproc
+  62              	.LFE2556:
+  64              		.weak	_ZN5daisy9DaisySeedD1Ev
+  65              		.thumb_set _ZN5daisy9DaisySeedD1Ev,_ZN5daisy9DaisySeedD2Ev
+  66 0002 00BF     		.section	.text._ZN20SubharmonicProcessorD2Ev,"axG",%progbits,_ZN20SubharmonicProcessorD5Ev,comdat
+  67              		.align	1
+  68              		.p2align 2,,3
+  69              		.weak	_ZN20SubharmonicProcessorD2Ev
+  70              		.syntax unified
+  71              		.thumb
+  72              		.thumb_func
+  74              	_ZN20SubharmonicProcessorD2Ev:
+  75              	.LVL1:
+  76              	.LFB2629:
+  77              		.file 6 "subharmonic.h"
+   1:subharmonic.h **** #include <cmath>
+   2:subharmonic.h **** #include "lr_filter.h"
+   3:subharmonic.h **** /** Simple peak level detector */
+   4:subharmonic.h **** class LevelDetector
+   5:subharmonic.h **** {
+   6:subharmonic.h **** public:
+   7:subharmonic.h ****     LevelDetector() {}
+   8:subharmonic.h ****     ~LevelDetector() {}
+   9:subharmonic.h **** 
+  10:subharmonic.h ****     void Init(float sr) {fs = sr;}
+  11:subharmonic.h ****     void setAttack (float attMs);
+  12:subharmonic.h ****     void setRelease (float relMs);
+  13:subharmonic.h ****     void reset ();
+  14:subharmonic.h **** 
+  15:subharmonic.h ****     inline float processSample (float x)
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 9
+
+
+  16:subharmonic.h ****     {
+  17:subharmonic.h ****         if (fabs (x) > levelEst)
+  18:subharmonic.h ****             levelEst += b0_a * (fabs (x) - levelEst);
+  19:subharmonic.h ****         else
+  20:subharmonic.h ****             levelEst += b0_r * (fabs (x) - levelEst);
+  21:subharmonic.h **** 
+  22:subharmonic.h ****         return levelEst;
+  23:subharmonic.h ****     } 
+  24:subharmonic.h **** 
+  25:subharmonic.h **** private:
+  26:subharmonic.h ****     float attackMs = 1.0f;
+  27:subharmonic.h ****     float a1_a = 0.0f;
+  28:subharmonic.h ****     float b0_a = 1.0f;
+  29:subharmonic.h **** 
+  30:subharmonic.h ****     float releaseMs = 50.0f;
+  31:subharmonic.h ****     float a1_r = 0.0f;
+  32:subharmonic.h ****     float b0_r = 1.0f;
+  33:subharmonic.h **** 
+  34:subharmonic.h ****     float levelEst = 0.0f;
+  35:subharmonic.h ****     float fs;
+  36:subharmonic.h **** 
+  37:subharmonic.h **** };
+  38:subharmonic.h **** 
+  39:subharmonic.h **** void LevelDetector::setAttack (float attMs)
+  40:subharmonic.h **** {
+  41:subharmonic.h ****     if (attMs != attackMs)
+  42:subharmonic.h ****     {
+  43:subharmonic.h ****         attackMs = attMs;
+  44:subharmonic.h ****         a1_a = expf (-1.0f / (fs * attackMs / 1000.0f));
+  45:subharmonic.h ****         b0_a = 1.0f - a1_a;
+  46:subharmonic.h ****     }
+  47:subharmonic.h **** }
+  48:subharmonic.h **** 
+  49:subharmonic.h **** void LevelDetector::setRelease (float relMs)
+  50:subharmonic.h **** {
+  51:subharmonic.h ****     if (relMs != releaseMs)
+  52:subharmonic.h ****     {
+  53:subharmonic.h ****         releaseMs = relMs;
+  54:subharmonic.h ****         a1_r = expf (-1.0f / (fs * releaseMs / 1000.0f));
+  55:subharmonic.h ****         b0_r = 1.0f - a1_r;
+  56:subharmonic.h ****     }
+  57:subharmonic.h **** }
+  58:subharmonic.h **** 
+  59:subharmonic.h **** void LevelDetector::reset ()
+  60:subharmonic.h **** {
+  61:subharmonic.h ****     levelEst = 0.0f;
+  62:subharmonic.h ****     setAttack (attackMs);
+  63:subharmonic.h ****     setRelease (releaseMs);
+  64:subharmonic.h **** }
+  65:subharmonic.h **** 
+  66:subharmonic.h **** 
+  67:subharmonic.h **** class SubharmonicProcessor
+  78              		.loc 6 67 7 is_stmt 1 view -0
+  79              		.cfi_startproc
+  80              		@ args = 0, pretend = 0, frame = 0
+  81              		@ frame_needed = 0, uses_anonymous_args = 0
+  82              		@ link register save eliminated.
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 10
+
+
+  83              	.LBB170:
+  84              	.LBI170:
+   8:subharmonic.h **** 
+  85              		.loc 6 8 5 view .LVU11
+   8:subharmonic.h **** 
+  86              		.loc 6 8 5 is_stmt 0 view .LVU12
+  87              	.LBE170:
+  88              	.LBB171:
+  89              	.LBI171:
+  90              		.file 7 "lr_filter.h"
+   1:lr_filter.h   **** #include <stdint.h>
+   2:lr_filter.h   **** 
+   3:lr_filter.h   **** class HPBiquad {
+   4:lr_filter.h   **** 
+   5:lr_filter.h   ****     public:
+   6:lr_filter.h   ****     HPBiquad() {}
+   7:lr_filter.h   ****     ~HPBiquad() {}
+   8:lr_filter.h   ****     /** Initializes the biquad module.
+   9:lr_filter.h   ****         \param sample_rate - The sample rate of the audio engine being run. 
+  10:lr_filter.h   ****     */
+  11:lr_filter.h   ****     void Init(float sample_rate);
+  12:lr_filter.h   **** 
+  13:lr_filter.h   **** 
+  14:lr_filter.h   ****     /** Filters the input signal
+  15:lr_filter.h   ****         \return filtered output
+  16:lr_filter.h   ****     */
+  17:lr_filter.h   ****     float Process(float in);
+  18:lr_filter.h   **** 
+  19:lr_filter.h   ****     /** Sets filter cutoff in Hz
+  20:lr_filter.h   ****         \param cutoff : Set filter cutoff.
+  21:lr_filter.h   ****     */
+  22:lr_filter.h   ****     void SetCutoff(float cutoff);
+  23:lr_filter.h   **** 
+  24:lr_filter.h   ****   private:
+  25:lr_filter.h   ****     float sr_, cutoff_, res_, b0_, b1_, b2_, a0_, a1_, a2_,
+  26:lr_filter.h   ****         two_pi_d_sr_, xnm1_, xnm2_, ynm1_, ynm2_;
+  27:lr_filter.h   ****     void Reset();
+  28:lr_filter.h   **** 
+  29:lr_filter.h   **** };
+  30:lr_filter.h   **** 
+  31:lr_filter.h   **** class LPBiquad
+  32:lr_filter.h   **** {
+  33:lr_filter.h   ****   public:
+  34:lr_filter.h   ****     LPBiquad() {}
+  35:lr_filter.h   ****     ~LPBiquad() {}
+  91              		.loc 7 35 5 is_stmt 1 view .LVU13
+  92              		.loc 7 35 5 is_stmt 0 view .LVU14
+  93              	.LBE171:
+  94              	.LBB172:
+  95              	.LBI172:
+  96              		.loc 7 35 5 is_stmt 1 view .LVU15
+  97              		.loc 7 35 5 is_stmt 0 view .LVU16
+  98              	.LBE172:
+  99              	.LBB173:
+ 100              	.LBI173:
+   7:lr_filter.h   ****     /** Initializes the biquad module.
+ 101              		.loc 7 7 5 is_stmt 1 view .LVU17
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 11
+
+
+   7:lr_filter.h   ****     /** Initializes the biquad module.
+ 102              		.loc 7 7 5 is_stmt 0 view .LVU18
+ 103              	.LBE173:
+ 104              		.loc 6 67 7 view .LVU19
+ 105 0000 7047     		bx	lr
+ 106              		.cfi_endproc
+ 107              	.LFE2629:
+ 109              		.weak	_ZN20SubharmonicProcessorD1Ev
+ 110              		.thumb_set _ZN20SubharmonicProcessorD1Ev,_ZN20SubharmonicProcessorD2Ev
+ 111 0002 00BF     		.section	.text._Z13AudioCallbackPKPKfPPfj,"ax",%progbits
+ 112              		.align	1
+ 113              		.p2align 2,,3
+ 114              		.global	_Z13AudioCallbackPKPKfPPfj
+ 115              		.syntax unified
+ 116              		.thumb
+ 117              		.thumb_func
+ 119              	_Z13AudioCallbackPKPKfPPfj:
+ 120              	.LVL2:
+ 121              	.LFB2604:
+ 122              		.file 8 "dub_siren.cpp"
+   1:dub_siren.cpp **** #include "daisy_seed.h"
+   2:dub_siren.cpp **** #include "subharmonic.h"
+   3:dub_siren.cpp **** using namespace daisy;
+   4:dub_siren.cpp **** using namespace daisy::seed;
+   5:dub_siren.cpp **** 
+   6:dub_siren.cpp **** DaisySeed hw;
+   7:dub_siren.cpp **** float volume;
+   8:dub_siren.cpp **** SubharmonicProcessor sub_synth;
+   9:dub_siren.cpp **** 
+  10:dub_siren.cpp **** enum AdcChannel {
+  11:dub_siren.cpp ****    cutoffKnob = 0,
+  12:dub_siren.cpp ****    volumeKnob,
+  13:dub_siren.cpp ****    attackKnob,
+  14:dub_siren.cpp **** };
+  15:dub_siren.cpp **** 
+  16:dub_siren.cpp **** 
+  17:dub_siren.cpp **** void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, size_t size)
+  18:dub_siren.cpp **** {
+ 123              		.loc 8 18 1 is_stmt 1 view -0
+ 124              		.cfi_startproc
+ 125              		@ args = 0, pretend = 0, frame = 0
+ 126              		@ frame_needed = 0, uses_anonymous_args = 0
+  19:dub_siren.cpp **** 	for (size_t i = 0; i < size; i++)
+ 127              		.loc 8 19 2 view .LVU21
+ 128              	.LBB182:
+ 129              		.loc 8 19 23 view .LVU22
+ 130 0000 002A     		cmp	r2, #0
+ 131 0002 6BD0     		beq	.L22
+ 132              	.LBE182:
+  18:dub_siren.cpp **** 	for (size_t i = 0; i < size; i++)
+ 133              		.loc 8 18 1 is_stmt 0 view .LVU23
+ 134 0004 2DE9F843 		push	{r3, r4, r5, r6, r7, r8, r9, lr}
+ 135              		.cfi_def_cfa_offset 32
+ 136              		.cfi_offset 3, -32
+ 137              		.cfi_offset 4, -28
+ 138              		.cfi_offset 5, -24
+ 139              		.cfi_offset 6, -20
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 12
+
+
+ 140              		.cfi_offset 7, -16
+ 141              		.cfi_offset 8, -12
+ 142              		.cfi_offset 9, -8
+ 143              		.cfi_offset 14, -4
+ 144 0008 0746     		mov	r7, r0
+ 145 000a 8846     		mov	r8, r1
+ 146 000c 1646     		mov	r6, r2
+ 147              	.LBB219:
+ 148              	.LBB183:
+  20:dub_siren.cpp **** 	{
+  21:dub_siren.cpp **** 		float sub = sub_synth.Process(in[0][i]);
+ 149              		.loc 8 21 37 view .LVU24
+ 150 000e 0368     		ldr	r3, [r0]
+ 151              	.LBE183:
+  19:dub_siren.cpp **** 	{
+ 152              		.loc 8 19 14 view .LVU25
+ 153 0010 0025     		movs	r5, #0
+ 154 0012 334C     		ldr	r4, .L26
+ 155 0014 2DE0     		b	.L17
+ 156              	.LVL3:
+ 157              	.L9:
+ 158              	.LBB213:
+ 159              	.LBB184:
+ 160              	.LBB185:
+  68:subharmonic.h **** {
+  69:subharmonic.h **** public:
+  70:subharmonic.h ****     SubharmonicProcessor() {}
+  71:subharmonic.h ****     
+  72:subharmonic.h ****     void Init(float sr) {
+  73:subharmonic.h ****         detector.Init(sr); 
+  74:subharmonic.h ****         dc_blocker.Init(sr);
+  75:subharmonic.h ****         dc_blocker.SetCutoff(20.f);
+  76:subharmonic.h ****         setFreqCutoff(100.f);
+  77:subharmonic.h ****         reset();
+  78:subharmonic.h **** 
+  79:subharmonic.h ****     }
+  80:subharmonic.h **** 
+  81:subharmonic.h ****     void reset ()
+  82:subharmonic.h ****     {
+  83:subharmonic.h ****         rising = true;
+  84:subharmonic.h ****         switchCount = 0;
+  85:subharmonic.h ****         output = 1.0f;
+  86:subharmonic.h ****         last_in = 0.0f;
+  87:subharmonic.h **** 
+  88:subharmonic.h ****         detector.reset();
+  89:subharmonic.h ****     }
+  90:subharmonic.h **** 
+  91:subharmonic.h ****     void setDetector (float attackMs, float releaseMs)
+  92:subharmonic.h ****     {
+  93:subharmonic.h ****         detector.setAttack (attackMs);
+  94:subharmonic.h ****         detector.setRelease (releaseMs);
+  95:subharmonic.h ****     }
+  96:subharmonic.h **** 
+  97:subharmonic.h ****     void setFreqCutoff (float frequency)
+  98:subharmonic.h ****     {
+  99:subharmonic.h ****         preEq.SetCutoff(frequency);
+ 100:subharmonic.h ****         postEq.SetCutoff(frequency);
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 13
+
+
+ 101:subharmonic.h ****     }
+ 102:subharmonic.h **** 
+ 103:subharmonic.h ****     inline float Process (float input)
+ 104:subharmonic.h ****     {
+ 105:subharmonic.h **** 
+ 106:subharmonic.h ****         input = dc_blocker.Process(input);
+ 107:subharmonic.h ****         input = preEq.Process(input);
+ 108:subharmonic.h **** 
+ 109:subharmonic.h ****         float level = detector.processSample (input);
+ 110:subharmonic.h **** 
+ 111:subharmonic.h ****         if (rising == true && input < last_in)
+ 112:subharmonic.h ****         {
+ 113:subharmonic.h ****             switchCount++;
+ 114:subharmonic.h ****             rising = false;
+ 115:subharmonic.h ****         }
+ 116:subharmonic.h ****         else if (rising == false && input > last_in)
+ 161              		.loc 6 116 14 is_stmt 1 view .LVU26
+ 162              		.loc 6 116 34 is_stmt 0 view .LVU27
+ 163 0016 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 164 001a 5BDD     		ble	.L12
+ 117:subharmonic.h ****         {
+ 118:subharmonic.h ****             switchCount++;
+ 165              		.loc 6 118 13 is_stmt 1 view .LVU28
+ 166              		.loc 6 118 24 is_stmt 0 view .LVU29
+ 167 001c 6368     		ldr	r3, [r4, #4]
+ 119:subharmonic.h ****             rising = true;
+ 168              		.loc 6 119 20 view .LVU30
+ 169 001e 0122     		movs	r2, #1
+ 118:subharmonic.h ****             rising = true;
+ 170              		.loc 6 118 24 view .LVU31
+ 171 0020 1344     		add	r3, r3, r2
+ 172              		.loc 6 119 20 view .LVU32
+ 173 0022 2270     		strb	r2, [r4]
+ 118:subharmonic.h ****             rising = true;
+ 174              		.loc 6 118 24 view .LVU33
+ 175 0024 6360     		str	r3, [r4, #4]
+ 176              		.loc 6 119 13 is_stmt 1 view .LVU34
+ 177              	.L11:
+ 120:subharmonic.h ****         }
+ 121:subharmonic.h **** 
+ 122:subharmonic.h ****         if (switchCount == 2)
+ 178              		.loc 6 122 9 view .LVU35
+ 179 0026 022B     		cmp	r3, #2
+ 123:subharmonic.h ****         {
+ 124:subharmonic.h ****             output *= -1.0f;
+ 180              		.loc 6 124 20 is_stmt 0 view .LVU36
+ 181 0028 94ED020A 		vldr.32	s0, [r4, #8]
+ 182              	.LVL4:
+ 122:subharmonic.h ****         {
+ 183              		.loc 6 122 9 view .LVU37
+ 184 002c 05D1     		bne	.L15
+ 185              		.loc 6 124 13 is_stmt 1 view .LVU38
+ 186              		.loc 6 124 20 is_stmt 0 view .LVU39
+ 187 002e B1EE400A 		vneg.f32	s0, s0
+ 125:subharmonic.h ****             switchCount = 0;
+ 188              		.loc 6 125 25 view .LVU40
+ 189 0032 0023     		movs	r3, #0
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 14
+
+
+ 190 0034 6360     		str	r3, [r4, #4]
+ 124:subharmonic.h ****             switchCount = 0;
+ 191              		.loc 6 124 20 view .LVU41
+ 192 0036 84ED020A 		vstr.32	s0, [r4, #8]
+ 193              		.loc 6 125 13 is_stmt 1 view .LVU42
+ 194              	.L15:
+ 126:subharmonic.h ****         }
+ 127:subharmonic.h **** 
+ 128:subharmonic.h ****         last_in = input;
+ 195              		.loc 6 128 9 view .LVU43
+ 129:subharmonic.h ****         float out = postEq.Process(output * level);
+ 196              		.loc 6 129 35 is_stmt 0 view .LVU44
+ 197 003a 27EE800A 		vmul.f32	s0, s15, s0
+ 198 003e 2948     		ldr	r0, .L26+4
+ 128:subharmonic.h ****         float out = postEq.Process(output * level);
+ 199              		.loc 6 128 17 view .LVU45
+ 200 0040 84ED037A 		vstr.32	s14, [r4, #12]
+ 201              		.loc 6 129 9 is_stmt 1 view .LVU46
+ 202              		.loc 6 129 35 is_stmt 0 view .LVU47
+ 203 0044 FFF7FEFF 		bl	_ZN8LPBiquad7ProcessEf
+ 204              	.LVL5:
+ 130:subharmonic.h ****         return  out * sideGain;
+ 205              		.loc 6 130 9 is_stmt 1 view .LVU48
+ 206              	.LBE185:
+ 207              	.LBE184:
+  22:dub_siren.cpp **** 
+  23:dub_siren.cpp **** 		out[0][i] = in[0][i];
+ 208              		.loc 8 23 19 is_stmt 0 view .LVU49
+ 209 0048 3B68     		ldr	r3, [r7]
+ 210              	.LBE213:
+  19:dub_siren.cpp **** 	{
+ 211              		.loc 8 19 2 view .LVU50
+ 212 004a 0135     		adds	r5, r5, #1
+ 213              	.LVL6:
+ 214              	.LBB214:
+ 215              	.LBB208:
+ 216              	.LBB202:
+ 217              		.loc 6 130 23 view .LVU51
+ 218 004c D4ED047A 		vldr.32	s15, [r4, #16]
+ 219              	.LBE202:
+ 220              	.LBE208:
+ 221              		.loc 8 23 13 view .LVU52
+ 222 0050 D8F80020 		ldr	r2, [r8]
+ 223              		.loc 8 23 22 view .LVU53
+ 224 0054 03EB0901 		add	r1, r3, r9
+  24:dub_siren.cpp **** 		out[1][i] = sub;
+ 225              		.loc 8 24 13 view .LVU54
+ 226 0058 D8F80400 		ldr	r0, [r8, #4]
+ 227              	.LBB209:
+ 228              	.LBB203:
+ 229              		.loc 6 130 23 view .LVU55
+ 230 005c 20EE270A 		vmul.f32	s0, s0, s15
+ 231              	.LVL7:
+ 232              		.loc 6 130 23 view .LVU56
+ 233              	.LBE203:
+ 234              	.LBE209:
+  23:dub_siren.cpp **** 		out[1][i] = sub;
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 15
+
+
+ 235              		.loc 8 23 3 is_stmt 1 view .LVU57
+  23:dub_siren.cpp **** 		out[1][i] = sub;
+ 236              		.loc 8 23 22 is_stmt 0 view .LVU58
+ 237 0060 0968     		ldr	r1, [r1]	@ float
+  23:dub_siren.cpp **** 		out[1][i] = sub;
+ 238              		.loc 8 23 13 view .LVU59
+ 239 0062 4A44     		add	r2, r2, r9
+ 240              		.loc 8 24 13 view .LVU60
+ 241 0064 00EB090C 		add	ip, r0, r9
+ 242              	.LBE214:
+  19:dub_siren.cpp **** 	{
+ 243              		.loc 8 19 23 view .LVU61
+ 244 0068 AE42     		cmp	r6, r5
+ 245              	.LBB215:
+  23:dub_siren.cpp **** 		out[1][i] = sub;
+ 246              		.loc 8 23 13 view .LVU62
+ 247 006a 1160     		str	r1, [r2]	@ float
+ 248              		.loc 8 24 3 is_stmt 1 view .LVU63
+ 249              		.loc 8 24 13 is_stmt 0 view .LVU64
+ 250 006c 8CED000A 		vstr.32	s0, [ip]
+ 251              	.LBE215:
+  19:dub_siren.cpp **** 	{
+ 252              		.loc 8 19 2 is_stmt 1 view .LVU65
+ 253              	.LVL8:
+  19:dub_siren.cpp **** 	{
+ 254              		.loc 8 19 23 view .LVU66
+ 255 0070 32D0     		beq	.L25
+ 256              	.LVL9:
+ 257              	.L17:
+ 258              	.LBB216:
+  21:dub_siren.cpp **** 
+ 259              		.loc 8 21 3 discriminator 2 view .LVU67
+  21:dub_siren.cpp **** 
+ 260              		.loc 8 21 32 is_stmt 0 discriminator 2 view .LVU68
+ 261 0072 03EB8503 		add	r3, r3, r5, lsl #2
+ 262              	.LBB210:
+ 263              	.LBB204:
+ 106:subharmonic.h ****         input = preEq.Process(input);
+ 264              		.loc 6 106 35 discriminator 2 view .LVU69
+ 265 0076 1C48     		ldr	r0, .L26+8
+ 266 0078 4FEA8509 		lsl	r9, r5, #2
+ 267              	.LVL10:
+ 106:subharmonic.h ****         input = preEq.Process(input);
+ 268              		.loc 6 106 35 discriminator 2 view .LVU70
+ 269              	.LBE204:
+ 270              	.LBI184:
+ 103:subharmonic.h ****     {
+ 271              		.loc 6 103 18 is_stmt 1 discriminator 2 view .LVU71
+ 272              	.LBB205:
+ 106:subharmonic.h ****         input = preEq.Process(input);
+ 273              		.loc 6 106 9 discriminator 2 view .LVU72
+ 106:subharmonic.h ****         input = preEq.Process(input);
+ 274              		.loc 6 106 35 is_stmt 0 discriminator 2 view .LVU73
+ 275 007c 93ED000A 		vldr.32	s0, [r3]
+ 276 0080 FFF7FEFF 		bl	_ZN8HPBiquad7ProcessEf
+ 277              	.LVL11:
+ 107:subharmonic.h **** 
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 16
+
+
+ 278              		.loc 6 107 9 is_stmt 1 discriminator 2 view .LVU74
+ 107:subharmonic.h **** 
+ 279              		.loc 6 107 30 is_stmt 0 discriminator 2 view .LVU75
+ 280 0084 1948     		ldr	r0, .L26+12
+ 281 0086 FFF7FEFF 		bl	_ZN8LPBiquad7ProcessEf
+ 282              	.LVL12:
+ 283              	.LBB186:
+ 284              	.LBB187:
+ 285              	.LBB188:
+ 286              	.LBB189:
+ 287              		.file 9 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath"
+   1:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // -*- C++ -*- C forwarding header.
+   2:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+   3:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // Copyright (C) 1997-2020 Free Software Foundation, Inc.
+   4:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** //
+   5:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // This file is part of the GNU ISO C++ Library.  This library is free
+   6:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // software; you can redistribute it and/or modify it under the
+   7:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // terms of the GNU General Public License as published by the
+   8:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // Free Software Foundation; either version 3, or (at your option)
+   9:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // any later version.
+  10:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  11:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // This library is distributed in the hope that it will be useful,
+  12:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // but WITHOUT ANY WARRANTY; without even the implied warranty of
+  13:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  14:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // GNU General Public License for more details.
+  15:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  16:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // Under Section 7 of GPL version 3, you are granted additional
+  17:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // permissions described in the GCC Runtime Library Exception, version
+  18:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // 3.1, as published by the Free Software Foundation.
+  19:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  20:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // You should have received a copy of the GNU General Public License and
+  21:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // a copy of the GCC Runtime Library Exception along with this program;
+  22:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
+  23:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // <http://www.gnu.org/licenses/>.
+  24:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  25:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** /** @file include/cmath
+  26:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****  *  This is a Standard C++ Library file.  You should @c \#include this file
+  27:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****  *  in your programs, rather than any of the @a *.h implementation files.
+  28:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****  *
+  29:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****  *  This is the C++ version of the Standard C Library header @c math.h,
+  30:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****  *  and its contents are (mostly) the same as that header, but are all
+  31:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****  *  contained in the namespace @c std (except for names which are defined
+  32:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****  *  as macros in C).
+  33:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****  */
+  34:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  35:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** //
+  36:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // ISO C++ 14882: 26.5  C library
+  37:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** //
+  38:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  39:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #pragma GCC system_header
+  40:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  41:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #include <bits/c++config.h>
+  42:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #include <bits/cpp_type_traits.h>
+  43:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #include <ext/type_traits.h>
+  44:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #define _GLIBCXX_INCLUDE_NEXT_C_HEADERS
+  45:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #include_next <math.h>
+  46:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef _GLIBCXX_INCLUDE_NEXT_C_HEADERS
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 17
+
+
+  47:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #include <bits/std_abs.h>
+  48:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  49:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef _GLIBCXX_CMATH
+  50:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #define _GLIBCXX_CMATH 1
+  51:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  52:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** // Get rid of those macros defined in <math.h> in lieu of real functions.
+  53:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef div
+  54:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef acos
+  55:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef asin
+  56:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef atan
+  57:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef atan2
+  58:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef ceil
+  59:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef cos
+  60:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef cosh
+  61:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef exp
+  62:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef fabs
+  63:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef floor
+  64:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef fmod
+  65:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef frexp
+  66:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef ldexp
+  67:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef log
+  68:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef log10
+  69:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef modf
+  70:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef pow
+  71:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef sin
+  72:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef sinh
+  73:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef sqrt
+  74:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef tan
+  75:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #undef tanh
+  76:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  77:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** extern "C++"
+  78:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** {
+  79:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** namespace std _GLIBCXX_VISIBILITY(default)
+  80:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** {
+  81:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** _GLIBCXX_BEGIN_NAMESPACE_VERSION
+  82:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  83:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::acos;
+  84:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  85:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+  86:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+  87:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   acos(float __x)
+  88:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_acosf(__x); }
+  89:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  90:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+  91:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   acos(long double __x)
+  92:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_acosl(__x); }
+  93:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+  94:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+  95:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+  96:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+  97:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value, 
+  98:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+  99:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     acos(_Tp __x)
+ 100:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_acos(__x); }
+ 101:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 102:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::asin;
+ 103:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 18
+
+
+ 104:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 105:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 106:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   asin(float __x)
+ 107:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_asinf(__x); }
+ 108:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 109:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 110:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   asin(long double __x)
+ 111:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_asinl(__x); }
+ 112:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 113:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 114:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+ 115:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 116:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value,
+ 117:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+ 118:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     asin(_Tp __x)
+ 119:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_asin(__x); }
+ 120:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 121:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::atan;
+ 122:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 123:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 124:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 125:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   atan(float __x)
+ 126:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_atanf(__x); }
+ 127:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 128:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 129:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   atan(long double __x)
+ 130:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_atanl(__x); }
+ 131:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 132:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 133:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+ 134:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 135:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value,
+ 136:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+ 137:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     atan(_Tp __x)
+ 138:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_atan(__x); }
+ 139:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 140:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::atan2;
+ 141:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 142:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 143:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 144:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   atan2(float __y, float __x)
+ 145:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_atan2f(__y, __x); }
+ 146:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 147:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 148:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   atan2(long double __y, long double __x)
+ 149:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_atan2l(__y, __x); }
+ 150:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 151:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 152:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp, typename _Up>
+ 153:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 154:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__promote_2<_Tp, _Up>::__type
+ 155:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     atan2(_Tp __y, _Up __x)
+ 156:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     {
+ 157:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****       typedef typename __gnu_cxx::__promote_2<_Tp, _Up>::__type __type;
+ 158:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****       return atan2(__type(__y), __type(__x));
+ 159:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     }
+ 160:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 19
+
+
+ 161:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::ceil;
+ 162:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 163:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 164:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 165:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   ceil(float __x)
+ 166:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_ceilf(__x); }
+ 167:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 168:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 169:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   ceil(long double __x)
+ 170:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_ceill(__x); }
+ 171:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 172:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 173:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+ 174:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 175:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value, 
+ 176:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+ 177:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     ceil(_Tp __x)
+ 178:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_ceil(__x); }
+ 179:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 180:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::cos;
+ 181:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 182:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 183:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 184:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   cos(float __x)
+ 185:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_cosf(__x); }
+ 186:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 187:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 188:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   cos(long double __x)
+ 189:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_cosl(__x); }
+ 190:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 191:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 192:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+ 193:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 194:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value,
+ 195:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+ 196:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     cos(_Tp __x)
+ 197:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_cos(__x); }
+ 198:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 199:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::cosh;
+ 200:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 201:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 202:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 203:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   cosh(float __x)
+ 204:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_coshf(__x); }
+ 205:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 206:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 207:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   cosh(long double __x)
+ 208:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_coshl(__x); }
+ 209:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 210:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 211:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+ 212:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 213:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value,
+ 214:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+ 215:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     cosh(_Tp __x)
+ 216:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_cosh(__x); }
+ 217:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 20
+
+
+ 218:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::exp;
+ 219:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 220:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 221:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 222:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   exp(float __x)
+ 223:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_expf(__x); }
+ 224:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 225:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR long double
+ 226:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   exp(long double __x)
+ 227:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_expl(__x); }
+ 228:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #endif
+ 229:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 230:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   template<typename _Tp>
+ 231:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     inline _GLIBCXX_CONSTEXPR
+ 232:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     typename __gnu_cxx::__enable_if<__is_integer<_Tp>::__value,
+ 233:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****                                     double>::__type
+ 234:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     exp(_Tp __x)
+ 235:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****     { return __builtin_exp(__x); }
+ 236:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 237:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   using ::fabs;
+ 238:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** 
+ 239:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath **** #ifndef __CORRECT_ISO_CPP_MATH_H_PROTO
+ 240:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   inline _GLIBCXX_CONSTEXPR float
+ 241:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   fabs(float __x)
+ 242:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_fabsf(__x); }
+ 288              		.loc 9 242 31 discriminator 2 view .LVU76
+ 289 008a F0EEC06A 		vabs.f32	s13, s0
+ 290              	.LBE189:
+ 291              	.LBE188:
+  17:subharmonic.h ****             levelEst += b0_a * (fabs (x) - levelEst);
+ 292              		.loc 6 17 24 discriminator 2 view .LVU77
+ 293 008e D4ED357A 		vldr.32	s15, [r4, #212]
+ 294              	.LBE187:
+ 295              	.LBE186:
+ 107:subharmonic.h **** 
+ 296              		.loc 6 107 30 discriminator 2 view .LVU78
+ 297 0092 B0EE407A 		vmov.f32	s14, s0
+ 298              	.LVL13:
+ 109:subharmonic.h **** 
+ 299              		.loc 6 109 9 is_stmt 1 discriminator 2 view .LVU79
+ 300              	.LBB197:
+ 301              	.LBI186:
+  15:subharmonic.h ****     {
+ 302              		.loc 6 15 18 discriminator 2 view .LVU80
+ 303              	.LBB192:
+  17:subharmonic.h ****             levelEst += b0_a * (fabs (x) - levelEst);
+ 304              		.loc 6 17 9 discriminator 2 view .LVU81
+ 305              	.LBB191:
+ 306              	.LBI188:
+ 241:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cmath ****   { return __builtin_fabsf(__x); }
+ 307              		.loc 9 241 3 discriminator 2 view .LVU82
+ 308              	.LBB190:
+ 309              		.loc 9 242 5 discriminator 2 view .LVU83
+ 310              		.loc 9 242 5 is_stmt 0 discriminator 2 view .LVU84
+ 311              	.LBE190:
+ 312              	.LBE191:
+ 313              	.LBE192:
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 21
+
+
+ 314              	.LBE197:
+ 111:subharmonic.h ****         {
+ 315              		.loc 6 111 9 discriminator 2 view .LVU85
+ 316 0096 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 317              	.LBB198:
+ 318              	.LBB193:
+  17:subharmonic.h ****             levelEst += b0_a * (fabs (x) - levelEst);
+ 319              		.loc 6 17 9 discriminator 2 view .LVU86
+ 320 0098 F4EEE76A 		vcmpe.f32	s13, s15
+  18:subharmonic.h ****         else
+ 321              		.loc 6 18 42 discriminator 2 view .LVU87
+ 322 009c 76EEE76A 		vsub.f32	s13, s13, s15
+  18:subharmonic.h ****         else
+ 323              		.loc 6 18 13 is_stmt 1 discriminator 2 view .LVU88
+ 324              	.LVL14:
+  18:subharmonic.h ****         else
+ 325              		.loc 6 18 13 is_stmt 0 discriminator 2 view .LVU89
+ 326              	.LBE193:
+ 327              	.LBE198:
+ 328              	.LBE205:
+ 329              	.LBE210:
+ 330              	.LBE216:
+ 331              	.LBE219:
+ 332              		.loc 9 242 5 is_stmt 1 discriminator 2 view .LVU90
+ 333              	.LBB220:
+ 334              	.LBB217:
+ 335              	.LBB211:
+ 336              	.LBB206:
+ 337              	.LBB199:
+ 338              	.LBB194:
+  17:subharmonic.h ****             levelEst += b0_a * (fabs (x) - levelEst);
+ 339              		.loc 6 17 9 is_stmt 0 discriminator 2 view .LVU91
+ 340 00a0 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+  18:subharmonic.h ****         else
+ 341              		.loc 6 18 22 discriminator 2 view .LVU92
+ 342 00a4 CCBF     		ite	gt
+ 343 00a6 94ED316A 		vldrgt.32	s12, [r4, #196]
+  20:subharmonic.h **** 
+ 344              		.loc 6 20 13 is_stmt 1 discriminator 2 view .LVU93
+ 345              	.LVL15:
+  20:subharmonic.h **** 
+ 346              		.loc 6 20 13 is_stmt 0 discriminator 2 view .LVU94
+ 347              	.LBE194:
+ 348              	.LBE199:
+ 349              	.LBE206:
+ 350              	.LBE211:
+ 351              	.LBE217:
+ 352              	.LBE220:
+ 353              		.loc 9 242 5 is_stmt 1 discriminator 2 view .LVU95
+ 354              	.LBB221:
+ 355              	.LBB218:
+ 356              	.LBB212:
+ 357              	.LBB207:
+ 358              	.LBB200:
+ 359              	.LBB195:
+  20:subharmonic.h **** 
+ 360              		.loc 6 20 22 is_stmt 0 discriminator 2 view .LVU96
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 22
+
+
+ 361 00aa 94ED346A 		vldrle.32	s12, [r4, #208]
+ 362 00ae E6EE267A 		vfma.f32	s15, s12, s13
+ 363              	.LBE195:
+ 364              	.LBE200:
+ 111:subharmonic.h ****         {
+ 365              		.loc 6 111 28 discriminator 2 view .LVU97
+ 366 00b2 D4ED036A 		vldr.32	s13, [r4, #12]
+ 367 00b6 B4EEE60A 		vcmpe.f32	s0, s13
+ 368 00ba C4ED357A 		vstr.32	s15, [r4, #212]
+ 369              	.LBB201:
+ 370              	.LBB196:
+  22:subharmonic.h ****     } 
+ 371              		.loc 6 22 9 is_stmt 1 discriminator 2 view .LVU98
+ 372              	.LVL16:
+  22:subharmonic.h ****     } 
+ 373              		.loc 6 22 9 is_stmt 0 discriminator 2 view .LVU99
+ 374              	.LBE196:
+ 375              	.LBE201:
+ 111:subharmonic.h ****         {
+ 376              		.loc 6 111 9 is_stmt 1 discriminator 2 view .LVU100
+ 377 00be 002B     		cmp	r3, #0
+ 378 00c0 A9D0     		beq	.L9
+ 111:subharmonic.h ****         {
+ 379              		.loc 6 111 28 is_stmt 0 view .LVU101
+ 380 00c2 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 381 00c6 05D5     		bpl	.L12
+ 113:subharmonic.h ****             rising = false;
+ 382              		.loc 6 113 13 is_stmt 1 view .LVU102
+ 113:subharmonic.h ****             rising = false;
+ 383              		.loc 6 113 24 is_stmt 0 view .LVU103
+ 384 00c8 6368     		ldr	r3, [r4, #4]
+ 114:subharmonic.h ****         }
+ 385              		.loc 6 114 20 view .LVU104
+ 386 00ca 0022     		movs	r2, #0
+ 113:subharmonic.h ****             rising = false;
+ 387              		.loc 6 113 24 view .LVU105
+ 388 00cc 0133     		adds	r3, r3, #1
+ 114:subharmonic.h ****         }
+ 389              		.loc 6 114 20 view .LVU106
+ 390 00ce 2270     		strb	r2, [r4]
+ 113:subharmonic.h ****             rising = false;
+ 391              		.loc 6 113 24 view .LVU107
+ 392 00d0 6360     		str	r3, [r4, #4]
+ 114:subharmonic.h ****         }
+ 393              		.loc 6 114 13 is_stmt 1 view .LVU108
+ 114:subharmonic.h ****         }
+ 394              		.loc 6 114 20 is_stmt 0 view .LVU109
+ 395 00d2 A8E7     		b	.L11
+ 396              	.L12:
+ 122:subharmonic.h ****         {
+ 397              		.loc 6 122 13 view .LVU110
+ 398 00d4 6368     		ldr	r3, [r4, #4]
+ 399 00d6 A6E7     		b	.L11
+ 400              	.LVL17:
+ 401              	.L25:
+ 122:subharmonic.h ****         {
+ 402              		.loc 6 122 13 view .LVU111
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 23
+
+
+ 403              	.LBE207:
+ 404              	.LBE212:
+ 405              	.LBE218:
+ 406              	.LBE221:
+  25:dub_siren.cpp **** 	}
+  26:dub_siren.cpp **** }
+ 407              		.loc 8 26 1 view .LVU112
+ 408 00d8 BDE8F883 		pop	{r3, r4, r5, r6, r7, r8, r9, pc}
+ 409              	.LVL18:
+ 410              	.L22:
+ 411              		.cfi_def_cfa_offset 0
+ 412              		.cfi_restore 3
+ 413              		.cfi_restore 4
+ 414              		.cfi_restore 5
+ 415              		.cfi_restore 6
+ 416              		.cfi_restore 7
+ 417              		.cfi_restore 8
+ 418              		.cfi_restore 9
+ 419              		.cfi_restore 14
+ 420              		.loc 8 26 1 view .LVU113
+ 421 00dc 7047     		bx	lr
+ 422              	.L27:
+ 423 00de 00BF     		.align	2
+ 424              	.L26:
+ 425 00e0 00000000 		.word	.LANCHOR0
+ 426 00e4 84000000 		.word	.LANCHOR0+132
+ 427 00e8 14000000 		.word	.LANCHOR0+20
+ 428 00ec 4C000000 		.word	.LANCHOR0+76
+ 429              		.cfi_endproc
+ 430              	.LFE2604:
+ 432              		.section	.text._ZN13LevelDetector9setAttackEf,"ax",%progbits
+ 433              		.align	1
+ 434              		.p2align 2,,3
+ 435              		.global	_ZN13LevelDetector9setAttackEf
+ 436              		.syntax unified
+ 437              		.thumb
+ 438              		.thumb_func
+ 440              	_ZN13LevelDetector9setAttackEf:
+ 441              	.LVL19:
+ 442              	.LFB2593:
+  40:subharmonic.h ****     if (attMs != attackMs)
+ 443              		.loc 6 40 1 is_stmt 1 view -0
+ 444              		.cfi_startproc
+ 445              		@ args = 0, pretend = 0, frame = 0
+ 446              		@ frame_needed = 0, uses_anonymous_args = 0
+  41:subharmonic.h ****     {
+ 447              		.loc 6 41 5 view .LVU115
+ 448 0000 D0ED007A 		vldr.32	s15, [r0]
+ 449 0004 F4EE407A 		vcmp.f32	s15, s0
+ 450 0008 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 451 000c 00D1     		bne	.L34
+ 452 000e 7047     		bx	lr
+ 453              	.L34:
+ 454              	.LVL20:
+ 455              	.LBB224:
+ 456              	.LBI224:
+  39:subharmonic.h **** {
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 24
+
+
+ 457              		.loc 6 39 6 view .LVU116
+ 458              	.LBB225:
+  43:subharmonic.h ****         a1_a = expf (-1.0f / (fs * attackMs / 1000.0f));
+ 459              		.loc 6 43 9 view .LVU117
+  44:subharmonic.h ****         b0_a = 1.0f - a1_a;
+ 460              		.loc 6 44 34 is_stmt 0 view .LVU118
+ 461 0010 D0ED077A 		vldr.32	s15, [r0, #28]
+  44:subharmonic.h ****         b0_a = 1.0f - a1_a;
+ 462              		.loc 6 44 21 view .LVU119
+ 463 0014 FFEE006A 		vmov.f32	s13, #-1.0e+0
+  44:subharmonic.h ****         b0_a = 1.0f - a1_a;
+ 464              		.loc 6 44 45 view .LVU120
+ 465 0018 9FED0B6A 		vldr.32	s12, .L35
+  44:subharmonic.h ****         b0_a = 1.0f - a1_a;
+ 466              		.loc 6 44 34 view .LVU121
+ 467 001c 60EE277A 		vmul.f32	s15, s0, s15
+  43:subharmonic.h ****         a1_a = expf (-1.0f / (fs * attackMs / 1000.0f));
+ 468              		.loc 6 43 18 view .LVU122
+ 469 0020 80ED000A 		vstr.32	s0, [r0]
+  44:subharmonic.h ****         b0_a = 1.0f - a1_a;
+ 470              		.loc 6 44 9 is_stmt 1 view .LVU123
+ 471              	.LBE225:
+ 472              	.LBE224:
+  40:subharmonic.h ****     if (attMs != attackMs)
+ 473              		.loc 6 40 1 is_stmt 0 view .LVU124
+ 474 0024 10B5     		push	{r4, lr}
+ 475              		.cfi_def_cfa_offset 8
+ 476              		.cfi_offset 4, -8
+ 477              		.cfi_offset 14, -4
+ 478              	.LBB227:
+ 479              	.LBB226:
+  44:subharmonic.h ****         b0_a = 1.0f - a1_a;
+ 480              		.loc 6 44 45 view .LVU125
+ 481 0026 87EE860A 		vdiv.f32	s0, s15, s12
+ 482              	.LVL21:
+  44:subharmonic.h ****         b0_a = 1.0f - a1_a;
+ 483              		.loc 6 44 45 view .LVU126
+ 484 002a 0446     		mov	r4, r0
+  44:subharmonic.h ****         b0_a = 1.0f - a1_a;
+ 485              		.loc 6 44 21 view .LVU127
+ 486 002c 86EE800A 		vdiv.f32	s0, s13, s0
+ 487 0030 FFF7FEFF 		bl	expf
+ 488              	.LVL22:
+  44:subharmonic.h ****         b0_a = 1.0f - a1_a;
+ 489              		.loc 6 44 14 view .LVU128
+ 490 0034 84ED010A 		vstr.32	s0, [r4, #4]
+  45:subharmonic.h ****     }
+ 491              		.loc 6 45 9 is_stmt 1 view .LVU129
+  45:subharmonic.h ****     }
+ 492              		.loc 6 45 21 is_stmt 0 view .LVU130
+ 493 0038 F7EE007A 		vmov.f32	s15, #1.0e+0
+ 494 003c 77EEC07A 		vsub.f32	s15, s15, s0
+  45:subharmonic.h ****     }
+ 495              		.loc 6 45 14 view .LVU131
+ 496 0040 C4ED027A 		vstr.32	s15, [r4, #8]
+ 497              	.LVL23:
+  45:subharmonic.h ****     }
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 25
+
+
+ 498              		.loc 6 45 14 view .LVU132
+ 499              	.LBE226:
+ 500              	.LBE227:
+  47:subharmonic.h **** 
+ 501              		.loc 6 47 1 view .LVU133
+ 502 0044 10BD     		pop	{r4, pc}
+ 503              	.LVL24:
+ 504              	.L36:
+  47:subharmonic.h **** 
+ 505              		.loc 6 47 1 view .LVU134
+ 506 0046 00BF     		.align	2
+ 507              	.L35:
+ 508 0048 00007A44 		.word	1148846080
+ 509              		.cfi_endproc
+ 510              	.LFE2593:
+ 512              		.section	.text._ZN13LevelDetector10setReleaseEf,"ax",%progbits
+ 513              		.align	1
+ 514              		.p2align 2,,3
+ 515              		.global	_ZN13LevelDetector10setReleaseEf
+ 516              		.syntax unified
+ 517              		.thumb
+ 518              		.thumb_func
+ 520              	_ZN13LevelDetector10setReleaseEf:
+ 521              	.LVL25:
+ 522              	.LFB2594:
+  50:subharmonic.h ****     if (relMs != releaseMs)
+ 523              		.loc 6 50 1 is_stmt 1 view -0
+ 524              		.cfi_startproc
+ 525              		@ args = 0, pretend = 0, frame = 0
+ 526              		@ frame_needed = 0, uses_anonymous_args = 0
+  51:subharmonic.h ****     {
+ 527              		.loc 6 51 5 view .LVU136
+ 528 0000 D0ED037A 		vldr.32	s15, [r0, #12]
+ 529 0004 F4EE407A 		vcmp.f32	s15, s0
+ 530 0008 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 531 000c 00D1     		bne	.L43
+ 532 000e 7047     		bx	lr
+ 533              	.L43:
+ 534              	.LVL26:
+ 535              	.LBB230:
+ 536              	.LBI230:
+  49:subharmonic.h **** {
+ 537              		.loc 6 49 6 view .LVU137
+ 538              	.LBB231:
+  53:subharmonic.h ****         a1_r = expf (-1.0f / (fs * releaseMs / 1000.0f));
+ 539              		.loc 6 53 9 view .LVU138
+  54:subharmonic.h ****         b0_r = 1.0f - a1_r;
+ 540              		.loc 6 54 34 is_stmt 0 view .LVU139
+ 541 0010 D0ED077A 		vldr.32	s15, [r0, #28]
+  54:subharmonic.h ****         b0_r = 1.0f - a1_r;
+ 542              		.loc 6 54 21 view .LVU140
+ 543 0014 FFEE006A 		vmov.f32	s13, #-1.0e+0
+  54:subharmonic.h ****         b0_r = 1.0f - a1_r;
+ 544              		.loc 6 54 46 view .LVU141
+ 545 0018 9FED0B6A 		vldr.32	s12, .L44
+  54:subharmonic.h ****         b0_r = 1.0f - a1_r;
+ 546              		.loc 6 54 34 view .LVU142
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 26
+
+
+ 547 001c 60EE277A 		vmul.f32	s15, s0, s15
+  53:subharmonic.h ****         a1_r = expf (-1.0f / (fs * releaseMs / 1000.0f));
+ 548              		.loc 6 53 19 view .LVU143
+ 549 0020 80ED030A 		vstr.32	s0, [r0, #12]
+  54:subharmonic.h ****         b0_r = 1.0f - a1_r;
+ 550              		.loc 6 54 9 is_stmt 1 view .LVU144
+ 551              	.LBE231:
+ 552              	.LBE230:
+  50:subharmonic.h ****     if (relMs != releaseMs)
+ 553              		.loc 6 50 1 is_stmt 0 view .LVU145
+ 554 0024 10B5     		push	{r4, lr}
+ 555              		.cfi_def_cfa_offset 8
+ 556              		.cfi_offset 4, -8
+ 557              		.cfi_offset 14, -4
+ 558              	.LBB233:
+ 559              	.LBB232:
+  54:subharmonic.h ****         b0_r = 1.0f - a1_r;
+ 560              		.loc 6 54 46 view .LVU146
+ 561 0026 87EE860A 		vdiv.f32	s0, s15, s12
+ 562              	.LVL27:
+  54:subharmonic.h ****         b0_r = 1.0f - a1_r;
+ 563              		.loc 6 54 46 view .LVU147
+ 564 002a 0446     		mov	r4, r0
+  54:subharmonic.h ****         b0_r = 1.0f - a1_r;
+ 565              		.loc 6 54 21 view .LVU148
+ 566 002c 86EE800A 		vdiv.f32	s0, s13, s0
+ 567 0030 FFF7FEFF 		bl	expf
+ 568              	.LVL28:
+  54:subharmonic.h ****         b0_r = 1.0f - a1_r;
+ 569              		.loc 6 54 14 view .LVU149
+ 570 0034 84ED040A 		vstr.32	s0, [r4, #16]
+  55:subharmonic.h ****     }
+ 571              		.loc 6 55 9 is_stmt 1 view .LVU150
+  55:subharmonic.h ****     }
+ 572              		.loc 6 55 21 is_stmt 0 view .LVU151
+ 573 0038 F7EE007A 		vmov.f32	s15, #1.0e+0
+ 574 003c 77EEC07A 		vsub.f32	s15, s15, s0
+  55:subharmonic.h ****     }
+ 575              		.loc 6 55 14 view .LVU152
+ 576 0040 C4ED057A 		vstr.32	s15, [r4, #20]
+ 577              	.LVL29:
+  55:subharmonic.h ****     }
+ 578              		.loc 6 55 14 view .LVU153
+ 579              	.LBE232:
+ 580              	.LBE233:
+  57:subharmonic.h **** 
+ 581              		.loc 6 57 1 view .LVU154
+ 582 0044 10BD     		pop	{r4, pc}
+ 583              	.LVL30:
+ 584              	.L45:
+  57:subharmonic.h **** 
+ 585              		.loc 6 57 1 view .LVU155
+ 586 0046 00BF     		.align	2
+ 587              	.L44:
+ 588 0048 00007A44 		.word	1148846080
+ 589              		.cfi_endproc
+ 590              	.LFE2594:
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 27
+
+
+ 592              		.section	.text._ZN13LevelDetector5resetEv,"ax",%progbits
+ 593              		.align	1
+ 594              		.p2align 2,,3
+ 595              		.global	_ZN13LevelDetector5resetEv
+ 596              		.syntax unified
+ 597              		.thumb
+ 598              		.thumb_func
+ 600              	_ZN13LevelDetector5resetEv:
+ 601              	.LVL31:
+ 602              	.LFB2595:
+  60:subharmonic.h ****     levelEst = 0.0f;
+ 603              		.loc 6 60 1 is_stmt 1 view -0
+ 604              		.cfi_startproc
+ 605              		@ args = 0, pretend = 0, frame = 0
+ 606              		@ frame_needed = 0, uses_anonymous_args = 0
+  61:subharmonic.h ****     setAttack (attackMs);
+ 607              		.loc 6 61 5 view .LVU157
+  62:subharmonic.h ****     setRelease (releaseMs);
+ 608              		.loc 6 62 15 is_stmt 0 view .LVU158
+ 609 0000 D0ED007A 		vldr.32	s15, [r0]
+  61:subharmonic.h ****     setAttack (attackMs);
+ 610              		.loc 6 61 14 view .LVU159
+ 611 0004 0023     		movs	r3, #0
+ 612              	.LBB242:
+ 613              	.LBB243:
+  41:subharmonic.h ****     {
+ 614              		.loc 6 41 5 view .LVU160
+ 615 0006 F4EE677A 		vcmp.f32	s15, s15
+ 616              	.LBE243:
+ 617              	.LBE242:
+  61:subharmonic.h ****     setAttack (attackMs);
+ 618              		.loc 6 61 14 view .LVU161
+ 619 000a 8361     		str	r3, [r0, #24]	@ float
+  62:subharmonic.h ****     setRelease (releaseMs);
+ 620              		.loc 6 62 5 is_stmt 1 view .LVU162
+ 621              	.LVL32:
+ 622              	.LBB250:
+ 623              	.LBI242:
+  39:subharmonic.h **** {
+ 624              		.loc 6 39 6 view .LVU163
+ 625              	.LBB246:
+  41:subharmonic.h ****     {
+ 626              		.loc 6 41 5 view .LVU164
+ 627              	.LBE246:
+ 628              	.LBE250:
+  60:subharmonic.h ****     levelEst = 0.0f;
+ 629              		.loc 6 60 1 is_stmt 0 view .LVU165
+ 630 000c 10B5     		push	{r4, lr}
+ 631              		.cfi_def_cfa_offset 8
+ 632              		.cfi_offset 4, -8
+ 633              		.cfi_offset 14, -4
+ 634              	.LBB251:
+ 635              	.LBB247:
+  41:subharmonic.h ****     {
+ 636              		.loc 6 41 5 view .LVU166
+ 637 000e F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 638              	.LBE247:
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 28
+
+
+ 639              	.LBE251:
+  60:subharmonic.h ****     levelEst = 0.0f;
+ 640              		.loc 6 60 1 view .LVU167
+ 641 0012 0446     		mov	r4, r0
+ 642              	.LBB252:
+ 643              	.LBB248:
+  41:subharmonic.h ****     {
+ 644              		.loc 6 41 5 view .LVU168
+ 645 0014 1ED1     		bne	.L50
+ 646              	.LVL33:
+ 647              	.L47:
+  41:subharmonic.h ****     {
+ 648              		.loc 6 41 5 view .LVU169
+ 649              	.LBE248:
+ 650              	.LBE252:
+  63:subharmonic.h **** }
+ 651              		.loc 6 63 5 is_stmt 1 view .LVU170
+  63:subharmonic.h **** }
+ 652              		.loc 6 63 16 is_stmt 0 view .LVU171
+ 653 0016 D4ED037A 		vldr.32	s15, [r4, #12]
+ 654              	.LVL34:
+ 655              	.LBB253:
+ 656              	.LBI253:
+  49:subharmonic.h **** {
+ 657              		.loc 6 49 6 is_stmt 1 view .LVU172
+ 658              	.LBB254:
+  51:subharmonic.h ****     {
+ 659              		.loc 6 51 5 view .LVU173
+ 660 001a F4EE677A 		vcmp.f32	s15, s15
+ 661 001e F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 662 0022 00D1     		bne	.L51
+ 663              	.LBE254:
+ 664              	.LBE253:
+  64:subharmonic.h **** 
+ 665              		.loc 6 64 1 is_stmt 0 view .LVU174
+ 666 0024 10BD     		pop	{r4, pc}
+ 667              	.LVL35:
+ 668              	.L51:
+ 669              	.LBB258:
+ 670              	.LBB257:
+ 671              	.LBB255:
+ 672              	.LBI255:
+  49:subharmonic.h **** {
+ 673              		.loc 6 49 6 is_stmt 1 view .LVU175
+ 674              	.LBB256:
+  53:subharmonic.h ****         a1_r = expf (-1.0f / (fs * releaseMs / 1000.0f));
+ 675              		.loc 6 53 9 view .LVU176
+  54:subharmonic.h ****         b0_r = 1.0f - a1_r;
+ 676              		.loc 6 54 9 view .LVU177
+  54:subharmonic.h ****         b0_r = 1.0f - a1_r;
+ 677              		.loc 6 54 34 is_stmt 0 view .LVU178
+ 678 0026 94ED077A 		vldr.32	s14, [r4, #28]
+  54:subharmonic.h ****         b0_r = 1.0f - a1_r;
+ 679              		.loc 6 54 21 view .LVU179
+ 680 002a BFEE000A 		vmov.f32	s0, #-1.0e+0
+  54:subharmonic.h ****         b0_r = 1.0f - a1_r;
+ 681              		.loc 6 54 46 view .LVU180
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 29
+
+
+ 682 002e DFED156A 		vldr.32	s13, .L52
+  54:subharmonic.h ****         b0_r = 1.0f - a1_r;
+ 683              		.loc 6 54 34 view .LVU181
+ 684 0032 67EE877A 		vmul.f32	s15, s15, s14
+ 685              	.LVL36:
+  54:subharmonic.h ****         b0_r = 1.0f - a1_r;
+ 686              		.loc 6 54 46 view .LVU182
+ 687 0036 87EEA67A 		vdiv.f32	s14, s15, s13
+  54:subharmonic.h ****         b0_r = 1.0f - a1_r;
+ 688              		.loc 6 54 21 view .LVU183
+ 689 003a 80EE070A 		vdiv.f32	s0, s0, s14
+ 690 003e FFF7FEFF 		bl	expf
+ 691              	.LVL37:
+  54:subharmonic.h ****         b0_r = 1.0f - a1_r;
+ 692              		.loc 6 54 14 view .LVU184
+ 693 0042 84ED040A 		vstr.32	s0, [r4, #16]
+  55:subharmonic.h ****     }
+ 694              		.loc 6 55 9 is_stmt 1 view .LVU185
+  55:subharmonic.h ****     }
+ 695              		.loc 6 55 21 is_stmt 0 view .LVU186
+ 696 0046 F7EE007A 		vmov.f32	s15, #1.0e+0
+ 697 004a 77EEC07A 		vsub.f32	s15, s15, s0
+  55:subharmonic.h ****     }
+ 698              		.loc 6 55 14 view .LVU187
+ 699 004e C4ED057A 		vstr.32	s15, [r4, #20]
+ 700              	.LVL38:
+  55:subharmonic.h ****     }
+ 701              		.loc 6 55 14 view .LVU188
+ 702              	.LBE256:
+ 703              	.LBE255:
+ 704              	.LBE257:
+ 705              	.LBE258:
+  64:subharmonic.h **** 
+ 706              		.loc 6 64 1 view .LVU189
+ 707 0052 10BD     		pop	{r4, pc}
+ 708              	.LVL39:
+ 709              	.L50:
+ 710              	.LBB259:
+ 711              	.LBB249:
+ 712              	.LBB244:
+ 713              	.LBI244:
+  39:subharmonic.h **** {
+ 714              		.loc 6 39 6 is_stmt 1 view .LVU190
+ 715              	.LBB245:
+  43:subharmonic.h ****         a1_a = expf (-1.0f / (fs * attackMs / 1000.0f));
+ 716              		.loc 6 43 9 view .LVU191
+  44:subharmonic.h ****         b0_a = 1.0f - a1_a;
+ 717              		.loc 6 44 9 view .LVU192
+  44:subharmonic.h ****         b0_a = 1.0f - a1_a;
+ 718              		.loc 6 44 34 is_stmt 0 view .LVU193
+ 719 0054 90ED077A 		vldr.32	s14, [r0, #28]
+  44:subharmonic.h ****         b0_a = 1.0f - a1_a;
+ 720              		.loc 6 44 21 view .LVU194
+ 721 0058 BFEE000A 		vmov.f32	s0, #-1.0e+0
+  44:subharmonic.h ****         b0_a = 1.0f - a1_a;
+ 722              		.loc 6 44 45 view .LVU195
+ 723 005c DFED096A 		vldr.32	s13, .L52
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 30
+
+
+  44:subharmonic.h ****         b0_a = 1.0f - a1_a;
+ 724              		.loc 6 44 34 view .LVU196
+ 725 0060 67EE877A 		vmul.f32	s15, s15, s14
+ 726              	.LVL40:
+  44:subharmonic.h ****         b0_a = 1.0f - a1_a;
+ 727              		.loc 6 44 45 view .LVU197
+ 728 0064 87EEA67A 		vdiv.f32	s14, s15, s13
+  44:subharmonic.h ****         b0_a = 1.0f - a1_a;
+ 729              		.loc 6 44 21 view .LVU198
+ 730 0068 80EE070A 		vdiv.f32	s0, s0, s14
+ 731 006c FFF7FEFF 		bl	expf
+ 732              	.LVL41:
+  44:subharmonic.h ****         b0_a = 1.0f - a1_a;
+ 733              		.loc 6 44 14 view .LVU199
+ 734 0070 84ED010A 		vstr.32	s0, [r4, #4]
+  45:subharmonic.h ****     }
+ 735              		.loc 6 45 9 is_stmt 1 view .LVU200
+  45:subharmonic.h ****     }
+ 736              		.loc 6 45 21 is_stmt 0 view .LVU201
+ 737 0074 F7EE007A 		vmov.f32	s15, #1.0e+0
+ 738 0078 77EEC07A 		vsub.f32	s15, s15, s0
+  45:subharmonic.h ****     }
+ 739              		.loc 6 45 14 view .LVU202
+ 740 007c C4ED027A 		vstr.32	s15, [r4, #8]
+  47:subharmonic.h **** 
+ 741              		.loc 6 47 1 view .LVU203
+ 742 0080 C9E7     		b	.L47
+ 743              	.L53:
+ 744 0082 00BF     		.align	2
+ 745              	.L52:
+ 746 0084 00007A44 		.word	1148846080
+ 747              	.LBE245:
+ 748              	.LBE244:
+ 749              	.LBE249:
+ 750              	.LBE259:
+ 751              		.cfi_endproc
+ 752              	.LFE2595:
+ 754              		.section	.rodata.main.str1.4,"aMS",%progbits,1
+ 755              		.align	2
+ 756              	.LC3:
+ 757 0000 48656C6C 		.ascii	"Hello World !\000"
+ 757      6F20576F 
+ 757      726C6420 
+ 757      2100
+ 758 000e 0000     		.align	2
+ 759              	.LC4:
+ 760 0010 496E7075 		.ascii	"Input 1: %d\000"
+ 760      7420313A 
+ 760      20256400 
+ 761              		.align	2
+ 762              	.LC5:
+ 763 001c 202000   		.ascii	"  \000"
+ 764 001f 00       		.align	2
+ 765              	.LC6:
+ 766 0020 496E7075 		.ascii	"Input 2: %d\000"
+ 766      7420323A 
+ 766      20256400 
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 31
+
+
+ 767              		.align	2
+ 768              	.LC7:
+ 769 002c 496E7075 		.ascii	"Input 3: %d\000"
+ 769      7420333A 
+ 769      20256400 
+ 770              		.align	2
+ 771              	.LC8:
+ 772 0038 496E7075 		.ascii	"Input 4: %d\000"
+ 772      7420343A 
+ 772      20256400 
+ 773              		.align	2
+ 774              	.LC9:
+ 775 0044 496E7075 		.ascii	"Input 5: %d\000"
+ 775      7420353A 
+ 775      20256400 
+ 776              		.align	2
+ 777              	.LC10:
+ 778 0050 496E7075 		.ascii	"Input 6: %d\000"
+ 778      7420363A 
+ 778      20256400 
+ 779              		.align	2
+ 780              	.LC11:
+ 781 005c 496E7075 		.ascii	"Input 7: %d\000"
+ 781      7420373A 
+ 781      20256400 
+ 782              		.align	2
+ 783              	.LC12:
+ 784 0068 496E7075 		.ascii	"Input 8: %d\000"
+ 784      7420383A 
+ 784      20256400 
+ 785              		.section	.text.startup.main,"ax",%progbits
+ 786              		.align	1
+ 787              		.p2align 2,,3
+ 788              		.global	main
+ 789              		.syntax unified
+ 790              		.thumb
+ 791              		.thumb_func
+ 793              	main:
+ 794              	.LFB2605:
+  27:dub_siren.cpp **** 
+  28:dub_siren.cpp **** int main(void)
+  29:dub_siren.cpp **** {
+ 795              		.loc 8 29 1 is_stmt 1 view -0
+ 796              		.cfi_startproc
+ 797              		@ Volatile: function does not return.
+ 798              		@ args = 0, pretend = 0, frame = 40
+ 799              		@ frame_needed = 0, uses_anonymous_args = 0
+  30:dub_siren.cpp **** 	hw.Init();
+ 800              		.loc 8 30 2 view .LVU205
+  29:dub_siren.cpp **** 	hw.Init();
+ 801              		.loc 8 29 1 is_stmt 0 view .LVU206
+ 802 0000 00B5     		push	{lr}
+ 803              		.cfi_def_cfa_offset 4
+ 804              		.cfi_offset 14, -4
+ 805              		.loc 8 30 9 view .LVU207
+ 806 0002 0021     		movs	r1, #0
+  29:dub_siren.cpp **** 	hw.Init();
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 32
+
+
+ 807              		.loc 8 29 1 view .LVU208
+ 808 0004 8FB0     		sub	sp, sp, #60
+ 809              		.cfi_def_cfa_offset 64
+ 810              		.loc 8 30 9 view .LVU209
+ 811 0006 6648     		ldr	r0, .L57
+ 812              	.LBB302:
+ 813              	.LBB303:
+ 814              	.LBB304:
+ 815              	.LBB305:
+  83:subharmonic.h ****         switchCount = 0;
+ 816              		.loc 6 83 16 view .LVU210
+ 817 0008 0125     		movs	r5, #1
+ 818              	.LBE305:
+ 819              	.LBE304:
+ 820              	.LBE303:
+ 821              	.LBE302:
+ 822              		.loc 8 30 9 view .LVU211
+ 823 000a FFF7FEFF 		bl	_ZN5daisy9DaisySeed4InitEb
+ 824              	.LVL42:
+  31:dub_siren.cpp **** 	hw.SetAudioBlockSize(512); // number of samples handled per callback
+ 825              		.loc 8 31 2 is_stmt 1 view .LVU212
+ 826              		.loc 8 31 22 is_stmt 0 view .LVU213
+ 827 000e 4FF40071 		mov	r1, #512
+ 828 0012 6348     		ldr	r0, .L57
+ 829              	.LBB320:
+ 830              	.LBB318:
+ 831              	.LBB308:
+ 832              	.LBB306:
+  84:subharmonic.h ****         output = 1.0f;
+ 833              		.loc 6 84 21 view .LVU214
+ 834 0014 0026     		movs	r6, #0
+ 835              	.LBE306:
+ 836              	.LBE308:
+ 837              	.LBB309:
+ 838              	.LBB310:
+  10:subharmonic.h ****     void setAttack (float attMs);
+ 839              		.loc 6 10 29 view .LVU215
+ 840 0016 634C     		ldr	r4, .L57+4
+ 841              	.LBE310:
+ 842              	.LBE309:
+ 843              	.LBE318:
+ 844              	.LBE320:
+ 845              		.loc 8 31 22 view .LVU216
+ 846 0018 FFF7FEFF 		bl	_ZN5daisy9DaisySeed17SetAudioBlockSizeEj
+ 847              	.LVL43:
+  32:dub_siren.cpp **** 	hw.SetAudioSampleRate(SaiHandle::Config::SampleRate::SAI_48KHZ);
+ 848              		.loc 8 32 2 is_stmt 1 view .LVU217
+ 849              		.loc 8 32 23 is_stmt 0 view .LVU218
+ 850 001c 0321     		movs	r1, #3
+ 851 001e 6048     		ldr	r0, .L57
+ 852 0020 FFF7FEFF 		bl	_ZN5daisy9DaisySeed18SetAudioSampleRateENS_9SaiHandle6Config10SampleRateE
+ 853              	.LVL44:
+  33:dub_siren.cpp **** 	sub_synth.Init(hw.AudioSampleRate());
+ 854              		.loc 8 33 2 is_stmt 1 view .LVU219
+ 855              		.loc 8 33 16 is_stmt 0 view .LVU220
+ 856 0024 5E48     		ldr	r0, .L57
+ 857 0026 FFF7FEFF 		bl	_ZN5daisy9DaisySeed15AudioSampleRateEv
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 33
+
+
+ 858              	.LVL45:
+ 859              	.LBB321:
+ 860              	.LBI302:
+  72:subharmonic.h ****         detector.Init(sr); 
+ 861              		.loc 6 72 10 is_stmt 1 view .LVU221
+ 862              	.LBB319:
+  73:subharmonic.h ****         dc_blocker.Init(sr);
+ 863              		.loc 6 73 9 view .LVU222
+ 864              	.LBB313:
+ 865              	.LBI309:
+  10:subharmonic.h ****     void setAttack (float attMs);
+ 866              		.loc 6 10 10 view .LVU223
+ 867              	.LBB311:
+  10:subharmonic.h ****     void setAttack (float attMs);
+ 868              		.loc 6 10 26 view .LVU224
+ 869              	.LBE311:
+ 870              	.LBE313:
+  74:subharmonic.h ****         dc_blocker.SetCutoff(20.f);
+ 871              		.loc 6 74 24 is_stmt 0 view .LVU225
+ 872 002a 04F11400 		add	r0, r4, #20
+ 873              	.LBB314:
+ 874              	.LBB312:
+  10:subharmonic.h ****     void setAttack (float attMs);
+ 875              		.loc 6 10 29 view .LVU226
+ 876 002e 84ED360A 		vstr.32	s0, [r4, #216]
+ 877              	.LVL46:
+  10:subharmonic.h ****     void setAttack (float attMs);
+ 878              		.loc 6 10 29 view .LVU227
+ 879              	.LBE312:
+ 880              	.LBE314:
+  74:subharmonic.h ****         dc_blocker.SetCutoff(20.f);
+ 881              		.loc 6 74 9 is_stmt 1 view .LVU228
+  74:subharmonic.h ****         dc_blocker.SetCutoff(20.f);
+ 882              		.loc 6 74 24 is_stmt 0 view .LVU229
+ 883 0032 FFF7FEFF 		bl	_ZN8HPBiquad4InitEf
+ 884              	.LVL47:
+  75:subharmonic.h ****         setFreqCutoff(100.f);
+ 885              		.loc 6 75 9 is_stmt 1 view .LVU230
+  75:subharmonic.h ****         setFreqCutoff(100.f);
+ 886              		.loc 6 75 29 is_stmt 0 view .LVU231
+ 887 0036 B3EE040A 		vmov.f32	s0, #2.0e+1
+ 888 003a 04F11400 		add	r0, r4, #20
+ 889 003e FFF7FEFF 		bl	_ZN8HPBiquad9SetCutoffEf
+ 890              	.LVL48:
+  76:subharmonic.h ****         reset();
+ 891              		.loc 6 76 9 is_stmt 1 view .LVU232
+ 892              	.LBB315:
+ 893              	.LBI315:
+  97:subharmonic.h ****     {
+ 894              		.loc 6 97 10 view .LVU233
+ 895              	.LBB316:
+  99:subharmonic.h ****         postEq.SetCutoff(frequency);
+ 896              		.loc 6 99 9 view .LVU234
+  99:subharmonic.h ****         postEq.SetCutoff(frequency);
+ 897              		.loc 6 99 24 is_stmt 0 view .LVU235
+ 898 0042 9FED590A 		vldr.32	s0, .L57+8
+ 899 0046 04F14C00 		add	r0, r4, #76
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 34
+
+
+ 900 004a FFF7FEFF 		bl	_ZN8LPBiquad9SetCutoffEf
+ 901              	.LVL49:
+ 100:subharmonic.h ****     }
+ 902              		.loc 6 100 9 is_stmt 1 view .LVU236
+ 100:subharmonic.h ****     }
+ 903              		.loc 6 100 25 is_stmt 0 view .LVU237
+ 904 004e 9FED560A 		vldr.32	s0, .L57+8
+ 905 0052 04F18400 		add	r0, r4, #132
+ 906 0056 FFF7FEFF 		bl	_ZN8LPBiquad9SetCutoffEf
+ 907              	.LVL50:
+ 100:subharmonic.h ****     }
+ 908              		.loc 6 100 25 view .LVU238
+ 909              	.LBE316:
+ 910              	.LBE315:
+  77:subharmonic.h **** 
+ 911              		.loc 6 77 9 is_stmt 1 view .LVU239
+ 912              	.LBB317:
+ 913              	.LBI304:
+  81:subharmonic.h ****     {
+ 914              		.loc 6 81 10 view .LVU240
+ 915              	.LBB307:
+  83:subharmonic.h ****         switchCount = 0;
+ 916              		.loc 6 83 9 view .LVU241
+  85:subharmonic.h ****         last_in = 0.0f;
+ 917              		.loc 6 85 16 is_stmt 0 view .LVU242
+ 918 005a 4FF07E52 		mov	r2, #1065353216
+  86:subharmonic.h **** 
+ 919              		.loc 6 86 17 view .LVU243
+ 920 005e 0023     		movs	r3, #0
+  88:subharmonic.h ****     }
+ 921              		.loc 6 88 23 view .LVU244
+ 922 0060 04F1BC00 		add	r0, r4, #188
+  85:subharmonic.h ****         last_in = 0.0f;
+ 923              		.loc 6 85 16 view .LVU245
+ 924 0064 A260     		str	r2, [r4, #8]	@ float
+  86:subharmonic.h **** 
+ 925              		.loc 6 86 17 view .LVU246
+ 926 0066 E360     		str	r3, [r4, #12]	@ float
+  83:subharmonic.h ****         switchCount = 0;
+ 927              		.loc 6 83 16 view .LVU247
+ 928 0068 2570     		strb	r5, [r4]
+  84:subharmonic.h ****         output = 1.0f;
+ 929              		.loc 6 84 9 is_stmt 1 view .LVU248
+  84:subharmonic.h ****         output = 1.0f;
+ 930              		.loc 6 84 21 is_stmt 0 view .LVU249
+ 931 006a 6660     		str	r6, [r4, #4]
+  85:subharmonic.h ****         last_in = 0.0f;
+ 932              		.loc 6 85 9 is_stmt 1 view .LVU250
+  86:subharmonic.h **** 
+ 933              		.loc 6 86 9 view .LVU251
+  88:subharmonic.h ****     }
+ 934              		.loc 6 88 9 view .LVU252
+  88:subharmonic.h ****     }
+ 935              		.loc 6 88 23 is_stmt 0 view .LVU253
+ 936 006c FFF7FEFF 		bl	_ZN13LevelDetector5resetEv
+ 937              	.LVL51:
+  88:subharmonic.h ****     }
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 35
+
+
+ 938              		.loc 6 88 23 view .LVU254
+ 939              	.LBE307:
+ 940              	.LBE317:
+ 941              	.LBE319:
+ 942              	.LBE321:
+  34:dub_siren.cpp **** 
+  35:dub_siren.cpp **** 	AdcChannelConfig adc_cfg;
+ 943              		.loc 8 35 2 is_stmt 1 view .LVU255
+  36:dub_siren.cpp **** 	adc_cfg.InitMux(A0, 8, D0, D1, D2);
+ 944              		.loc 8 36 2 view .LVU256
+ 945              		.loc 8 36 17 is_stmt 0 view .LVU257
+ 946 0070 0223     		movs	r3, #2
+ 947 0072 0B21     		movs	r1, #11
+ 948 0074 0C22     		movs	r2, #12
+ 949 0076 8DF81560 		strb	r6, [sp, #21]
+ 950 007a 8DF81C30 		strb	r3, [sp, #28]
+ 951 007e 09A8     		add	r0, sp, #36
+ 952 0080 8DF81D10 		strb	r1, [sp, #29]
+ 953 0084 BDF81C10 		ldrh	r1, [sp, #28]
+ 954 0088 8DF82030 		strb	r3, [sp, #32]
+ 955 008c ADF80010 		strh	r1, [sp]	@ movhi
+ 956 0090 0A21     		movs	r1, #10
+ 957 0092 8DF81920 		strb	r2, [sp, #25]
+ 958 0096 0822     		movs	r2, #8
+ 959 0098 8DF82110 		strb	r1, [sp, #33]
+ 960 009c BDF82010 		ldrh	r1, [sp, #32]
+ 961 00a0 8DF81430 		strb	r3, [sp, #20]
+ 962 00a4 8DF81850 		strb	r5, [sp, #24]
+ 963 00a8 0293     		str	r3, [sp, #8]
+ 964 00aa ADF80410 		strh	r1, [sp, #4]	@ movhi
+ 965 00ae 069B     		ldr	r3, [sp, #24]
+ 966 00b0 0599     		ldr	r1, [sp, #20]
+ 967 00b2 FFF7FEFF 		bl	_ZN5daisy16AdcChannelConfig7InitMuxE12dsy_gpio_pinjS1_S1_S1_NS0_15ConversionSpeedE
+ 968              	.LVL52:
+  37:dub_siren.cpp **** 	hw.adc.Init(&adc_cfg, 1);
+ 969              		.loc 8 37 2 is_stmt 1 view .LVU258
+ 970              		.loc 8 37 13 is_stmt 0 view .LVU259
+ 971 00b6 09A9     		add	r1, sp, #36
+ 972 00b8 0423     		movs	r3, #4
+ 973 00ba 2A46     		mov	r2, r5
+ 974 00bc 3B48     		ldr	r0, .L57+12
+ 975 00be FFF7FEFF 		bl	_ZN5daisy9AdcHandle4InitEPNS_16AdcChannelConfigEjNS0_12OverSamplingE
+ 976              	.LVL53:
+  38:dub_siren.cpp **** 
+  39:dub_siren.cpp **** 	hw.adc.Start();
+ 977              		.loc 8 39 2 is_stmt 1 view .LVU260
+ 978              		.loc 8 39 14 is_stmt 0 view .LVU261
+ 979 00c2 3A48     		ldr	r0, .L57+12
+ 980 00c4 FFF7FEFF 		bl	_ZN5daisy9AdcHandle5StartEv
+ 981              	.LVL54:
+  40:dub_siren.cpp **** 
+  41:dub_siren.cpp **** 	hw.StartLog(true);
+ 982              		.loc 8 41 2 is_stmt 1 view .LVU262
+ 983              	.LBB322:
+ 984              	.LBI322:
+  23:../../libDaisy//src/daisy_seed.h **** 
+  24:../../libDaisy//src/daisy_seed.h ****     /** This function used to provide a pre-initialization configuraiton 
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 36
+
+
+  25:../../libDaisy//src/daisy_seed.h ****      *  it has since been deprecated, and does nothing.
+  26:../../libDaisy//src/daisy_seed.h ****      */
+  27:../../libDaisy//src/daisy_seed.h ****     void Configure();
+  28:../../libDaisy//src/daisy_seed.h **** 
+  29:../../libDaisy//src/daisy_seed.h ****     /** 
+  30:../../libDaisy//src/daisy_seed.h ****     Initializes the Daisy Seed and the following peripherals:
+  31:../../libDaisy//src/daisy_seed.h ****     SDRAM, QSPI, 24-bit 48kHz Audio via AK4556, Internal USB,
+  32:../../libDaisy//src/daisy_seed.h ****     as well as the built-in LED and Testpoint.
+  33:../../libDaisy//src/daisy_seed.h **** 
+  34:../../libDaisy//src/daisy_seed.h ****     ADCs, DACs, and other special peripherals (such as I2C, SPI, etc.)
+  35:../../libDaisy//src/daisy_seed.h ****     can be initialized using their specific initializers within libdaisy
+  36:../../libDaisy//src/daisy_seed.h ****     for a specific application.
+  37:../../libDaisy//src/daisy_seed.h ****     */
+  38:../../libDaisy//src/daisy_seed.h ****     void Init(bool boost = false);
+  39:../../libDaisy//src/daisy_seed.h **** 
+  40:../../libDaisy//src/daisy_seed.h ****     /** 
+  41:../../libDaisy//src/daisy_seed.h ****     Deinitializes all peripherals automatically handled by `Init`.
+  42:../../libDaisy//src/daisy_seed.h ****     */
+  43:../../libDaisy//src/daisy_seed.h ****     void DeInit();
+  44:../../libDaisy//src/daisy_seed.h **** 
+  45:../../libDaisy//src/daisy_seed.h ****     /** 
+  46:../../libDaisy//src/daisy_seed.h ****     Wait some ms before going on.
+  47:../../libDaisy//src/daisy_seed.h ****     \param del Delay time in ms.
+  48:../../libDaisy//src/daisy_seed.h ****     */
+  49:../../libDaisy//src/daisy_seed.h ****     void DelayMs(size_t del);
+  50:../../libDaisy//src/daisy_seed.h **** 
+  51:../../libDaisy//src/daisy_seed.h ****     /** 
+  52:../../libDaisy//src/daisy_seed.h ****     Returns the gpio_pin corresponding to the index 0-31.
+  53:../../libDaisy//src/daisy_seed.h ****     For the given GPIO on the Daisy Seed (labeled 1-32 in docs).
+  54:../../libDaisy//src/daisy_seed.h ****     */
+  55:../../libDaisy//src/daisy_seed.h ****     static dsy_gpio_pin GetPin(uint8_t pin_idx);
+  56:../../libDaisy//src/daisy_seed.h **** 
+  57:../../libDaisy//src/daisy_seed.h ****     /** Begins the audio for the seeds builtin audio.
+  58:../../libDaisy//src/daisy_seed.h ****     the specified callback will get called whenever
+  59:../../libDaisy//src/daisy_seed.h ****     new data is ready to be prepared.
+  60:../../libDaisy//src/daisy_seed.h ****     */
+  61:../../libDaisy//src/daisy_seed.h ****     void StartAudio(AudioHandle::InterleavingAudioCallback cb);
+  62:../../libDaisy//src/daisy_seed.h **** 
+  63:../../libDaisy//src/daisy_seed.h ****     /** Begins the audio for the seeds builtin audio.
+  64:../../libDaisy//src/daisy_seed.h ****     the specified callback will get called whenever
+  65:../../libDaisy//src/daisy_seed.h ****     new data is ready to be prepared.
+  66:../../libDaisy//src/daisy_seed.h ****     This will use the newer non-interleaved callback.
+  67:../../libDaisy//src/daisy_seed.h ****     */
+  68:../../libDaisy//src/daisy_seed.h ****     void StartAudio(AudioHandle::AudioCallback cb);
+  69:../../libDaisy//src/daisy_seed.h **** 
+  70:../../libDaisy//src/daisy_seed.h ****     /** Changes to a new interleaved callback
+  71:../../libDaisy//src/daisy_seed.h ****      */
+  72:../../libDaisy//src/daisy_seed.h ****     void ChangeAudioCallback(AudioHandle::InterleavingAudioCallback cb);
+  73:../../libDaisy//src/daisy_seed.h **** 
+  74:../../libDaisy//src/daisy_seed.h ****     /** Changes to a new multichannel callback
+  75:../../libDaisy//src/daisy_seed.h ****      */
+  76:../../libDaisy//src/daisy_seed.h ****     void ChangeAudioCallback(AudioHandle::AudioCallback cb);
+  77:../../libDaisy//src/daisy_seed.h **** 
+  78:../../libDaisy//src/daisy_seed.h ****     /** Stops the audio if it is running. */
+  79:../../libDaisy//src/daisy_seed.h ****     void StopAudio();
+  80:../../libDaisy//src/daisy_seed.h **** 
+  81:../../libDaisy//src/daisy_seed.h ****     /** Updates the Audio Sample Rate, and reinitializes.
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 37
+
+
+  82:../../libDaisy//src/daisy_seed.h ****      ** Audio must be stopped for this to work.
+  83:../../libDaisy//src/daisy_seed.h ****      */
+  84:../../libDaisy//src/daisy_seed.h ****     void SetAudioSampleRate(SaiHandle::Config::SampleRate samplerate);
+  85:../../libDaisy//src/daisy_seed.h **** 
+  86:../../libDaisy//src/daisy_seed.h ****     /** Returns the audio sample rate in Hz as a floating point number.
+  87:../../libDaisy//src/daisy_seed.h ****      */
+  88:../../libDaisy//src/daisy_seed.h ****     float AudioSampleRate();
+  89:../../libDaisy//src/daisy_seed.h **** 
+  90:../../libDaisy//src/daisy_seed.h ****     /** Sets the number of samples processed per channel by the audio callback.
+  91:../../libDaisy//src/daisy_seed.h ****      */
+  92:../../libDaisy//src/daisy_seed.h ****     void SetAudioBlockSize(size_t blocksize);
+  93:../../libDaisy//src/daisy_seed.h **** 
+  94:../../libDaisy//src/daisy_seed.h ****     /** Returns the number of samples per channel in a block of audio. */
+  95:../../libDaisy//src/daisy_seed.h ****     size_t AudioBlockSize();
+  96:../../libDaisy//src/daisy_seed.h **** 
+  97:../../libDaisy//src/daisy_seed.h ****     /** Returns the rate in Hz that the Audio callback is called */
+  98:../../libDaisy//src/daisy_seed.h ****     float AudioCallbackRate() const;
+  99:../../libDaisy//src/daisy_seed.h **** 
+ 100:../../libDaisy//src/daisy_seed.h ****     /** Returns the SAI Handle for the Daisy Seed 
+ 101:../../libDaisy//src/daisy_seed.h ****      *  This can be useful when adding a secondary codec,
+ 102:../../libDaisy//src/daisy_seed.h ****      *  the result of this function can be passed to the audio reinit 
+ 103:../../libDaisy//src/daisy_seed.h ****      *  with an SAI2 configuration
+ 104:../../libDaisy//src/daisy_seed.h ****      */
+ 105:../../libDaisy//src/daisy_seed.h ****     const SaiHandle& AudioSaiHandle() const;
+ 106:../../libDaisy//src/daisy_seed.h **** 
+ 107:../../libDaisy//src/daisy_seed.h ****     /** Sets the state of the built in LED
+ 108:../../libDaisy//src/daisy_seed.h ****      */
+ 109:../../libDaisy//src/daisy_seed.h ****     void SetLed(bool state);
+ 110:../../libDaisy//src/daisy_seed.h **** 
+ 111:../../libDaisy//src/daisy_seed.h ****     /** Sets the state of the test point near pin 10
+ 112:../../libDaisy//src/daisy_seed.h ****      */
+ 113:../../libDaisy//src/daisy_seed.h ****     void SetTestPoint(bool state);
+ 114:../../libDaisy//src/daisy_seed.h **** 
+ 115:../../libDaisy//src/daisy_seed.h ****     /** Print formatted debug log message
+ 116:../../libDaisy//src/daisy_seed.h ****      */
+ 117:../../libDaisy//src/daisy_seed.h ****     template <typename... VA>
+ 118:../../libDaisy//src/daisy_seed.h ****     static void Print(const char* format, VA... va)
+ 119:../../libDaisy//src/daisy_seed.h ****     {
+ 120:../../libDaisy//src/daisy_seed.h ****         Log::Print(format, va...);
+ 121:../../libDaisy//src/daisy_seed.h ****     }
+ 122:../../libDaisy//src/daisy_seed.h **** 
+ 123:../../libDaisy//src/daisy_seed.h ****     /** Print formatted debug log message with automatic line termination
+ 124:../../libDaisy//src/daisy_seed.h ****     */
+ 125:../../libDaisy//src/daisy_seed.h ****     template <typename... VA>
+ 126:../../libDaisy//src/daisy_seed.h ****     static void PrintLine(const char* format, VA... va)
+ 127:../../libDaisy//src/daisy_seed.h ****     {
+ 128:../../libDaisy//src/daisy_seed.h ****         Log::PrintLine(format, va...);
+ 129:../../libDaisy//src/daisy_seed.h ****     }
+ 130:../../libDaisy//src/daisy_seed.h **** 
+ 131:../../libDaisy//src/daisy_seed.h ****     /** Start the logging session. Optionally wait for terminal connection before proceeding.
+ 132:../../libDaisy//src/daisy_seed.h ****     */
+ 133:../../libDaisy//src/daisy_seed.h ****     static void StartLog(bool wait_for_pc = false)
+ 985              		.loc 1 133 17 view .LVU263
+ 986              	.LBB323:
+ 134:../../libDaisy//src/daisy_seed.h ****     {
+ 135:../../libDaisy//src/daisy_seed.h ****         Log::StartLog(wait_for_pc);
+ 987              		.loc 1 135 9 view .LVU264
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 38
+
+
+ 988              		.loc 1 135 22 is_stmt 0 view .LVU265
+ 989 00c8 2846     		mov	r0, r5
+ 990 00ca FFF7FEFF 		bl	_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE8StartLogEb
+ 991              	.LVL55:
+ 992              		.loc 1 135 22 view .LVU266
+ 993              	.LBE323:
+ 994              	.LBE322:
+  42:dub_siren.cpp **** 	hw.PrintLine("Hello World !");
+ 995              		.loc 8 42 2 is_stmt 1 view .LVU267
+ 996              	.LBB324:
+ 997              	.LBI324:
+ 126:../../libDaisy//src/daisy_seed.h ****     {
+ 998              		.loc 1 126 17 view .LVU268
+ 999              	.LBB325:
+ 128:../../libDaisy//src/daisy_seed.h ****     }
+ 1000              		.loc 1 128 23 is_stmt 0 view .LVU269
+ 1001 00ce 3848     		ldr	r0, .L57+16
+ 1002 00d0 FFF7FEFF 		bl	_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE9PrintLineEPKcz
+ 1003              	.LVL56:
+ 128:../../libDaisy//src/daisy_seed.h ****     }
+ 1004              		.loc 1 128 23 view .LVU270
+ 1005              	.LBE325:
+ 1006              	.LBE324:
+  43:dub_siren.cpp **** 	hw.StartAudio(AudioCallback);
+ 1007              		.loc 8 43 2 is_stmt 1 view .LVU271
+ 1008              		.loc 8 43 15 is_stmt 0 view .LVU272
+ 1009 00d4 3749     		ldr	r1, .L57+20
+ 1010 00d6 3248     		ldr	r0, .L57
+ 1011 00d8 FFF7FEFF 		bl	_ZN5daisy9DaisySeed10StartAudioEPFvPKPKfPPfjE
+ 1012              	.LVL57:
+ 1013              	.L55:
+  44:dub_siren.cpp **** 
+  45:dub_siren.cpp **** 	while(1) {
+ 1014              		.loc 8 45 2 is_stmt 1 discriminator 1 view .LVU273
+  46:dub_siren.cpp **** 		System::Delay(250);
+ 1015              		.loc 8 46 3 discriminator 1 view .LVU274
+ 1016              		.loc 8 46 16 is_stmt 0 discriminator 1 view .LVU275
+ 1017 00dc FA20     		movs	r0, #250
+ 1018 00de FFF7FEFF 		bl	_ZN5daisy6System5DelayEm
+ 1019              	.LVL58:
+  47:dub_siren.cpp **** 
+  48:dub_siren.cpp ****         hw.Print("Input 1: %d", hw.adc.GetMux(0, 0));
+ 1020              		.loc 8 48 9 is_stmt 1 discriminator 1 view .LVU276
+ 1021              		.loc 8 48 17 is_stmt 0 discriminator 1 view .LVU277
+ 1022 00e2 0022     		movs	r2, #0
+ 1023 00e4 3148     		ldr	r0, .L57+12
+ 1024 00e6 1146     		mov	r1, r2
+ 1025 00e8 FFF7FEFF 		bl	_ZNK5daisy9AdcHandle6GetMuxEhh
+ 1026              	.LVL59:
+ 1027              		.loc 8 48 17 discriminator 1 view .LVU278
+ 1028 00ec 0146     		mov	r1, r0
+ 1029              	.LVL60:
+ 1030              	.LBB326:
+ 1031              	.LBI326:
+ 118:../../libDaisy//src/daisy_seed.h ****     {
+ 1032              		.loc 1 118 17 is_stmt 1 discriminator 1 view .LVU279
+ 1033              	.LBB327:
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 39
+
+
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1034              		.loc 1 120 19 is_stmt 0 discriminator 1 view .LVU280
+ 1035 00ee 3248     		ldr	r0, .L57+24
+ 1036 00f0 FFF7FEFF 		bl	_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE5PrintEPKcz
+ 1037              	.LVL61:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1038              		.loc 1 120 19 discriminator 1 view .LVU281
+ 1039              	.LBE327:
+ 1040              	.LBE326:
+  49:dub_siren.cpp ****         hw.Print("  ");
+ 1041              		.loc 8 49 9 is_stmt 1 discriminator 1 view .LVU282
+ 1042              	.LBB328:
+ 1043              	.LBI328:
+ 118:../../libDaisy//src/daisy_seed.h ****     {
+ 1044              		.loc 1 118 17 discriminator 1 view .LVU283
+ 1045              	.LBB329:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1046              		.loc 1 120 19 is_stmt 0 discriminator 1 view .LVU284
+ 1047 00f4 3148     		ldr	r0, .L57+28
+ 1048 00f6 FFF7FEFF 		bl	_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE5PrintEPKcz
+ 1049              	.LVL62:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1050              		.loc 1 120 19 discriminator 1 view .LVU285
+ 1051              	.LBE329:
+ 1052              	.LBE328:
+  50:dub_siren.cpp **** 
+  51:dub_siren.cpp ****         hw.Print("Input 2: %d", hw.adc.GetMux(0, 1));
+ 1053              		.loc 8 51 9 is_stmt 1 discriminator 1 view .LVU286
+ 1054              		.loc 8 51 17 is_stmt 0 discriminator 1 view .LVU287
+ 1055 00fa 0122     		movs	r2, #1
+ 1056 00fc 0021     		movs	r1, #0
+ 1057 00fe 2B48     		ldr	r0, .L57+12
+ 1058 0100 FFF7FEFF 		bl	_ZNK5daisy9AdcHandle6GetMuxEhh
+ 1059              	.LVL63:
+ 1060              		.loc 8 51 17 discriminator 1 view .LVU288
+ 1061 0104 0146     		mov	r1, r0
+ 1062              	.LVL64:
+ 1063              	.LBB330:
+ 1064              	.LBI330:
+ 118:../../libDaisy//src/daisy_seed.h ****     {
+ 1065              		.loc 1 118 17 is_stmt 1 discriminator 1 view .LVU289
+ 1066              	.LBB331:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1067              		.loc 1 120 19 is_stmt 0 discriminator 1 view .LVU290
+ 1068 0106 2E48     		ldr	r0, .L57+32
+ 1069 0108 FFF7FEFF 		bl	_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE5PrintEPKcz
+ 1070              	.LVL65:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1071              		.loc 1 120 19 discriminator 1 view .LVU291
+ 1072              	.LBE331:
+ 1073              	.LBE330:
+  52:dub_siren.cpp ****         hw.Print("  ");
+ 1074              		.loc 8 52 9 is_stmt 1 discriminator 1 view .LVU292
+ 1075              	.LBB332:
+ 1076              	.LBI332:
+ 118:../../libDaisy//src/daisy_seed.h ****     {
+ 1077              		.loc 1 118 17 discriminator 1 view .LVU293
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 40
+
+
+ 1078              	.LBB333:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1079              		.loc 1 120 19 is_stmt 0 discriminator 1 view .LVU294
+ 1080 010c 2B48     		ldr	r0, .L57+28
+ 1081 010e FFF7FEFF 		bl	_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE5PrintEPKcz
+ 1082              	.LVL66:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1083              		.loc 1 120 19 discriminator 1 view .LVU295
+ 1084              	.LBE333:
+ 1085              	.LBE332:
+  53:dub_siren.cpp **** 
+  54:dub_siren.cpp ****         hw.Print("Input 3: %d", hw.adc.GetMux(0, 2));
+ 1086              		.loc 8 54 9 is_stmt 1 discriminator 1 view .LVU296
+ 1087              		.loc 8 54 17 is_stmt 0 discriminator 1 view .LVU297
+ 1088 0112 0222     		movs	r2, #2
+ 1089 0114 0021     		movs	r1, #0
+ 1090 0116 2548     		ldr	r0, .L57+12
+ 1091 0118 FFF7FEFF 		bl	_ZNK5daisy9AdcHandle6GetMuxEhh
+ 1092              	.LVL67:
+ 1093              		.loc 8 54 17 discriminator 1 view .LVU298
+ 1094 011c 0146     		mov	r1, r0
+ 1095              	.LVL68:
+ 1096              	.LBB334:
+ 1097              	.LBI334:
+ 118:../../libDaisy//src/daisy_seed.h ****     {
+ 1098              		.loc 1 118 17 is_stmt 1 discriminator 1 view .LVU299
+ 1099              	.LBB335:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1100              		.loc 1 120 19 is_stmt 0 discriminator 1 view .LVU300
+ 1101 011e 2948     		ldr	r0, .L57+36
+ 1102 0120 FFF7FEFF 		bl	_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE5PrintEPKcz
+ 1103              	.LVL69:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1104              		.loc 1 120 19 discriminator 1 view .LVU301
+ 1105              	.LBE335:
+ 1106              	.LBE334:
+  55:dub_siren.cpp ****         hw.Print("  ");
+ 1107              		.loc 8 55 9 is_stmt 1 discriminator 1 view .LVU302
+ 1108              	.LBB336:
+ 1109              	.LBI336:
+ 118:../../libDaisy//src/daisy_seed.h ****     {
+ 1110              		.loc 1 118 17 discriminator 1 view .LVU303
+ 1111              	.LBB337:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1112              		.loc 1 120 19 is_stmt 0 discriminator 1 view .LVU304
+ 1113 0124 2548     		ldr	r0, .L57+28
+ 1114 0126 FFF7FEFF 		bl	_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE5PrintEPKcz
+ 1115              	.LVL70:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1116              		.loc 1 120 19 discriminator 1 view .LVU305
+ 1117              	.LBE337:
+ 1118              	.LBE336:
+  56:dub_siren.cpp **** 
+  57:dub_siren.cpp ****         hw.Print("Input 4: %d", hw.adc.GetMux(0, 3));
+ 1119              		.loc 8 57 9 is_stmt 1 discriminator 1 view .LVU306
+ 1120              		.loc 8 57 17 is_stmt 0 discriminator 1 view .LVU307
+ 1121 012a 0322     		movs	r2, #3
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 41
+
+
+ 1122 012c 0021     		movs	r1, #0
+ 1123 012e 1F48     		ldr	r0, .L57+12
+ 1124 0130 FFF7FEFF 		bl	_ZNK5daisy9AdcHandle6GetMuxEhh
+ 1125              	.LVL71:
+ 1126              		.loc 8 57 17 discriminator 1 view .LVU308
+ 1127 0134 0146     		mov	r1, r0
+ 1128              	.LVL72:
+ 1129              	.LBB338:
+ 1130              	.LBI338:
+ 118:../../libDaisy//src/daisy_seed.h ****     {
+ 1131              		.loc 1 118 17 is_stmt 1 discriminator 1 view .LVU309
+ 1132              	.LBB339:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1133              		.loc 1 120 19 is_stmt 0 discriminator 1 view .LVU310
+ 1134 0136 2448     		ldr	r0, .L57+40
+ 1135 0138 FFF7FEFF 		bl	_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE5PrintEPKcz
+ 1136              	.LVL73:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1137              		.loc 1 120 19 discriminator 1 view .LVU311
+ 1138              	.LBE339:
+ 1139              	.LBE338:
+  58:dub_siren.cpp ****         hw.Print("  ");
+ 1140              		.loc 8 58 9 is_stmt 1 discriminator 1 view .LVU312
+ 1141              	.LBB340:
+ 1142              	.LBI340:
+ 118:../../libDaisy//src/daisy_seed.h ****     {
+ 1143              		.loc 1 118 17 discriminator 1 view .LVU313
+ 1144              	.LBB341:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1145              		.loc 1 120 19 is_stmt 0 discriminator 1 view .LVU314
+ 1146 013c 1F48     		ldr	r0, .L57+28
+ 1147 013e FFF7FEFF 		bl	_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE5PrintEPKcz
+ 1148              	.LVL74:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1149              		.loc 1 120 19 discriminator 1 view .LVU315
+ 1150              	.LBE341:
+ 1151              	.LBE340:
+  59:dub_siren.cpp **** 
+  60:dub_siren.cpp ****         hw.Print("Input 5: %d", hw.adc.GetMux(0, 4));
+ 1152              		.loc 8 60 9 is_stmt 1 discriminator 1 view .LVU316
+ 1153              		.loc 8 60 17 is_stmt 0 discriminator 1 view .LVU317
+ 1154 0142 0422     		movs	r2, #4
+ 1155 0144 0021     		movs	r1, #0
+ 1156 0146 1948     		ldr	r0, .L57+12
+ 1157 0148 FFF7FEFF 		bl	_ZNK5daisy9AdcHandle6GetMuxEhh
+ 1158              	.LVL75:
+ 1159              		.loc 8 60 17 discriminator 1 view .LVU318
+ 1160 014c 0146     		mov	r1, r0
+ 1161              	.LVL76:
+ 1162              	.LBB342:
+ 1163              	.LBI342:
+ 118:../../libDaisy//src/daisy_seed.h ****     {
+ 1164              		.loc 1 118 17 is_stmt 1 discriminator 1 view .LVU319
+ 1165              	.LBB343:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1166              		.loc 1 120 19 is_stmt 0 discriminator 1 view .LVU320
+ 1167 014e 1F48     		ldr	r0, .L57+44
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 42
+
+
+ 1168 0150 FFF7FEFF 		bl	_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE5PrintEPKcz
+ 1169              	.LVL77:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1170              		.loc 1 120 19 discriminator 1 view .LVU321
+ 1171              	.LBE343:
+ 1172              	.LBE342:
+  61:dub_siren.cpp ****         hw.Print("  ");
+ 1173              		.loc 8 61 9 is_stmt 1 discriminator 1 view .LVU322
+ 1174              	.LBB344:
+ 1175              	.LBI344:
+ 118:../../libDaisy//src/daisy_seed.h ****     {
+ 1176              		.loc 1 118 17 discriminator 1 view .LVU323
+ 1177              	.LBB345:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1178              		.loc 1 120 19 is_stmt 0 discriminator 1 view .LVU324
+ 1179 0154 1948     		ldr	r0, .L57+28
+ 1180 0156 FFF7FEFF 		bl	_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE5PrintEPKcz
+ 1181              	.LVL78:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1182              		.loc 1 120 19 discriminator 1 view .LVU325
+ 1183              	.LBE345:
+ 1184              	.LBE344:
+  62:dub_siren.cpp **** 
+  63:dub_siren.cpp ****         hw.Print("Input 6: %d", hw.adc.GetMux(0, 5));
+ 1185              		.loc 8 63 9 is_stmt 1 discriminator 1 view .LVU326
+ 1186              		.loc 8 63 17 is_stmt 0 discriminator 1 view .LVU327
+ 1187 015a 0522     		movs	r2, #5
+ 1188 015c 0021     		movs	r1, #0
+ 1189 015e 1348     		ldr	r0, .L57+12
+ 1190 0160 FFF7FEFF 		bl	_ZNK5daisy9AdcHandle6GetMuxEhh
+ 1191              	.LVL79:
+ 1192              		.loc 8 63 17 discriminator 1 view .LVU328
+ 1193 0164 0146     		mov	r1, r0
+ 1194              	.LVL80:
+ 1195              	.LBB346:
+ 1196              	.LBI346:
+ 118:../../libDaisy//src/daisy_seed.h ****     {
+ 1197              		.loc 1 118 17 is_stmt 1 discriminator 1 view .LVU329
+ 1198              	.LBB347:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1199              		.loc 1 120 19 is_stmt 0 discriminator 1 view .LVU330
+ 1200 0166 1A48     		ldr	r0, .L57+48
+ 1201 0168 FFF7FEFF 		bl	_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE5PrintEPKcz
+ 1202              	.LVL81:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1203              		.loc 1 120 19 discriminator 1 view .LVU331
+ 1204              	.LBE347:
+ 1205              	.LBE346:
+  64:dub_siren.cpp ****         hw.Print("  ");
+ 1206              		.loc 8 64 9 is_stmt 1 discriminator 1 view .LVU332
+ 1207              	.LBB348:
+ 1208              	.LBI348:
+ 118:../../libDaisy//src/daisy_seed.h ****     {
+ 1209              		.loc 1 118 17 discriminator 1 view .LVU333
+ 1210              	.LBB349:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1211              		.loc 1 120 19 is_stmt 0 discriminator 1 view .LVU334
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 43
+
+
+ 1212 016c 1348     		ldr	r0, .L57+28
+ 1213 016e FFF7FEFF 		bl	_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE5PrintEPKcz
+ 1214              	.LVL82:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1215              		.loc 1 120 19 discriminator 1 view .LVU335
+ 1216              	.LBE349:
+ 1217              	.LBE348:
+  65:dub_siren.cpp **** 
+  66:dub_siren.cpp ****         hw.Print("Input 7: %d", hw.adc.GetMux(0, 6));
+ 1218              		.loc 8 66 9 is_stmt 1 discriminator 1 view .LVU336
+ 1219              		.loc 8 66 17 is_stmt 0 discriminator 1 view .LVU337
+ 1220 0172 0622     		movs	r2, #6
+ 1221 0174 0021     		movs	r1, #0
+ 1222 0176 0D48     		ldr	r0, .L57+12
+ 1223 0178 FFF7FEFF 		bl	_ZNK5daisy9AdcHandle6GetMuxEhh
+ 1224              	.LVL83:
+ 1225              		.loc 8 66 17 discriminator 1 view .LVU338
+ 1226 017c 0146     		mov	r1, r0
+ 1227              	.LVL84:
+ 1228              	.LBB350:
+ 1229              	.LBI350:
+ 118:../../libDaisy//src/daisy_seed.h ****     {
+ 1230              		.loc 1 118 17 is_stmt 1 discriminator 1 view .LVU339
+ 1231              	.LBB351:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1232              		.loc 1 120 19 is_stmt 0 discriminator 1 view .LVU340
+ 1233 017e 1548     		ldr	r0, .L57+52
+ 1234 0180 FFF7FEFF 		bl	_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE5PrintEPKcz
+ 1235              	.LVL85:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1236              		.loc 1 120 19 discriminator 1 view .LVU341
+ 1237              	.LBE351:
+ 1238              	.LBE350:
+  67:dub_siren.cpp ****         hw.Print("  ");
+ 1239              		.loc 8 67 9 is_stmt 1 discriminator 1 view .LVU342
+ 1240              	.LBB352:
+ 1241              	.LBI352:
+ 118:../../libDaisy//src/daisy_seed.h ****     {
+ 1242              		.loc 1 118 17 discriminator 1 view .LVU343
+ 1243              	.LBB353:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1244              		.loc 1 120 19 is_stmt 0 discriminator 1 view .LVU344
+ 1245 0184 0D48     		ldr	r0, .L57+28
+ 1246 0186 FFF7FEFF 		bl	_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE5PrintEPKcz
+ 1247              	.LVL86:
+ 120:../../libDaisy//src/daisy_seed.h ****     }
+ 1248              		.loc 1 120 19 discriminator 1 view .LVU345
+ 1249              	.LBE353:
+ 1250              	.LBE352:
+  68:dub_siren.cpp **** 
+  69:dub_siren.cpp ****         hw.PrintLine("Input 8: %d", hw.adc.GetMux(0, 7));
+ 1251              		.loc 8 69 9 is_stmt 1 discriminator 1 view .LVU346
+ 1252              		.loc 8 69 21 is_stmt 0 discriminator 1 view .LVU347
+ 1253 018a 0722     		movs	r2, #7
+ 1254 018c 0021     		movs	r1, #0
+ 1255 018e 0748     		ldr	r0, .L57+12
+ 1256 0190 FFF7FEFF 		bl	_ZNK5daisy9AdcHandle6GetMuxEhh
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 44
+
+
+ 1257              	.LVL87:
+ 1258              		.loc 8 69 21 discriminator 1 view .LVU348
+ 1259 0194 0146     		mov	r1, r0
+ 1260              	.LVL88:
+ 1261              	.LBB354:
+ 1262              	.LBI354:
+ 126:../../libDaisy//src/daisy_seed.h ****     {
+ 1263              		.loc 1 126 17 is_stmt 1 discriminator 1 view .LVU349
+ 1264              	.LBB355:
+ 128:../../libDaisy//src/daisy_seed.h ****     }
+ 1265              		.loc 1 128 23 is_stmt 0 discriminator 1 view .LVU350
+ 1266 0196 1048     		ldr	r0, .L57+56
+ 1267 0198 FFF7FEFF 		bl	_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE9PrintLineEPKcz
+ 1268              	.LVL89:
+ 128:../../libDaisy//src/daisy_seed.h ****     }
+ 1269              		.loc 1 128 23 discriminator 1 view .LVU351
+ 1270 019c 9EE7     		b	.L55
+ 1271              	.L58:
+ 1272 019e 00BF     		.align	2
+ 1273              	.L57:
+ 1274 01a0 00000000 		.word	.LANCHOR1
+ 1275 01a4 00000000 		.word	.LANCHOR0
+ 1276 01a8 0000C842 		.word	1120403456
+ 1277 01ac 18000000 		.word	.LANCHOR1+24
+ 1278 01b0 00000000 		.word	.LC3
+ 1279 01b4 00000000 		.word	_Z13AudioCallbackPKPKfPPfj
+ 1280 01b8 10000000 		.word	.LC4
+ 1281 01bc 1C000000 		.word	.LC5
+ 1282 01c0 20000000 		.word	.LC6
+ 1283 01c4 2C000000 		.word	.LC7
+ 1284 01c8 38000000 		.word	.LC8
+ 1285 01cc 44000000 		.word	.LC9
+ 1286 01d0 50000000 		.word	.LC10
+ 1287 01d4 5C000000 		.word	.LC11
+ 1288 01d8 68000000 		.word	.LC12
+ 1289              	.LBE355:
+ 1290              	.LBE354:
+ 1291              		.cfi_endproc
+ 1292              	.LFE2605:
+ 1294              		.section	.text.startup._GLOBAL__sub_I__ZN13LevelDetector9setAttackEf,"ax",%progbits
+ 1295              		.align	1
+ 1296              		.p2align 2,,3
+ 1297              		.syntax unified
+ 1298              		.thumb
+ 1299              		.thumb_func
+ 1301              	_GLOBAL__sub_I__ZN13LevelDetector9setAttackEf:
+ 1302              	.LFB2631:
+  70:dub_siren.cpp ****     }
+  71:dub_siren.cpp **** }
+ 1303              		.loc 8 71 1 is_stmt 1 view -0
+ 1304              		.cfi_startproc
+ 1305              		@ args = 0, pretend = 0, frame = 0
+ 1306              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1307              	.LBB389:
+ 1308              	.LBI389:
+ 1309              		.loc 8 71 1 view .LVU353
+ 1310              	.LVL90:
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 45
+
+
+ 1311              	.LBB390:
+ 1312              	.LBB391:
+ 1313              	.LBI391:
+  21:../../libDaisy//src/daisy_seed.h ****     ~DaisySeed() {}
+ 1314              		.loc 1 21 5 view .LVU354
+ 1315              	.LBB392:
+ 1316              	.LBB393:
+ 1317              	.LBI393:
+ 1318              		.file 10 "../../libDaisy//src/per/qspi.h"
+   1:../../libDaisy//src/per/qspi.h **** #ifndef DSY_QSPI
+   2:../../libDaisy//src/per/qspi.h **** #define DSY_QSPI /**< Macro */
+   3:../../libDaisy//src/per/qspi.h **** 
+   4:../../libDaisy//src/per/qspi.h **** #ifndef UNIT_TEST // for unit tests, a dummy implementation
+   5:../../libDaisy//src/per/qspi.h **** 
+   6:../../libDaisy//src/per/qspi.h **** #include <cstdint>
+   7:../../libDaisy//src/per/qspi.h **** #include "daisy_core.h" // Added for dsy_gpio_pin typedef
+   8:../../libDaisy//src/per/qspi.h **** 
+   9:../../libDaisy//src/per/qspi.h **** #define DSY_QSPI_TEXT       \
+  10:../../libDaisy//src/per/qspi.h ****     __attribute__((section( \
+  11:../../libDaisy//src/per/qspi.h ****         ".qspiflash_text"))) /**< used for reading memory in memory_mapped mode. */
+  12:../../libDaisy//src/per/qspi.h **** #define DSY_QSPI_DATA       \
+  13:../../libDaisy//src/per/qspi.h ****     __attribute__((section( \
+  14:../../libDaisy//src/per/qspi.h ****         ".qspiflash_data"))) /**< used for reading memory in memory_mapped mode. */
+  15:../../libDaisy//src/per/qspi.h **** #define DSY_QSPI_BSS        \
+  16:../../libDaisy//src/per/qspi.h ****     __attribute__((section( \
+  17:../../libDaisy//src/per/qspi.h ****         ".qspiflash_bss"))) /**< used for reading memory in memory_mapped mode. */
+  18:../../libDaisy//src/per/qspi.h **** 
+  19:../../libDaisy//src/per/qspi.h **** namespace daisy
+  20:../../libDaisy//src/per/qspi.h **** {
+  21:../../libDaisy//src/per/qspi.h **** /** @addtogroup serial
+  22:../../libDaisy//src/per/qspi.h **** @{
+  23:../../libDaisy//src/per/qspi.h **** */
+  24:../../libDaisy//src/per/qspi.h **** 
+  25:../../libDaisy//src/per/qspi.h **** /** 
+  26:../../libDaisy//src/per/qspi.h ****  Driver for QSPI peripheral to interface with external flash memory. \n 
+  27:../../libDaisy//src/per/qspi.h ****     Currently supported QSPI Devices: \n 
+  28:../../libDaisy//src/per/qspi.h ****     * IS25LP080D
+  29:../../libDaisy//src/per/qspi.h **** */
+  30:../../libDaisy//src/per/qspi.h **** class QSPIHandle
+  31:../../libDaisy//src/per/qspi.h **** {
+  32:../../libDaisy//src/per/qspi.h ****   public:
+  33:../../libDaisy//src/per/qspi.h ****     enum Result
+  34:../../libDaisy//src/per/qspi.h ****     {
+  35:../../libDaisy//src/per/qspi.h ****         OK = 0,
+  36:../../libDaisy//src/per/qspi.h ****         ERR
+  37:../../libDaisy//src/per/qspi.h ****     };
+  38:../../libDaisy//src/per/qspi.h **** 
+  39:../../libDaisy//src/per/qspi.h ****     /** Indicates the current status of the module. 
+  40:../../libDaisy//src/per/qspi.h ****          *  Warnings are indicated by a leading W.
+  41:../../libDaisy//src/per/qspi.h ****          *  Errors are indicated by a leading E and cause an immediate exit.
+  42:../../libDaisy//src/per/qspi.h ****          * 
+  43:../../libDaisy//src/per/qspi.h ****          *  \param GOOD - No errors have been reported.
+  44:../../libDaisy//src/per/qspi.h ****          *  \param E_HAL_ERROR - HAL code did not return HAL_OK.
+  45:../../libDaisy//src/per/qspi.h ****          *  \param E_SWITCHING_MODES - An error was encountered while switching QSPI peripheral mod
+  46:../../libDaisy//src/per/qspi.h ****          *  \param E_INVALID_MODE - QSPI should not be written to while the program is executing fr
+  47:../../libDaisy//src/per/qspi.h ****          */
+  48:../../libDaisy//src/per/qspi.h ****     enum Status
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 46
+
+
+  49:../../libDaisy//src/per/qspi.h ****     {
+  50:../../libDaisy//src/per/qspi.h ****         GOOD = 0,
+  51:../../libDaisy//src/per/qspi.h ****         E_HAL_ERROR,
+  52:../../libDaisy//src/per/qspi.h ****         E_SWITCHING_MODES,
+  53:../../libDaisy//src/per/qspi.h ****         E_INVALID_MODE,
+  54:../../libDaisy//src/per/qspi.h ****     };
+  55:../../libDaisy//src/per/qspi.h **** 
+  56:../../libDaisy//src/per/qspi.h ****     /** Configuration structure for interfacing with QSPI Driver */
+  57:../../libDaisy//src/per/qspi.h ****     struct Config
+  58:../../libDaisy//src/per/qspi.h ****     {
+  59:../../libDaisy//src/per/qspi.h ****         /** Flash Devices supported. (Both of these are more-or-less the same, just different sizes
+  60:../../libDaisy//src/per/qspi.h ****         enum Device
+  61:../../libDaisy//src/per/qspi.h ****         {
+  62:../../libDaisy//src/per/qspi.h ****             IS25LP080D,  /**< & */
+  63:../../libDaisy//src/per/qspi.h ****             IS25LP064A,  /**< & */
+  64:../../libDaisy//src/per/qspi.h ****             DEVICE_LAST, /**< & */
+  65:../../libDaisy//src/per/qspi.h ****         };
+  66:../../libDaisy//src/per/qspi.h **** 
+  67:../../libDaisy//src/per/qspi.h ****         /** 
+  68:../../libDaisy//src/per/qspi.h ****         Modes of operation.
+  69:../../libDaisy//src/per/qspi.h ****         Memory Mapped mode: QSPI configured so that the QSPI can be
+  70:../../libDaisy//src/per/qspi.h ****         read from starting address 0x90000000. Writing is not
+  71:../../libDaisy//src/per/qspi.h ****         possible in this mode. \n 
+  72:../../libDaisy//src/per/qspi.h ****         Indirect Polling mode: Device driver enabled. 
+  73:../../libDaisy//src/per/qspi.h ****         */
+  74:../../libDaisy//src/per/qspi.h ****         enum Mode
+  75:../../libDaisy//src/per/qspi.h ****         {
+  76:../../libDaisy//src/per/qspi.h ****             MEMORY_MAPPED,    /**< & */
+  77:../../libDaisy//src/per/qspi.h ****             INDIRECT_POLLING, /**< & */
+  78:../../libDaisy//src/per/qspi.h ****             MODE_LAST,
+  79:../../libDaisy//src/per/qspi.h ****         };
+  80:../../libDaisy//src/per/qspi.h **** 
+  81:../../libDaisy//src/per/qspi.h ****         //SCK,  CE# (active low)
+  82:../../libDaisy//src/per/qspi.h ****         struct
+  83:../../libDaisy//src/per/qspi.h ****         {
+  84:../../libDaisy//src/per/qspi.h ****             dsy_gpio_pin io0; /**< & */
+  85:../../libDaisy//src/per/qspi.h ****             dsy_gpio_pin io1; /**< & */
+  86:../../libDaisy//src/per/qspi.h ****             dsy_gpio_pin io2; /**< & */
+  87:../../libDaisy//src/per/qspi.h ****             dsy_gpio_pin io3; /**< & */
+  88:../../libDaisy//src/per/qspi.h ****             dsy_gpio_pin clk; /**< & */
+  89:../../libDaisy//src/per/qspi.h ****             dsy_gpio_pin ncs; /**< & */
+  90:../../libDaisy//src/per/qspi.h ****         } pin_config;
+  91:../../libDaisy//src/per/qspi.h **** 
+  92:../../libDaisy//src/per/qspi.h ****         Device device;
+  93:../../libDaisy//src/per/qspi.h ****         Mode   mode;
+  94:../../libDaisy//src/per/qspi.h ****     };
+  95:../../libDaisy//src/per/qspi.h **** 
+  96:../../libDaisy//src/per/qspi.h ****     /** 
+  97:../../libDaisy//src/per/qspi.h ****         Initializes QSPI peripheral, and Resets, and prepares memory for access.
+  98:../../libDaisy//src/per/qspi.h ****         \param config should be populated with the mode, device and pin_config before calling this 
+  99:../../libDaisy//src/per/qspi.h ****         \return Result::OK or Result::ERR
+ 100:../../libDaisy//src/per/qspi.h ****         */
+ 101:../../libDaisy//src/per/qspi.h ****     Result Init(const Config& config);
+ 102:../../libDaisy//src/per/qspi.h **** 
+ 103:../../libDaisy//src/per/qspi.h ****     /** Returns the current config. */
+ 104:../../libDaisy//src/per/qspi.h ****     const Config& GetConfig() const;
+ 105:../../libDaisy//src/per/qspi.h **** 
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 47
+
+
+ 106:../../libDaisy//src/per/qspi.h ****     // Couldn't this just be called before anything else in init? That
+ 107:../../libDaisy//src/per/qspi.h ****     // would make manually calling it unnecessary.
+ 108:../../libDaisy//src/per/qspi.h ****     /** 
+ 109:../../libDaisy//src/per/qspi.h ****         Deinitializes the peripheral
+ 110:../../libDaisy//src/per/qspi.h ****         This should be called before reinitializing QSPI in a different mode.
+ 111:../../libDaisy//src/per/qspi.h ****         \return Result::OK or Result::ERR
+ 112:../../libDaisy//src/per/qspi.h ****         */
+ 113:../../libDaisy//src/per/qspi.h ****     Result DeInit();
+ 114:../../libDaisy//src/per/qspi.h **** 
+ 115:../../libDaisy//src/per/qspi.h ****     /** 
+ 116:../../libDaisy//src/per/qspi.h ****         Writes a single page to to the specified address on the QSPI chip.
+ 117:../../libDaisy//src/per/qspi.h ****         For IS25LP*, page size is 256 bytes.
+ 118:../../libDaisy//src/per/qspi.h ****         \param address Address to write to
+ 119:../../libDaisy//src/per/qspi.h ****         \param size Buffer size
+ 120:../../libDaisy//src/per/qspi.h ****         \param buffer Buffer to write
+ 121:../../libDaisy//src/per/qspi.h ****         \return Result::OK or Result::ERR
+ 122:../../libDaisy//src/per/qspi.h ****         */
+ 123:../../libDaisy//src/per/qspi.h ****     Result WritePage(uint32_t address, uint32_t size, uint8_t* buffer);
+ 124:../../libDaisy//src/per/qspi.h **** 
+ 125:../../libDaisy//src/per/qspi.h ****     /** 
+ 126:../../libDaisy//src/per/qspi.h ****         Writes data in buffer to to the QSPI. Starting at address to address+size 
+ 127:../../libDaisy//src/per/qspi.h ****         \param address Address to write to
+ 128:../../libDaisy//src/per/qspi.h ****         \param size Buffer size
+ 129:../../libDaisy//src/per/qspi.h ****         \param buffer Buffer to write
+ 130:../../libDaisy//src/per/qspi.h ****         \return Result::OK or Result::ERR
+ 131:../../libDaisy//src/per/qspi.h ****         */
+ 132:../../libDaisy//src/per/qspi.h ****     Result Write(uint32_t address, uint32_t size, uint8_t* buffer);
+ 133:../../libDaisy//src/per/qspi.h **** 
+ 134:../../libDaisy//src/per/qspi.h ****     /** 
+ 135:../../libDaisy//src/per/qspi.h ****         Erases the area specified on the chip.
+ 136:../../libDaisy//src/per/qspi.h ****         Erasures will happen by 4K, 32K or 64K increments.
+ 137:../../libDaisy//src/per/qspi.h ****         Smallest erase possible is 4kB at a time. (on IS25LP*)
+ 138:../../libDaisy//src/per/qspi.h ****         \param start_addr Address to begin erasing from
+ 139:../../libDaisy//src/per/qspi.h ****         \param end_addr  Address to stop erasing at
+ 140:../../libDaisy//src/per/qspi.h ****         \return Result::OK or Result::ERR
+ 141:../../libDaisy//src/per/qspi.h ****         */
+ 142:../../libDaisy//src/per/qspi.h ****     Result Erase(uint32_t start_addr, uint32_t end_addr);
+ 143:../../libDaisy//src/per/qspi.h **** 
+ 144:../../libDaisy//src/per/qspi.h ****     /**  
+ 145:../../libDaisy//src/per/qspi.h ****          Erases a single sector of the chip.  
+ 146:../../libDaisy//src/per/qspi.h ****         TODO: Document the size of this function. 
+ 147:../../libDaisy//src/per/qspi.h ****         \param address Address of sector to erase
+ 148:../../libDaisy//src/per/qspi.h ****         \return Result::OK or Result::ERR
+ 149:../../libDaisy//src/per/qspi.h ****         */
+ 150:../../libDaisy//src/per/qspi.h ****     Result EraseSector(uint32_t address);
+ 151:../../libDaisy//src/per/qspi.h **** 
+ 152:../../libDaisy//src/per/qspi.h ****     /** Returns the current class status. Useful for debugging.
+ 153:../../libDaisy//src/per/qspi.h ****      *  \returns Status
+ 154:../../libDaisy//src/per/qspi.h ****      */
+ 155:../../libDaisy//src/per/qspi.h ****     Status GetStatus();
+ 156:../../libDaisy//src/per/qspi.h **** 
+ 157:../../libDaisy//src/per/qspi.h ****     /** Returns a pointer to the actual memory used 
+ 158:../../libDaisy//src/per/qspi.h ****      *  The memory at this address is read-only
+ 159:../../libDaisy//src/per/qspi.h ****      *  to write to it use the Write function.
+ 160:../../libDaisy//src/per/qspi.h ****      * 
+ 161:../../libDaisy//src/per/qspi.h ****      *  \param offset returns the pointer starting this 
+ 162:../../libDaisy//src/per/qspi.h ****      *                many bytes into the memory
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 48
+
+
+ 163:../../libDaisy//src/per/qspi.h ****     */
+ 164:../../libDaisy//src/per/qspi.h ****     void* GetData(uint32_t offset = 0);
+ 165:../../libDaisy//src/per/qspi.h **** 
+ 166:../../libDaisy//src/per/qspi.h ****     QSPIHandle() : pimpl_(nullptr) {}
+ 1319              		.loc 10 166 5 view .LVU355
+ 1320              	.LBE393:
+ 1321              	.LBE392:
+ 1322              	.LBE391:
+ 1323              	.LBE390:
+ 1324              	.LBE389:
+ 1325              		.loc 8 71 1 is_stmt 0 view .LVU356
+ 1326 0000 10B5     		push	{r4, lr}
+ 1327              		.cfi_def_cfa_offset 8
+ 1328              		.cfi_offset 4, -8
+ 1329              		.cfi_offset 14, -4
+ 1330              	.LBB439:
+ 1331              	.LBB437:
+ 1332              	.LBB414:
+ 1333              	.LBB412:
+ 1334              	.LBB398:
+ 1335              	.LBB394:
+ 1336              	.LBB395:
+ 1337              		.loc 10 166 34 view .LVU357
+ 1338 0002 1548     		ldr	r0, .L61
+ 1339 0004 0024     		movs	r4, #0
+ 1340              	.LBE395:
+ 1341              	.LBE394:
+ 1342              	.LBE398:
+ 1343              	.LBE412:
+ 1344              	.LBE414:
+   6:dub_siren.cpp **** float volume;
+ 1345              		.loc 8 6 11 view .LVU358
+ 1346 0006 154A     		ldr	r2, .L61+4
+ 1347 0008 1549     		ldr	r1, .L61+8
+ 1348              	.LBB415:
+ 1349              	.LBB413:
+ 1350              	.LBB399:
+ 1351              	.LBB397:
+ 1352              	.LBB396:
+ 1353              		.loc 10 166 34 view .LVU359
+ 1354 000a 0460     		str	r4, [r0]
+ 1355              	.LVL91:
+ 1356              		.loc 10 166 34 view .LVU360
+ 1357              	.LBE396:
+ 1358              	.LBE397:
+ 1359              	.LBE399:
+ 1360              	.LBB400:
+ 1361              	.LBI400:
+  95:../../libDaisy//src/hid/audio.h ****     ~AudioHandle() {}
+ 1362              		.loc 5 95 5 is_stmt 1 view .LVU361
+ 1363              	.LBB401:
+ 1364              	.LBB402:
+  95:../../libDaisy//src/hid/audio.h ****     ~AudioHandle() {}
+ 1365              		.loc 5 95 35 is_stmt 0 view .LVU362
+ 1366 000c 4461     		str	r4, [r0, #20]
+ 1367              	.LVL92:
+  95:../../libDaisy//src/hid/audio.h ****     ~AudioHandle() {}
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 49
+
+
+ 1368              		.loc 5 95 35 view .LVU363
+ 1369              	.LBE402:
+ 1370              	.LBE401:
+ 1371              	.LBE400:
+ 1372              	.LBB403:
+ 1373              	.LBI403:
+ 109:../../libDaisy//src/per/adc.h ****     ~AdcHandle() {}
+ 1374              		.loc 4 109 5 is_stmt 1 view .LVU364
+ 109:../../libDaisy//src/per/adc.h ****     ~AdcHandle() {}
+ 1375              		.loc 4 109 5 is_stmt 0 view .LVU365
+ 1376              	.LBE403:
+ 1377              	.LBB404:
+ 1378              	.LBI404:
+ 1379              		.file 11 "../../libDaisy//src/per/dac.h"
+   1:../../libDaisy//src/per/dac.h **** #pragma once
+   2:../../libDaisy//src/per/dac.h **** #ifndef DSY_DAC_H
+   3:../../libDaisy//src/per/dac.h **** #define DSY_DAC_H
+   4:../../libDaisy//src/per/dac.h **** 
+   5:../../libDaisy//src/per/dac.h **** #include "daisy_core.h"
+   6:../../libDaisy//src/per/dac.h **** 
+   7:../../libDaisy//src/per/dac.h **** namespace daisy
+   8:../../libDaisy//src/per/dac.h **** {
+   9:../../libDaisy//src/per/dac.h **** /** @brief DAC handle for Built-in DAC Peripheral 
+  10:../../libDaisy//src/per/dac.h ****  *  @ingroup per_analog
+  11:../../libDaisy//src/per/dac.h ****  ** 
+  12:../../libDaisy//src/per/dac.h ****  ** For now only Normal Mode is supported,
+  13:../../libDaisy//src/per/dac.h ****  ** Sample and hold mode provides reduced power consumption, but requires a bit more setup.
+  14:../../libDaisy//src/per/dac.h ****  **
+  15:../../libDaisy//src/per/dac.h ****  ** For now connecting the DAC through other internal peripherals is also not supported.
+  16:../../libDaisy//src/per/dac.h ****  **
+  17:../../libDaisy//src/per/dac.h ****  ** Since the DAC channels have dedicated pins we don't need to pass in a pin config like with
+  18:../../libDaisy//src/per/dac.h ****  ** other modules. However, it is still important to not try to use the DAC pins for anything else.
+  19:../../libDaisy//src/per/dac.h ****  ** DAC Channel 1 is on PA4, and DAC Channel 2 is on PA5
+  20:../../libDaisy//src/per/dac.h ****  ***/
+  21:../../libDaisy//src/per/dac.h **** class DacHandle
+  22:../../libDaisy//src/per/dac.h **** {
+  23:../../libDaisy//src/per/dac.h ****   public:
+  24:../../libDaisy//src/per/dac.h ****     /** Return Values for the DacHandle class */
+  25:../../libDaisy//src/per/dac.h ****     enum class Result
+  26:../../libDaisy//src/per/dac.h ****     {
+  27:../../libDaisy//src/per/dac.h ****         OK,
+  28:../../libDaisy//src/per/dac.h ****         ERR,
+  29:../../libDaisy//src/per/dac.h ****     };
+  30:../../libDaisy//src/per/dac.h **** 
+  31:../../libDaisy//src/per/dac.h ****     /** Selects which channel(s) will be configured for use. */
+  32:../../libDaisy//src/per/dac.h ****     enum class Channel
+  33:../../libDaisy//src/per/dac.h ****     {
+  34:../../libDaisy//src/per/dac.h ****         ONE,
+  35:../../libDaisy//src/per/dac.h ****         TWO,
+  36:../../libDaisy//src/per/dac.h ****         BOTH,
+  37:../../libDaisy//src/per/dac.h ****     };
+  38:../../libDaisy//src/per/dac.h **** 
+  39:../../libDaisy//src/per/dac.h ****     /** Sets the Mode for the DAC channels.
+  40:../../libDaisy//src/per/dac.h ****      **
+  41:../../libDaisy//src/per/dac.h ****      ** Polling mode uses the blocking mode to transmit a single value at a time.
+  42:../../libDaisy//src/per/dac.h ****      **
+  43:../../libDaisy//src/per/dac.h ****      ** DMA mode uses a buffer, and periodically transmits it triggering a 
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 50
+
+
+  44:../../libDaisy//src/per/dac.h ****      ** callback to fill the buffer when it is ready for more samples.
+  45:../../libDaisy//src/per/dac.h ****      ***/
+  46:../../libDaisy//src/per/dac.h ****     enum class Mode
+  47:../../libDaisy//src/per/dac.h ****     {
+  48:../../libDaisy//src/per/dac.h ****         POLLING,
+  49:../../libDaisy//src/per/dac.h ****         DMA,
+  50:../../libDaisy//src/per/dac.h ****     };
+  51:../../libDaisy//src/per/dac.h **** 
+  52:../../libDaisy//src/per/dac.h ****     /** Sets the number of bits per sample transmitted out of the DAC.
+  53:../../libDaisy//src/per/dac.h ****      ** The output range will be: 0V - VDDA
+  54:../../libDaisy//src/per/dac.h ****      ** The resolution will be roughly: bitdepth / (VDDA - 0V) 
+  55:../../libDaisy//src/per/dac.h ****      ***/
+  56:../../libDaisy//src/per/dac.h ****     enum class BitDepth
+  57:../../libDaisy//src/per/dac.h ****     {
+  58:../../libDaisy//src/per/dac.h ****         BITS_8,
+  59:../../libDaisy//src/per/dac.h ****         BITS_12
+  60:../../libDaisy//src/per/dac.h ****     };
+  61:../../libDaisy//src/per/dac.h **** 
+  62:../../libDaisy//src/per/dac.h ****     /** Sets whether the DAC output is buffered for higher drive ability. */
+  63:../../libDaisy//src/per/dac.h ****     enum class BufferState
+  64:../../libDaisy//src/per/dac.h ****     {
+  65:../../libDaisy//src/per/dac.h ****         ENABLED,
+  66:../../libDaisy//src/per/dac.h ****         DISABLED,
+  67:../../libDaisy//src/per/dac.h ****     };
+  68:../../libDaisy//src/per/dac.h **** 
+  69:../../libDaisy//src/per/dac.h ****     /** Configuration structure for initializing the DAC structure. */
+  70:../../libDaisy//src/per/dac.h ****     struct Config
+  71:../../libDaisy//src/per/dac.h ****     {
+  72:../../libDaisy//src/per/dac.h ****         /** Target Samplerate in Hz used to configure the internal 
+  73:../../libDaisy//src/per/dac.h ****          ** timebase for DMA mode. Does nothing in POLLING mode.
+  74:../../libDaisy//src/per/dac.h ****          ** If the value is 0 at Init time this will default to 48000Hz 
+  75:../../libDaisy//src/per/dac.h ****          ** otherwise the driver will attempt meet the target.*/
+  76:../../libDaisy//src/per/dac.h ****         uint32_t target_samplerate;
+  77:../../libDaisy//src/per/dac.h **** 
+  78:../../libDaisy//src/per/dac.h ****         Channel     chn;
+  79:../../libDaisy//src/per/dac.h ****         Mode        mode;
+  80:../../libDaisy//src/per/dac.h ****         BitDepth    bitdepth;
+  81:../../libDaisy//src/per/dac.h ****         BufferState buff_state;
+  82:../../libDaisy//src/per/dac.h ****     };
+  83:../../libDaisy//src/per/dac.h **** 
+  84:../../libDaisy//src/per/dac.h ****     DacHandle() : pimpl_(nullptr) {}
+ 1380              		.loc 11 84 5 is_stmt 1 view .LVU366
+ 1381              	.LBB405:
+ 1382              	.LBB406:
+ 1383              		.loc 11 84 33 is_stmt 0 view .LVU367
+ 1384 000e 0462     		str	r4, [r0, #32]
+ 1385              	.LVL93:
+ 1386              		.loc 11 84 33 view .LVU368
+ 1387              	.LBE406:
+ 1388              	.LBE405:
+ 1389              	.LBE404:
+ 1390              	.LBB407:
+ 1391              	.LBI407:
+  40:../../libDaisy//src/hid/usb.h **** 
+ 1392              		.loc 3 40 5 is_stmt 1 view .LVU369
+  40:../../libDaisy//src/hid/usb.h **** 
+ 1393              		.loc 3 40 5 is_stmt 0 view .LVU370
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 51
+
+
+ 1394              	.LBE407:
+ 1395              	.LBB408:
+ 1396              	.LBI408:
+  96:../../libDaisy//src/sys/system.h ****     ~System() {}
+ 1397              		.loc 2 96 5 is_stmt 1 view .LVU371
+  96:../../libDaisy//src/sys/system.h ****     ~System() {}
+ 1398              		.loc 2 96 5 is_stmt 0 view .LVU372
+ 1399              	.LBE408:
+ 1400              	.LBB409:
+ 1401              	.LBI409:
+ 1402              		.file 12 "../../libDaisy//src/per/sai.h"
+   1:../../libDaisy//src/per/sai.h **** #pragma once
+   2:../../libDaisy//src/per/sai.h **** #ifndef DSY_SAI_H
+   3:../../libDaisy//src/per/sai.h **** #define DSY_SAI_H
+   4:../../libDaisy//src/per/sai.h **** 
+   5:../../libDaisy//src/per/sai.h **** #include "daisy_core.h"
+   6:../../libDaisy//src/per/sai.h **** 
+   7:../../libDaisy//src/per/sai.h **** namespace daisy
+   8:../../libDaisy//src/per/sai.h **** {
+   9:../../libDaisy//src/per/sai.h **** /** 
+  10:../../libDaisy//src/per/sai.h ****  * Support for I2S Audio Protocol with different bit-depth, samplerate options
+  11:../../libDaisy//src/per/sai.h ****  * Allows for master or slave, as well as freedom of selecting direction, 
+  12:../../libDaisy//src/per/sai.h ****  * and other behavior for each peripheral, and block.
+  13:../../libDaisy//src/per/sai.h ****  * 
+  14:../../libDaisy//src/per/sai.h ****  * DMA Transfer commands must use buffers located within non-cached memory or use cache maintenance
+  15:../../libDaisy//src/per/sai.h ****  * To declare an unitialized global element in the DMA memory section:
+  16:../../libDaisy//src/per/sai.h ****  *    int32_t DSY_DMA_BUFFER_SECTOR my_buffer[96];
+  17:../../libDaisy//src/per/sai.h ****  *
+  18:../../libDaisy//src/per/sai.h ****  * Callback functions will be called once per half of the buffer. In the above example, 
+  19:../../libDaisy//src/per/sai.h ****  * the callback function would be called once for every 48 samples.
+  20:../../libDaisy//src/per/sai.h ****  * 
+  21:../../libDaisy//src/per/sai.h ****  * Use SAI Handle like this:
+  22:../../libDaisy//src/per/sai.h ****  * 
+  23:../../libDaisy//src/per/sai.h ****  *  SaiHandle::Config sai_config;
+  24:../../libDaisy//src/per/sai.h ****  *  sai_config.periph          = SaiHandle::Config::Peripheral::SAI_1;
+  25:../../libDaisy//src/per/sai.h ****  *  sai_config.sr              = SaiHandle::Config::SampleRate::SAI_48KHZ;
+  26:../../libDaisy//src/per/sai.h ****  *  sai_config.bit_depth       = SaiHandle::Config::BitDepth::SAI_24BIT;
+  27:../../libDaisy//src/per/sai.h ****  *  sai_config.a_sync          = SaiHandle::Config::Sync::MASTER;
+  28:../../libDaisy//src/per/sai.h ****  *  sai_config.b_sync          = SaiHandle::Config::Sync::SLAVE;
+  29:../../libDaisy//src/per/sai.h ****  *  sai_config.a_dir           = SaiHandle::Config::Direction::RECEIVE;
+  30:../../libDaisy//src/per/sai.h ****  *  sai_config.b_dir           = SaiHandle::Config::Direction::TRANSMIT;
+  31:../../libDaisy//src/per/sai.h ****  *  sai_config.pin_config.fs   = {DSY_GPIOE, 4};
+  32:../../libDaisy//src/per/sai.h ****  *  sai_config.pin_config.mclk = {DSY_GPIOE, 2};
+  33:../../libDaisy//src/per/sai.h ****  *  sai_config.pin_config.sck  = {DSY_GPIOE, 5};
+  34:../../libDaisy//src/per/sai.h ****  *  sai_config.pin_config.sa   = {DSY_GPIOE, 6};
+  35:../../libDaisy//src/per/sai.h ****  *  sai_config.pin_config.sb   = {DSY_GPIOE, 3};
+  36:../../libDaisy//src/per/sai.h ****  *  // Then Initialize
+  37:../../libDaisy//src/per/sai.h ****  *  SaiHandle sai;
+  38:../../libDaisy//src/per/sai.h ****  *  sai.Init(sai_config);
+  39:../../libDaisy//src/per/sai.h ****  *  // Now you can use it:
+  40:../../libDaisy//src/per/sai.h ****  *  sai.StartDma(. . .);
+  41:../../libDaisy//src/per/sai.h ****  */
+  42:../../libDaisy//src/per/sai.h **** class SaiHandle
+  43:../../libDaisy//src/per/sai.h **** {
+  44:../../libDaisy//src/per/sai.h ****   public:
+  45:../../libDaisy//src/per/sai.h ****     /** Contains settings for initialising an SAI Interface */
+  46:../../libDaisy//src/per/sai.h ****     struct Config
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 52
+
+
+  47:../../libDaisy//src/per/sai.h ****     {
+  48:../../libDaisy//src/per/sai.h ****         /** Specifies the internal peripheral to use (mapped to different hardware pins) */
+  49:../../libDaisy//src/per/sai.h ****         enum class Peripheral
+  50:../../libDaisy//src/per/sai.h ****         {
+  51:../../libDaisy//src/per/sai.h ****             SAI_1,
+  52:../../libDaisy//src/per/sai.h ****             SAI_2,
+  53:../../libDaisy//src/per/sai.h ****         };
+  54:../../libDaisy//src/per/sai.h **** 
+  55:../../libDaisy//src/per/sai.h ****         /** Rate at which samples will be streaming to/from the device. */
+  56:../../libDaisy//src/per/sai.h ****         enum class SampleRate
+  57:../../libDaisy//src/per/sai.h ****         {
+  58:../../libDaisy//src/per/sai.h ****             SAI_8KHZ,
+  59:../../libDaisy//src/per/sai.h ****             SAI_16KHZ,
+  60:../../libDaisy//src/per/sai.h ****             SAI_32KHZ,
+  61:../../libDaisy//src/per/sai.h ****             SAI_48KHZ,
+  62:../../libDaisy//src/per/sai.h ****             SAI_96KHZ,
+  63:../../libDaisy//src/per/sai.h ****         };
+  64:../../libDaisy//src/per/sai.h **** 
+  65:../../libDaisy//src/per/sai.h ****         /** Bit Depth that the hardware expects to be transferred to/from the device. */
+  66:../../libDaisy//src/per/sai.h ****         enum class BitDepth
+  67:../../libDaisy//src/per/sai.h ****         {
+  68:../../libDaisy//src/per/sai.h ****             SAI_16BIT,
+  69:../../libDaisy//src/per/sai.h ****             SAI_24BIT,
+  70:../../libDaisy//src/per/sai.h ****             SAI_32BIT,
+  71:../../libDaisy//src/per/sai.h ****         };
+  72:../../libDaisy//src/per/sai.h **** 
+  73:../../libDaisy//src/per/sai.h ****         /** Specifies whether a particular block is the master or the slave 
+  74:../../libDaisy//src/per/sai.h ****          ** If both are set to slave, no MCLK signal will be used, and it is
+  75:../../libDaisy//src/per/sai.h ****          ** expected that the codec will have its own xtal.
+  76:../../libDaisy//src/per/sai.h ****          */
+  77:../../libDaisy//src/per/sai.h ****         enum class Sync
+  78:../../libDaisy//src/per/sai.h ****         {
+  79:../../libDaisy//src/per/sai.h ****             MASTER,
+  80:../../libDaisy//src/per/sai.h ****             SLAVE,
+  81:../../libDaisy//src/per/sai.h ****         };
+  82:../../libDaisy//src/per/sai.h **** 
+  83:../../libDaisy//src/per/sai.h ****         /** Specifies the direction for each peripheral block. */
+  84:../../libDaisy//src/per/sai.h ****         enum class Direction
+  85:../../libDaisy//src/per/sai.h ****         {
+  86:../../libDaisy//src/per/sai.h ****             TRANSMIT,
+  87:../../libDaisy//src/per/sai.h ****             RECEIVE,
+  88:../../libDaisy//src/per/sai.h ****         };
+  89:../../libDaisy//src/per/sai.h **** 
+  90:../../libDaisy//src/per/sai.h ****         Peripheral periph;
+  91:../../libDaisy//src/per/sai.h ****         struct
+  92:../../libDaisy//src/per/sai.h ****         {
+  93:../../libDaisy//src/per/sai.h ****             dsy_gpio_pin mclk, fs, sck, sa, sb;
+  94:../../libDaisy//src/per/sai.h ****         } pin_config;
+  95:../../libDaisy//src/per/sai.h ****         SampleRate sr;
+  96:../../libDaisy//src/per/sai.h ****         BitDepth   bit_depth;
+  97:../../libDaisy//src/per/sai.h ****         Sync       a_sync, b_sync;
+  98:../../libDaisy//src/per/sai.h ****         Direction  a_dir, b_dir;
+  99:../../libDaisy//src/per/sai.h ****     };
+ 100:../../libDaisy//src/per/sai.h **** 
+ 101:../../libDaisy//src/per/sai.h ****     /** Return values for SAI functions */
+ 102:../../libDaisy//src/per/sai.h ****     enum class Result
+ 103:../../libDaisy//src/per/sai.h ****     {
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 53
+
+
+ 104:../../libDaisy//src/per/sai.h ****         OK,
+ 105:../../libDaisy//src/per/sai.h ****         ERR,
+ 106:../../libDaisy//src/per/sai.h ****     };
+ 107:../../libDaisy//src/per/sai.h **** 
+ 108:../../libDaisy//src/per/sai.h ****     SaiHandle() : pimpl_(nullptr) {}
+ 1403              		.loc 12 108 5 is_stmt 1 view .LVU373
+ 1404              	.LBB410:
+ 1405              	.LBB411:
+ 1406              		.loc 12 108 33 is_stmt 0 view .LVU374
+ 1407 0010 C463     		str	r4, [r0, #60]
+ 1408              	.LVL94:
+ 1409              		.loc 12 108 33 view .LVU375
+ 1410              	.LBE411:
+ 1411              	.LBE410:
+ 1412              	.LBE409:
+ 1413              	.LBE413:
+ 1414              	.LBE415:
+   6:dub_siren.cpp **** float volume;
+ 1415              		.loc 8 6 11 view .LVU376
+ 1416 0012 FFF7FEFF 		bl	__aeabi_atexit
+ 1417              	.LVL95:
+ 1418              	.LBB416:
+ 1419              	.LBI416:
+  70:subharmonic.h ****     
+ 1420              		.loc 6 70 5 is_stmt 1 view .LVU377
+ 1421              	.LBB417:
+ 1422              	.LBB418:
+  70:subharmonic.h ****     
+ 1423              		.loc 6 70 28 is_stmt 0 view .LVU378
+ 1424 0016 1348     		ldr	r0, .L61+12
+ 1425 0018 0121     		movs	r1, #1
+ 1426 001a 4FF07E53 		mov	r3, #1065353216
+ 1427 001e 4FF0000C 		mov	ip, #0
+ 1428 0022 4460     		str	r4, [r0, #4]
+ 1429 0024 0170     		strb	r1, [r0]
+ 1430              	.LBB419:
+ 1431              	.LBB420:
+ 1432              	.LBB421:
+   7:subharmonic.h ****     ~LevelDetector() {}
+ 1433              		.loc 6 7 21 view .LVU379
+ 1434 0026 1049     		ldr	r1, .L61+16
+ 1435              	.LBE421:
+ 1436              	.LBE420:
+ 1437              	.LBE419:
+ 1438              	.LBE418:
+ 1439              	.LBE417:
+ 1440              	.LBE416:
+   8:dub_siren.cpp **** 
+ 1441              		.loc 8 8 22 view .LVU380
+ 1442 0028 0C4A     		ldr	r2, .L61+4
+ 1443              	.LBB435:
+ 1444              	.LBB433:
+ 1445              	.LBB431:
+ 1446              	.LBB426:
+ 1447              	.LBB424:
+ 1448              	.LBB422:
+   7:subharmonic.h ****     ~LevelDetector() {}
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 54
+
+
+ 1449              		.loc 6 7 21 view .LVU381
+ 1450 002a C0F8C810 		str	r1, [r0, #200]	@ float
+ 1451              	.LBE422:
+ 1452              	.LBE424:
+ 1453              	.LBE426:
+  70:subharmonic.h ****     
+ 1454              		.loc 6 70 28 view .LVU382
+ 1455 002e 8360     		str	r3, [r0, #8]	@ float
+ 1456              	.LBE431:
+ 1457              	.LBE433:
+ 1458              	.LBE435:
+   8:dub_siren.cpp **** 
+ 1459              		.loc 8 8 22 view .LVU383
+ 1460 0030 0E49     		ldr	r1, .L61+20
+ 1461              	.LBB436:
+ 1462              	.LBB434:
+ 1463              	.LBB432:
+  70:subharmonic.h ****     
+ 1464              		.loc 6 70 28 view .LVU384
+ 1465 0032 C0F80CC0 		str	ip, [r0, #12]	@ float
+ 1466 0036 0361     		str	r3, [r0, #16]	@ float
+ 1467              	.LVL96:
+ 1468              	.LBB427:
+ 1469              	.LBI427:
+   6:lr_filter.h   ****     /** Initializes the biquad module.
+ 1470              		.loc 7 6 5 is_stmt 1 view .LVU385
+   6:lr_filter.h   ****     /** Initializes the biquad module.
+ 1471              		.loc 7 6 5 is_stmt 0 view .LVU386
+ 1472              	.LBE427:
+ 1473              	.LBB428:
+ 1474              	.LBI428:
+  34:lr_filter.h   ****     ~LPBiquad() {}
+ 1475              		.loc 7 34 5 is_stmt 1 view .LVU387
+  34:lr_filter.h   ****     ~LPBiquad() {}
+ 1476              		.loc 7 34 5 is_stmt 0 view .LVU388
+ 1477              	.LBE428:
+ 1478              	.LBB429:
+ 1479              	.LBI429:
+  34:lr_filter.h   ****     ~LPBiquad() {}
+ 1480              		.loc 7 34 5 is_stmt 1 view .LVU389
+  34:lr_filter.h   ****     ~LPBiquad() {}
+ 1481              		.loc 7 34 5 is_stmt 0 view .LVU390
+ 1482              	.LBE429:
+ 1483              	.LBB430:
+ 1484              	.LBI419:
+   7:subharmonic.h ****     ~LevelDetector() {}
+ 1485              		.loc 6 7 5 is_stmt 1 view .LVU391
+ 1486              	.LBB425:
+ 1487              	.LBB423:
+   7:subharmonic.h ****     ~LevelDetector() {}
+ 1488              		.loc 6 7 21 is_stmt 0 view .LVU392
+ 1489 0038 C0F8BC30 		str	r3, [r0, #188]	@ float
+ 1490 003c C0F8C0C0 		str	ip, [r0, #192]	@ float
+ 1491 0040 C0F8C430 		str	r3, [r0, #196]	@ float
+ 1492 0044 C0F8CCC0 		str	ip, [r0, #204]	@ float
+ 1493 0048 C0F8D030 		str	r3, [r0, #208]	@ float
+ 1494 004c C0F8D4C0 		str	ip, [r0, #212]	@ float
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 55
+
+
+ 1495              	.LVL97:
+   7:subharmonic.h ****     ~LevelDetector() {}
+ 1496              		.loc 6 7 21 view .LVU393
+ 1497              	.LBE423:
+ 1498              	.LBE425:
+ 1499              	.LBE430:
+ 1500              	.LBE432:
+ 1501              	.LBE434:
+ 1502              	.LBE436:
+ 1503              	.LBE437:
+ 1504              	.LBE439:
+ 1505              		.loc 8 71 1 view .LVU394
+ 1506 0050 BDE81040 		pop	{r4, lr}
+ 1507              		.cfi_restore 14
+ 1508              		.cfi_restore 4
+ 1509              		.cfi_def_cfa_offset 0
+ 1510              	.LBB440:
+ 1511              	.LBB438:
+   8:dub_siren.cpp **** 
+ 1512              		.loc 8 8 22 view .LVU395
+ 1513 0054 FFF7FEBF 		b	__aeabi_atexit
+ 1514              	.LVL98:
+ 1515              	.L62:
+ 1516              		.align	2
+ 1517              	.L61:
+ 1518 0058 00000000 		.word	.LANCHOR1
+ 1519 005c 00000000 		.word	__dso_handle
+ 1520 0060 00000000 		.word	_ZN5daisy9DaisySeedD1Ev
+ 1521 0064 00000000 		.word	.LANCHOR0
+ 1522 0068 00004842 		.word	1112014848
+ 1523 006c 00000000 		.word	_ZN20SubharmonicProcessorD1Ev
+ 1524              	.LBE438:
+ 1525              	.LBE440:
+ 1526              		.cfi_endproc
+ 1527              	.LFE2631:
+ 1529              		.section	.init_array,"aw",%init_array
+ 1530              		.align	2
+ 1531 0000 00000000 		.word	_GLOBAL__sub_I__ZN13LevelDetector9setAttackEf(target1)
+ 1532              		.global	sub_synth
+ 1533              		.global	volume
+ 1534              		.global	hw
+ 1535              		.section	.bss.hw,"aw",%nobits
+ 1536              		.align	2
+ 1537              		.set	.LANCHOR1,. + 0
+ 1540              	hw:
+ 1541 0000 00000000 		.space	64
+ 1541      00000000 
+ 1541      00000000 
+ 1541      00000000 
+ 1541      00000000 
+ 1542              		.section	.bss.sub_synth,"aw",%nobits
+ 1543              		.align	2
+ 1544              		.set	.LANCHOR0,. + 0
+ 1547              	sub_synth:
+ 1548 0000 00000000 		.space	220
+ 1548      00000000 
+ 1548      00000000 
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 56
+
+
+ 1548      00000000 
+ 1548      00000000 
+ 1549              		.section	.bss.volume,"aw",%nobits
+ 1550              		.align	2
+ 1553              	volume:
+ 1554 0000 00000000 		.space	4
+ 1555              		.text
+ 1556              	.Letext0:
+ 1557              		.file 13 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/machine/_default_types.h"
+ 1558              		.file 14 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/sys/_stdint.h"
+ 1559              		.file 15 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/stdint.h"
+ 1560              		.file 16 "/Library/DaisyToolchain/0.2.0/arm/lib/gcc/arm-none-eabi/10.3.1/include/stddef.h"
+ 1561              		.file 17 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_abs.h"
+ 1562              		.file 18 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cstdlib"
+ 1563              		.file 19 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cstdint"
+ 1564              		.file 20 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/type_traits"
+ 1565              		.file 21 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/cpp_type_traits.
+ 1566              		.file 22 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/stl_pair.h"
+ 1567              		.file 23 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/debug/debug.h"
+ 1568              		.file 24 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/arm-none-eabi/thumb/v
+ 1569              		.file 25 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/algorithmfwd.h"
+ 1570              		.file 26 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/exception_ptr.h"
+ 1571              		.file 27 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cstdarg"
+ 1572              		.file 28 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cstdio"
+ 1573              		.file 29 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cstring"
+ 1574              		.file 30 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/predefined_ops.h
+ 1575              		.file 31 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/sys/_types.h"
+ 1576              		.file 32 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/sys/reent.h"
+ 1577              		.file 33 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/sys/lock.h"
+ 1578              		.file 34 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/math.h"
+ 1579              		.file 35 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/stdlib.h"
+ 1580              		.file 36 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/math.h"
+ 1581              		.file 37 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/stdlib.h"
+ 1582              		.file 38 "../../libDaisy//src/daisy_core.h"
+ 1583              		.file 39 "../../libDaisy//src/per/tim.h"
+ 1584              		.file 40 "../../libDaisy//src/hid/logger_impl.h"
+ 1585              		.file 41 "../../libDaisy//src/util/wav_format.h"
+ 1586              		.file 42 "../../libDaisy//src/dev/max11300.h"
+ 1587              		.file 43 "../../libDaisy//src/hid/logger.h"
+ 1588              		.file 44 "../../libDaisy//src/per/gpio.h"
+ 1589              		.file 45 "../../libDaisy//src/dev/sdram.h"
+ 1590              		.file 46 "/Library/DaisyToolchain/0.2.0/arm/lib/gcc/arm-none-eabi/10.3.1/include/stdarg.h"
+ 1591              		.file 47 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/stdio.h"
+ 1592              		.file 48 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/string.h"
+ 1593              		.file 49 "../../libDaisy//src/dev/sr_595.h"
+ 1594              		.file 50 "<built-in>"
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 57
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 dub_siren.cpp
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:19     .text._ZN5daisy9DaisySeedD2Ev:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:26     .text._ZN5daisy9DaisySeedD2Ev:0000000000000000 _ZN5daisy9DaisySeedD2Ev
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:26     .text._ZN5daisy9DaisySeedD2Ev:0000000000000000 _ZN5daisy9DaisySeedD1Ev
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:67     .text._ZN20SubharmonicProcessorD2Ev:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:74     .text._ZN20SubharmonicProcessorD2Ev:0000000000000000 _ZN20SubharmonicProcessorD2Ev
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:74     .text._ZN20SubharmonicProcessorD2Ev:0000000000000000 _ZN20SubharmonicProcessorD1Ev
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:112    .text._Z13AudioCallbackPKPKfPPfj:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:119    .text._Z13AudioCallbackPKPKfPPfj:0000000000000000 _Z13AudioCallbackPKPKfPPfj
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:425    .text._Z13AudioCallbackPKPKfPPfj:00000000000000e0 $d
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:433    .text._ZN13LevelDetector9setAttackEf:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:440    .text._ZN13LevelDetector9setAttackEf:0000000000000000 _ZN13LevelDetector9setAttackEf
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:508    .text._ZN13LevelDetector9setAttackEf:0000000000000048 $d
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:513    .text._ZN13LevelDetector10setReleaseEf:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:520    .text._ZN13LevelDetector10setReleaseEf:0000000000000000 _ZN13LevelDetector10setReleaseEf
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:588    .text._ZN13LevelDetector10setReleaseEf:0000000000000048 $d
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:593    .text._ZN13LevelDetector5resetEv:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:600    .text._ZN13LevelDetector5resetEv:0000000000000000 _ZN13LevelDetector5resetEv
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:746    .text._ZN13LevelDetector5resetEv:0000000000000084 $d
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:755    .rodata.main.str1.4:0000000000000000 $d
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:786    .text.startup.main:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:793    .text.startup.main:0000000000000000 main
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:1274   .text.startup.main:00000000000001a0 $d
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:1295   .text.startup._GLOBAL__sub_I__ZN13LevelDetector9setAttackEf:0000000000000000 $t
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:1301   .text.startup._GLOBAL__sub_I__ZN13LevelDetector9setAttackEf:0000000000000000 _GLOBAL__sub_I__ZN13LevelDetector9setAttackEf
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:1518   .text.startup._GLOBAL__sub_I__ZN13LevelDetector9setAttackEf:0000000000000058 $d
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:1530   .init_array:0000000000000000 $d
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:1547   .bss.sub_synth:0000000000000000 sub_synth
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:1553   .bss.volume:0000000000000000 volume
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:1540   .bss.hw:0000000000000000 hw
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:1536   .bss.hw:0000000000000000 $d
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:1543   .bss.sub_synth:0000000000000000 $d
+/var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s:1550   .bss.volume:0000000000000000 $d
+                           .group:0000000000000000 _ZN5daisy9DaisySeedD5Ev
+                           .group:0000000000000000 _ZN20SubharmonicProcessorD5Ev
+
+UNDEFINED SYMBOLS
+_ZN8LPBiquad7ProcessEf
+_ZN8HPBiquad7ProcessEf
+expf
+_ZN5daisy9DaisySeed4InitEb
+_ZN5daisy9DaisySeed17SetAudioBlockSizeEj
+_ZN5daisy9DaisySeed18SetAudioSampleRateENS_9SaiHandle6Config10SampleRateE
+_ZN5daisy9DaisySeed15AudioSampleRateEv
+_ZN8HPBiquad4InitEf
+_ZN8HPBiquad9SetCutoffEf
+_ZN8LPBiquad9SetCutoffEf
+_ZN5daisy16AdcChannelConfig7InitMuxE12dsy_gpio_pinjS1_S1_S1_NS0_15ConversionSpeedE
+_ZN5daisy9AdcHandle4InitEPNS_16AdcChannelConfigEjNS0_12OverSamplingE
+_ZN5daisy9AdcHandle5StartEv
+_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE8StartLogEb
+_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE9PrintLineEPKcz
+_ZN5daisy9DaisySeed10StartAudioEPFvPKPKfPPfjE
+_ZN5daisy6System5DelayEm
+_ZNK5daisy9AdcHandle6GetMuxEhh
+_ZN5daisy6LoggerILNS_17LoggerDestinationE1EE5PrintEPKcz
+ARM GAS  /var/folders/ts/0m8s_nw903b6sdw6xncy9lqh0000gp/T//ccZiFRVu.s 			page 58
+
+
+__aeabi_atexit
+__dso_handle
